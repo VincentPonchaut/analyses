@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Coût de la vie : qu’est-ce qui a vraiment augmenté ? Depuis l’euro et sur 60 ans</title>
-<meta name="description" content="Ce qui coûte plus et ce qui coûte moins d’effort qu’avant : quinze postes de dépense et l’achat d’un logement depuis 2002, en euros par ménage, et les courbes longues depuis 1960 (niveau de vie, logement, propriété, crédit).">
+<title>Coût de la vie : qu’est-ce qui a vraiment augmenté ? Depuis l’euro, sur 60 ans, et combien d’enfants</title>
+<meta name="description" content="Ce qui coûte plus et ce qui coûte moins d’effort qu’avant : quinze postes de dépense et l’achat d’un logement depuis 2002, en euros par ménage, et les courbes longues depuis 1960 (niveau de vie, logement, propriété, crédit), et combien d’enfants un couple de 25-39 ans peut élever au budget décent.">
 <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <style>
 :root{
@@ -118,7 +118,7 @@ tfoot td{font-weight:600;border-bottom:0}
 .tabs{display:flex;gap:2px;margin:20px 0 18px;border-bottom:1px solid var(--ring);overflow-x:auto}
 .tabs button{font:inherit;font-size:.95rem;color:var(--ink-2);background:transparent;border:0;border-bottom:2px solid transparent;padding:8px 12px;cursor:pointer;margin-bottom:-1px;white-space:nowrap}
 .tabs button:hover{color:var(--ink)}
-@media(max-width:600px){.tabs .yr{display:none}.tabs button{flex:1 1 0}}
+@media(max-width:600px){.tabs .yr{display:none}.tabs button{flex:1 1 0;white-space:normal;line-height:1.25;padding:8px 6px;font-size:.88rem}}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
 .tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:6px 0 12px}
@@ -157,6 +157,20 @@ tfoot td{font-weight:600;border-bottom:0}
 .hb .t{height:16px;background:var(--grid);border-radius:4px;position:relative}
 .hb .f{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
 .hb .n{text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.kg{display:flex;flex-direction:column;gap:12px;margin:10px 0 8px}
+.kl{font-size:.86rem;color:var(--ink-2);line-height:1.35}
+.kl b{color:var(--ink);font-weight:600}
+.kline{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:5px}
+.kcells{display:flex;gap:4px}
+.kc{display:inline-grid;place-items:center;width:28px;height:22px;border-radius:5px;background:var(--grid);font-size:.75rem;font-weight:600;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.kc.on{background:var(--c3);color:#fff}
+.kc.next{background:transparent;box-shadow:inset 0 0 0 2px var(--up);color:var(--ink-2)}
+.legend .kc{width:20px;height:16px;font-size:.68rem}
+.kt{font-size:.82rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+td.pos{background:color-mix(in srgb,var(--c3) 16%,transparent)}
+td.neg{background:color-mix(in srgb,var(--up) 16%,transparent)}
+tr.kb td{color:var(--ink-muted)}
+.calc label{display:inline-flex;align-items:center;gap:6px}
 footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--grid);font-size:.84rem;color:var(--ink-muted)}
 @media(max-width:600px){
   .wrap{padding:20px 14px 40px}
@@ -172,11 +186,12 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--grid);font-si
   <div class="topbar"><a href="../">← Toutes les analyses</a><button type="button" class="theme" id="theme" aria-pressed="false">Thème clair</button></div>
 
   <h1>Coût de la vie : qu’est-ce qui a vraiment augmenté ?</h1>
-  <p class="meta">France · depuis l’euro (2002-2025) et sur 60 ans (1960-2025) · Recherche documentaire et calculs : Claude Opus 5.5 (Anthropic) · 8 décembre 2026</p>
+  <p class="meta">France · depuis l’euro (2002-2025), sur 60 ans (1960-2025) et coût des enfants · Recherche documentaire et calculs : Claude Opus 5.5 (Anthropic) · 8 décembre 2026</p>
 
   <div class="tabs" role="tablist" id="tabs">
     <button type="button" role="tab" id="tab-euro" aria-controls="panel-euro" aria-selected="true">Depuis l’euro<span class="yr"> · 2002-2025</span></button>
     <button type="button" role="tab" id="tab-long" aria-controls="panel-long" aria-selected="false" tabindex="-1">Sur 60 ans<span class="yr"> · 1960-2025</span></button>
+    <button type="button" role="tab" id="tab-enfants" aria-controls="panel-enfants" aria-selected="false" tabindex="-1">Combien d’enfants ?</button>
   </div>
 
   <section role="tabpanel" id="panel-euro" aria-labelledby="tab-euro">
@@ -212,6 +227,7 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--grid);font-si
       </div>
     </div>
     <p class="howto">En résumé : un ménage moyen peut s’offrir davantage de biens et de services courants qu’en 2002, mais se constituer un patrimoine immobilier lui demande nettement plus d’effort. La suite détaille poste par poste ; l’onglet « Sur 60 ans » remonte à 1960.</p>
+    <p class="howto"><b id="bilan-enfants"></b> Détail dans l’onglet « Combien d’enfants ? ».</p>
   </section>
 
   <div class="card howto">
@@ -322,6 +338,59 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--grid);font-si
       <li><b>Par ménage ou par personne.</b> Le niveau de vie par unité de consommation (Insee) tient compte de la taille des ménages ; le revenu par ménage, utilisé pour le logement, progresse moins, car les ménages sont plus petits qu’en 1970.</li>
       <li><b>Logement.</b> Le ratio de Friggit rapporte l’indice Notaires-Insee des logements anciens au revenu disponible par ménage ; ses valeurs après 2020 viennent d’un prolongement d’Eco3min, pas de l’IGEDD.</li>
       <li><b>Dépenses pré-engagées.</b> 13 % au début des années 1960 (Observatoire des inégalités, d’après l’Insee) et 30,3 % en 2024 (Insee, base 2020) : les bases des comptes nationaux diffèrent ; l’ordre de grandeur est fiable, pas la décimale.</li>
+    </ul>
+  </section>
+
+  <section role="tabpanel" id="panel-enfants" aria-labelledby="tab-enfants" hidden>
+    <p class="lede">Combien d’enfants un couple de 25 à 39 ans peut-il élever sans passer sous le budget « décent » ? Ce budget est le minimum pour vivre dignement et participer à la vie sociale, défini par des groupes de citoyens puis chiffré par le Crédoc et l’Ires pour l’Onpes, dans deux villes moyennes (Dijon et Tours). On le compare, en euros 2025, aux ressources du couple : salaires nets, prestations familiales, prime d’activité et aides au logement, moins l’impôt sur le revenu. La réponse dépend du logement : locataire du privé, locataire HLM ou accédant à la propriété.</p>
+    <p class="key" id="enf-resume"></p>
+    <ul class="legend"><li><span class="kc on" aria-hidden="true">1</span>enfant possible au budget décent</li><li><span class="kc next" aria-hidden="true">2</span>premier enfant qui fait passer sous ce budget</li></ul>
+
+    <section class="ccard">
+      <h2>Ce que coûte un enfant : les repères</h2>
+      <ul class="fix">
+        <li><b>Budget décent (Onpes) :</b> un premier enfant ajoute, pour un couple locataire du privé, 701 € par mois à 0-2 ans, 716 € à 3-10 ans, 755 € à 11-14 ans et 872 € à 15-17 ans (prix 2014). En HLM : 578 à 771 €. Actualisé en 2025 et moyenné sur 18 ans, cela fait environ 900 € (privé) et 830 € (HLM) par mois.</li>
+        <li><b>Échelle officielle de l’Insee :</b> un enfant de moins de 14 ans compte pour 0,3 unité de consommation, un plus âgé pour 0,5 ; pour garder son niveau de vie, un couple a besoin de 20 % de revenu en plus par jeune enfant et de 33 % au-delà de 14 ans.</li>
+        <li><b>Coût moyen mesuré :</b> 967 € par mois pour un enfant de 3 à 19 ans selon l’échelle Insee, 781 € selon le budget décent (2015). Les aides en compensent 34 % ou 26 % en moyenne ; selon l’échelle Insee, la part compensée va de 99 % pour les 10 % de familles les plus modestes à 10 % pour les 10 % les plus aisées.</li>
+        <li><b>Coût pour la société :</b> environ 1 500 € par mois par enfant de moins de 20 ans, dépenses publiques comprises ; les familles en paient 37 %, et 62 % si l’on compte le temps des parents (Haut Conseil de la famille, 2015).</li>
+        <li><b>Coût indirect pour les mères :</b> cinq ans après une naissance, leurs revenus salariaux sont inférieurs de 25 % à ce qu’ils auraient été sans enfant ; pour les plus bas salaires, la baisse moyenne atteint 40 %. Pour les pères, l’effet est quasi nul (Insee, 2019).</li>
+      </ul>
+    </section>
+
+    <section class="ccard">
+      <h2>Locataire du privé</h2>
+      <p class="csub" id="enf-txt-prive"></p>
+      <div class="kg" id="enf-prive"></div>
+      <details><summary>Détail : reste par mois après le budget décent, selon le nombre d’enfants</summary><div class="tw" id="enf-tab-prive"></div></details>
+    </section>
+
+    <section class="ccard">
+      <h2>Locataire HLM</h2>
+      <p class="csub" id="enf-txt-hlm"></p>
+      <div class="kg" id="enf-hlm"></div>
+      <details><summary>Détail : reste par mois après le budget décent, selon le nombre d’enfants</summary><div class="tw" id="enf-tab-hlm"></div></details>
+    </section>
+
+    <section class="ccard">
+      <h2>Accédant à la propriété</h2>
+      <p class="csub" id="enf-txt-acces"></p>
+      <div class="calc">
+        <label>Prix au m² <input type="number" id="enf-prix" min="500" step="100" value="2680"> €</label>
+        <label>Taux du crédit, assurance comprise <input type="number" id="enf-taux" min="0" max="15" step="0.1" value="3.5"> %</label>
+      </div>
+      <p class="src" id="enf-credit"></p>
+      <div class="kg" id="enf-acces"></div>
+      <details><summary>Détail : reste par mois après le budget décent, selon le nombre d’enfants</summary><div class="tw" id="enf-tab-acces"></div></details>
+    </section>
+
+    <h2>Méthode et limites (enfants)</h2>
+    <ul class="fix">
+      <li><b>Budget décent.</b> Budgets de référence de l’Onpes pour un couple d’actifs à Dijon et Tours (2014) : 1 985 € par mois sans enfant en HLM, 2 133 € dans le privé ; 3 284 € et 3 515 € avec deux adolescents. Le coût d’un premier enfant vient du rapport Crédoc-Ires (moyenne des tranches d’âge sur 18 ans). Les enfants suivants coûtent un peu moins : le facteur (0,81 en HLM, 0,68 dans le privé) est tiré du budget à deux enfants ; on l’applique aussi au 3e et au 4e enfant, que l’Onpes n’a pas chiffrés. Montants actualisés par l’indice des prix (×1,21 de 2014 à 2025) ; le rapport du CNLE de 2022 confirme cet ordre de grandeur (3 381 € en 2018 pour le couple avec deux adolescents en HLM).</li>
+      <li><b>Ce que le budget de 2014 compte en trop ou en moins.</b> Il inclut la taxe d’habitation et la redevance audiovisuelle, supprimées depuis : il surestime donc un peu les besoins (quelques dizaines d’euros par mois). Il suppose deux parents qui travaillent : pour un couple dont un parent reste au foyer, la garde et un trajet domicile-travail coûtent moins. Il ne tient pas compte des loyers des grandes villes, nettement plus élevés qu’à Dijon ou Tours.</li>
+      <li><b>Revenus des 25-39 ans.</b> Revenu salarial net médian (23 480 € par an) et moyen (29 790 €) des 25-39 ans en 2023 (Insee), portés en 2025 par la hausse du salaire moyen (+2,3 %) : environ 2 000 € et 2 540 € par mois. SMIC net : 1 426 €. Neuvième décile : 4 441 € (salaire en équivalent temps plein du secteur privé, tous âges, 2025).</li>
+      <li><b>Prestations et impôt (2025).</b> Allocations familiales, complément familial, allocation de base de la Paje et allocation de rentrée scolaire, moyennées sur les 18 ans de l’enfant ; prime d’activité (barème d’avril 2025) ; aides au logement calées sur les cas types de la Drees (locataire en zone 2) ; impôt sur le revenu au barème des revenus 2025, avec quotient familial. Pour le couple au SMIC dont un parent reste au foyer, ce calcul retrouve à 120 € près les revenus disponibles publiés par la Drees. Les aides à la garde sont déjà déduites du coût de garde du budget décent.</li>
+      <li><b>Accédant.</b> Même budget que le locataire du privé, mais la mensualité d’un crédit remplace le loyer : logement de 45 m² sans enfant, puis 65, 80, 95 et 110 m² (une chambre par enfant, surfaces supposées), au prix du m² choisi (2 680 € : prix médian d’un appartement à Dijon en 2025), crédit sur 25 ans. La banque ne prête que si la mensualité reste sous 35 % des revenus (norme du HCSF). Il faut aussi un apport pour les frais de notaire (environ 7,5 % du prix), non compté dans le budget mensuel. Les aides au logement ne sont pas comptées pour l’accédant.</li>
+      <li><b>Lecture.</b> « 2 enfants » signifie que le couple reste au-dessus du budget décent avec deux enfants mais passe en dessous avec un troisième. Un couple peut avoir plus d’enfants que ce chiffre : il vit alors sous le budget décent, ce qui ne veut pas dire dans la pauvreté.</li>
     </ul>
   </section>
 
@@ -760,7 +829,9 @@ function drawLong() {
       if (on && focus) t.focus();
     });
     if (id === 'tab-long') drawLong();
-    try { history.replaceState(null, '', id === 'tab-long' ? '#sur-60-ans' : location.pathname + location.search); } catch (e) {}
+    if (id === 'tab-enfants') renderEnfants();
+    const H = { 'tab-long': '#sur-60-ans', 'tab-enfants': '#combien-d-enfants' };
+    try { history.replaceState(null, '', H[id] || location.pathname + location.search); } catch (e) {}
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => show(t.id));
@@ -768,9 +839,268 @@ function drawLong() {
       if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); const n = tabs[(i + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; show(n.id, true); }
     });
   });
-  if (location.hash === '#sur-60-ans') show('tab-long');
+  window.__showTab = show;
   let tm = null;
   window.addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if (!document.getElementById('panel-long').hidden) drawLong(); }, 150); });
+})();
+
+/* Modèle « combien d'enfants peut se permettre un couple de 25-39 ans » — budget décent Onpes, 2025.
+   Toutes les sommes en euros par mois. */
+const M = (function () {
+  const CPI = 1.208; // prix 2014 -> 2025 (indice des prix Insee, inflation annuelle chaînée)
+  // Budgets de référence Onpes 2014 (ville moyenne : Dijon, Tours), couple d'actifs
+  const B0 = { hlm: 1985, prive: 2133 };          // couple sans enfant
+  const B2 = { hlm: 3284, prive: 3515 };          // couple + 2 enfants (11-14 et 15-17 ans)
+  // Coût additionnel d'un premier enfant (Crédoc-Ires 2014, figure 40), par tranche d'âge
+  const C1 = { hlm: [578, 713, 654, 771], prive: [701, 716, 755, 872] };
+  const YRS = [3, 8, 4, 3]; // 0-2, 3-10, 11-14, 15-17 ans
+  const avg = (a) => a.reduce((s, v, i) => s + v * YRS[i], 0) / 18;
+  const c1 = { hlm: avg(C1.hlm), prive: avg(C1.prive) };
+  // facteur pour les enfants suivants, calé sur le budget à deux adolescents
+  const f = { hlm: (B2.hlm - B0.hlm - C1.hlm[3]) / C1.hlm[2], prive: (B2.prive - B0.prive - C1.prive[3]) / C1.prive[2] };
+  function budget(kind, n) { // kind: hlm | prive
+    let b = B0[kind] + (n >= 1 ? c1[kind] : 0) + Math.max(0, n - 1) * c1[kind] * f[kind];
+    return b * CPI;
+  }
+  // Logement pour l'accédant : un logement de même taille, acheté à crédit
+  const SURF = [45, 65, 80, 95, 110]; // T2 à T6 : une chambre par enfant (hypothèse de surface)
+  const LOYER_M2 = 13.3;               // loyer de marché, Dijon 2025 (carte des loyers)
+  function mensualite(capital, tauxAnnuel, annees) {
+    const r = tauxAnnuel / 12, n = annees * 12;
+    return capital * r / (1 - Math.pow(1 + r, -n));
+  }
+  // ---------------------------------------------------------------- transferts 2025
+  const SMIC_H = 11.88;
+  const PA = { forf: 633.21, taux: 0.5985, bonMax: 184.27, bonA: 59 * SMIC_H, bonB: 120 * SMIC_H, flog: [0, 75.99, 151.97, 188.06] };
+  function forfaitPA(n) { return PA.forf * (1.5 + 0.3 * Math.min(n, 2) + 0.4 * Math.max(0, n - 2)); }
+  function bonus(e) { if (e < PA.bonA) return 0; return Math.min(PA.bonMax, (e - PA.bonA) / (PA.bonB - PA.bonA) * PA.bonMax); }
+  const BMAF = 151.80 / 0.32;
+  function af(n, rnc) { // allocations familiales, avril 2025, modulées
+    if (n < 2) return 0;
+    const pl = { 2: [74966, 99922], 3: [81212, 106168] };
+    const p = n <= 3 ? pl[n] : [81212 + 6246 * (n - 3), 106168 + 6246 * (n - 3)];
+    let a = BMAF * (0.32 + 0.41 * (n - 2));
+    if (rnc > p[1]) a /= 4; else if (rnc > p[0]) a /= 2;
+    return a;
+  }
+  function cf(n, rnc, deuxRev) { // complément familial (3 enfants ou plus de 3 ans et plus) ; plafonds 2026
+    if (n < 3) return 0;
+    const base = deuxRev ? 54724 : 44735, maj = deuxRev ? 27367 : 22372;
+    const extra = n - 3;
+    if (rnc <= maj + 3729 * extra) return BMAF * 0.6248;
+    if (rnc <= base + 7456 * extra) return BMAF * 0.4165;
+    return 0;
+  }
+  function paje(n, rnc, deuxRev) { // allocation de base, moyennée sur 18 ans (3 ans sur 18) et par enfant
+    if (n < 1) return 0;
+    const pl1 = deuxRev ? [41055, 47268, 54724, 62180] : [31066, 37279, 44735, 52191];
+    const p = pl1[Math.min(n, 4) - 1] + Math.max(0, n - 4) * 7456;
+    let a = 0;
+    if (rnc <= p) a = 196.60; else if (rnc <= p * 1.195) a = 98.30;
+    return a * n * 3 / 18;
+  }
+  function ars(n, rnc) { // allocation de rentrée scolaire 2025, moyennée sur 0-17 ans
+    if (n < 1) return 0;
+    const plaf = 28956 + 6682 * (n - 1);
+    if (rnc > plaf) return 0;
+    const parEnfant = (423.48 * 5 + 446.85 * 4 + 462.33 * 3) / 18 / 12;
+    return parEnfant * n;
+  }
+  // aides au logement : calées sur les cas types Drees (janvier 2025, couple locataire du privé, zone 2)
+  const AL1 = [73, 211, 304, 402, 500], ALX = [1605, 2032, 2425, 2960, 3495];
+  function al(n, earn) {
+    const k = Math.min(n, 4);
+    if (earn >= ALX[k]) return 0;
+    if (earn <= 1426) return AL1[k];
+    return AL1[k] * (ALX[k] - earn) / (ALX[k] - 1426);
+  }
+  // impôt sur le revenu, barème des revenus 2025
+  function ir(netAnnuelParPersonne, n) {
+    const imp = netAnnuelParPersonne.map((x) => { const ni = x * 1.036; const ab = Math.min(14426, Math.max(504, ni * 0.1)); return x > 0 ? Math.max(0, ni - ab) : 0; });
+    const R = imp.reduce((a, b) => a + b, 0);
+    const bar = (q) => { const T = [[11600, 0], [29579, 0.11], [84577, 0.30], [181917, 0.41], [Infinity, 0.45]]; let t = 0, prev = 0; for (const [lim, r] of T) { if (q > prev) t += (Math.min(q, lim) - prev) * r; prev = lim; } return t; };
+    const parts = 2 + 0.5 * Math.min(n, 2) + Math.max(0, n - 2);
+    const sans = 2 * bar(R / 2);
+    const avec = parts * bar(R / parts);
+    const demiParts = (parts - 2) * 2;
+    let t = Math.max(avec, sans - 1791 * demiParts);
+    if (t < 3277) t = Math.max(0, t - (1483 - 0.4525 * t));
+    return t / 12;
+  }
+  function ressources(salaires, n, logement) { // salaires : [net mensuel adulte 1, adulte 2]
+    const earn = salaires[0] + salaires[1];
+    const deuxRev = salaires[0] * 12 >= 6306 && salaires[1] * 12 >= 6306;
+    const rnc = earn * 12 * 1.036 * 0.9; // revenu net catégoriel approché
+    const AF = af(n, rnc), CF = cf(n, rnc, deuxRev), AB = paje(n, rnc, deuxRev), ARS = ars(n, rnc);
+    const AL = logement === 'acces' ? 0 : al(n, earn);
+    const pers = 2 + n;
+    const flog = AL > 0 ? PA.flog[Math.min(pers, 3)] : 0;
+    const fo = forfaitPA(n);
+    const resPA = earn + AF + CF + AB + flog;
+    let P = fo + PA.taux * earn + bonus(salaires[0]) + bonus(salaires[1]) - Math.max(fo, resPA);
+    if (P < 15) P = 0;
+    const IR = ir([salaires[0] * 12, salaires[1] * 12], n);
+    const total = earn + AF + CF + AB + ARS + AL + P - IR;
+    return { earn, AF, CF, AB, ARS, AL, PA: P, IR, total };
+  }
+  function besoin(logement, n, opt) {
+    if (logement === 'hlm') return budget('hlm', n);
+    if (logement === 'prive') return budget('prive', n);
+    // accédant : budget du privé + (mensualité - loyer de marché) pour la même surface
+    const s = SURF[Math.min(n, 4)];
+    const prix = s * opt.prixM2;
+    const m = mensualite(prix, opt.taux, opt.duree);
+    return budget('prive', n) + m - s * LOYER_M2;
+  }
+  function credit(n, opt) { const s = SURF[Math.min(n, 4)]; const prix = s * opt.prixM2; return { surface: s, prix, mens: mensualite(prix, opt.taux, opt.duree), apport: prix * 0.075 }; }
+  return { budget, besoin, ressources, credit, c1, f, CPI, SURF, LOYER_M2 };
+})();
+
+/* ------------------------------------------------------------ onglet enfants */
+const PROFILS = [
+  { nom: 'Un SMIC, l’autre parent au foyer', s: [1426, 0] },
+  { nom: 'Un revenu médian, l’autre au foyer', s: [2001, 0] },
+  { nom: 'Deux SMIC', s: [1426, 1426] },
+  { nom: 'Deux revenus médians', s: [2001, 2001] },
+  { nom: 'Deux revenus moyens', s: [2539, 2539] },
+  { nom: 'Deux salaires du 9e décile', s: [4441, 4441] }
+];
+const NMAX = 4;
+const feur = (v) => (v < 0 ? '−' : '+') + Math.abs(Math.round(v / 10) * 10).toLocaleString('fr-FR') + ' €';
+const eur0 = (v) => Math.round(v).toLocaleString('fr-FR') + ' €';
+const ENF_SRC = [
+  ['Favrat, Marc, Pucci, « Les dispositifs sociaux et fiscaux en faveur des familles : quelle compensation du coût des enfants ? », Économie et Statistique, Insee, 2015', 'https://www.insee.fr/fr/statistiques/fichier/1303219/ES478A.pdf'],
+  ['Crédoc-Ires, Budgets de référence Onpes, rapport final, juillet 2014', 'https://www.credoc.fr/download/pdf/Sou/Budgets_de_Reference.pdf'],
+  ['Banque des Territoires, budgets de référence de l’Onpes (2015)', 'https://www.banquedesterritoires.fr/1424-euros-le-budget-de-reference-pour-vivre-decemment-selon-lonpes'],
+  ['CNLE, budgets de référence 2022, communiqué', 'https://solidarites.gouv.fr/sites/solidarite/files/2023-03/communique_de_presse_cnle_rapport_sur_les_bdr_2022_def-2.pdf'],
+  ['Haut Conseil de la famille, « Le coût de l’enfant », synthèse, 2015', 'https://hcfea.gouv.fr/sites/hcfea/files/2025-12/synthese_cout_de_l_enfant_def_0.pdf'],
+  ['Drees, échelles d’équivalence et coût de l’enfant, Dossier n° 108, 2023', 'https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/les-dossiers-de-la-drees/comment-mieux-prendre-en-compte-la'],
+  ['Insee Analyses n° 48, effets de l’arrivée d’un enfant sur les revenus des mères, 2019', 'https://insee.fr/fr/statistiques/4226475'],
+  ['Insee, revenu salarial selon l’âge, 2023', 'https://www.insee.fr/fr/statistiques/8733097'],
+  ['Insee Première n° 2132, salaires du secteur privé en 2025', 'https://www.insee.fr/fr/statistiques/fichier/9087193/ip2132.pdf'],
+  ['Drees, cas types 2025 (Minima sociaux, fiche 04)', 'https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2004%20-%20La%20combinaison%20des%20prestations%20et%20ses%20effets%20sur%20le%20niveau%20de%20vie.pdf'],
+  ['Drees, la prime d’activité (Minima sociaux, fiche 30)', 'https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2030%20-%20La%20prime%20d%27activit%C3%A9.pdf'],
+  ['Service-public, plafonds des allocations familiales 2025', 'https://www.service-public.gouv.fr/particuliers/actualites/A15418'],
+  ['Caf, barème du complément familial', 'https://www.caf.fr/professionnels/offres-et-services/accompagnement-des-allocataires/bareme-complement-familial'],
+  ['Caf, barème de l’allocation de base de la Paje', 'https://caf.fr/professionnels/offres-et-services/accompagnement-des-allocataires/bareme-prime-la-naissance-et-allocation-de-base'],
+  ['Gouvernement, allocation de rentrée scolaire 2025', 'https://www.info.gouv.fr/actualite/allocation-de-rentree-scolaire-2025-les-dates-a-connaitre'],
+  ['Service-public, barème de l’impôt sur le revenu', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1419'],
+  ['BOFiP, décote de l’impôt sur le revenu', 'https://bofip.impots.gouv.fr/doctrine/pgp/2495-PGP%23La_reduction_dimpot_prevue__11'],
+  ['ACPR, le financement de l’habitat en 2025', 'https://acpr.banque-france.fr/system/files/2026-07/202607_AS183_Financement_habitat_2025.pdf'],
+  ['Banque de France, panorama des prêts à l’habitat, juillet 2026', 'https://www.banque-france.fr/system/files/2026-09/Panorama-prets-immobiliers-menages_juillet_2026.pdf']
+];
+const ENF_WEAK = [
+  ['CFDT, montant de l’allocation de base de la Paje en 2025', 'https://www.cfdt.fr/portail/vos-droits/protection-sociale/prestations-sociales/prestations-familiales-rec_66777'],
+  ['Fiscalonline, plafond du quotient familial', 'https://fiscalonline.com/patrimoine/Impot-sur-le-revenu-le-bareme-de-l-impot-2025-sur-les-revenus-de-l-annee-2024'],
+  ['Moneyvox, budgets de référence de l’Onpes dans le privé (2015)', 'https://www.moneyvox.fr/votre-argent/actualites/50963/1.424-euros-le-revenu-mensuel-minimum-pour-vivre-decemment'],
+  ['Habity, prix et loyers à Dijon (d’après DVF et la carte des loyers 2025)', 'https://habity.fr/ville/dijon-21/immobilier']
+];
+
+function enfOpt() {
+  const p = Number(document.getElementById('enf-prix').value) || 2680;
+  const t = Number(document.getElementById('enf-taux').value);
+  return { prixM2: Math.max(500, p), taux: (isFinite(t) ? Math.max(0, t) : 3.5) / 100, duree: 25 };
+}
+function enfCalc(lg, opt) {
+  return PROFILS.map((p) => {
+    const marges = [], okv = [];
+    let max = -1;
+    for (let n = 0; n <= NMAX; n++) {
+      const r = M.ressources(p.s, n, lg), b = M.besoin(lg, n, opt);
+      let ok = r.total - b >= 0;
+      let hc = false;
+      if (lg === 'acces') { const c = M.credit(n, opt); if (c.mens > 0.35 * (p.s[0] + p.s[1])) { ok = false; hc = true; } }
+      marges.push({ m: r.total - b, r: r.total, b: b, hcsf: hc });
+      okv.push(ok);
+      if (ok && max === n - 1) max = n;
+    }
+    return { p: p, marges: marges, max: max };
+  });
+}
+function enfChart(host, res, lg) {
+  host.innerHTML = '';
+  res.forEach((x) => {
+    const row = el('div', 'kr');
+    const lab = el('div', 'kl');
+    lab.appendChild(el('b', null, x.p.nom));
+    lab.appendChild(el('span', null, ' · ' + Math.round(x.p.s[0] + x.p.s[1]).toLocaleString('fr-FR') + ' € nets par mois'));
+    row.appendChild(lab);
+    const line = el('div', 'kline');
+    const cells = el('div', 'kcells');
+    for (let k = 1; k <= NMAX; k++) {
+      const c = el('span', 'kc' + (k <= x.max ? ' on' : (k === x.max + 1 ? ' next' : '')));
+      c.textContent = String(k);
+      const mm = x.marges[k];
+      c.title = k + (k > 1 ? ' enfants' : ' enfant') + ' : ' + (mm.m >= 0 ? 'reste ' : 'manque ') + Math.abs(Math.round(mm.m)).toLocaleString('fr-FR') + ' € par mois' + (mm.hcsf ? ' (crédit refusé : mensualité au-delà de 35 % des revenus)' : '');
+      cells.appendChild(c);
+    }
+    line.appendChild(cells);
+    let txt;
+    if (x.max < 0) txt = 'aucun : sous le budget décent même sans enfant (' + feur(x.marges[0].m) + ')';
+    else if (x.max >= NMAX) txt = NMAX + ' enfants ou plus (reste ' + feur(x.marges[NMAX].m) + ')';
+    else {
+      const nx = x.marges[x.max + 1];
+      txt = (x.max === 0 ? 'aucun' : x.max + (x.max > 1 ? ' enfants' : ' enfant')) + ' · le ' + (x.max + 1) + (x.max === 0 ? 'er' : 'e') + ' : ' + (nx.hcsf && nx.m >= 0 ? 'crédit refusé (35 %)' : feur(nx.m) + ' par mois');
+    }
+    line.appendChild(el('span', 'kt', txt));
+    row.appendChild(line);
+    host.appendChild(row);
+  });
+}
+function enfTable(host, res) {
+  host.innerHTML = '';
+  const t = el('table'); const th = el('thead'); const tr = el('tr');
+  tr.appendChild(el('th', null, 'Profil'));
+  for (let n = 0; n <= NMAX; n++) tr.appendChild(el('th', 'n', n === 0 ? 'Sans enfant' : n + (n > 1 ? ' enfants' : ' enfant')));
+  th.appendChild(tr); t.appendChild(th);
+  const tb = el('tbody');
+  const rb = el('tr'); rb.appendChild(el('td', null, 'Budget décent')); res[0].marges.forEach((m) => rb.appendChild(el('td', 'n', eur0(m.b)))); rb.className = 'kb'; tb.appendChild(rb);
+  res.forEach((x) => {
+    const r = el('tr'); r.appendChild(el('td', null, x.p.nom));
+    x.marges.forEach((m) => { const td = el('td', 'n ' + (m.m >= 0 && !m.hcsf ? 'pos' : 'neg'), feur(m.m) + (m.hcsf ? ' *' : '')); td.title = 'ressources ' + eur0(m.r) + ', budget ' + eur0(m.b); r.appendChild(td); });
+    tb.appendChild(r);
+  });
+  t.appendChild(tb); host.appendChild(t);
+  if (res.some((x) => x.marges.some((m) => m.hcsf))) host.appendChild(el('p', 'src', '* Crédit refusé : la mensualité dépasse 35 % des revenus.'));
+}
+function phrase(res, lg) {
+  const d = res[3], s = res[2];
+  const nb = (x) => x.max < 0 ? 'aucun enfant' : x.max === 0 ? 'aucun enfant' : x.max >= NMAX ? NMAX + ' enfants ou plus' : x.max + (x.max > 1 ? ' enfants' : ' enfant');
+  const un = res[1].marges[0].m < 0 ? ' Avec un seul revenu médian, le couple est sous le budget décent dès le départ (' + feur(res[1].marges[0].m) + ' par mois sans enfant).' : '';
+  return 'Un couple aux revenus médians des 25-39 ans peut se permettre ' + nb(d) + ' ; un couple à deux SMIC, ' + nb(s) + '.' + un;
+}
+function renderEnfants() {
+  const opt = enfOpt();
+  const out = {};
+  ['prive', 'hlm', 'acces'].forEach((lg) => {
+    const res = enfCalc(lg, opt); out[lg] = res;
+    enfChart(document.getElementById('enf-' + lg), res, lg);
+    enfTable(document.getElementById('enf-tab-' + lg), res);
+    document.getElementById('enf-txt-' + lg).textContent = phrase(res, lg);
+  });
+  const c1 = M.credit(1, opt), c2 = M.credit(2, opt);
+  document.getElementById('enf-credit').textContent = 'Avec ces hypothèses : un 65 m² coûte ' + eur0(c1.prix) + ' (mensualité ' + eur0(c1.mens) + ' sur 25 ans, apport d’environ ' + eur0(c1.apport) + ' pour les frais) ; un 80 m² coûte ' + eur0(c2.prix) + ' (mensualité ' + eur0(c2.mens) + ').';
+  return out;
+}
+function resumeEnfants() {
+  const opt = { prixM2: 2680, taux: 0.035, duree: 25 };
+  const r = { prive: enfCalc('prive', opt), hlm: enfCalc('hlm', opt), acces: enfCalc('acces', opt) };
+  const nb = (x) => x.max <= 0 ? 'aucun' : x.max >= NMAX ? NMAX + ' ou plus' : String(x.max);
+  const smic = r.prive[2], med = r.prive[3], moy = r.prive[4];
+  const hlmSmic = r.hlm[2], hlmMed = r.hlm[3];
+  let t = 'Au budget décent, combien d’enfants pour un couple de 25-39 ans locataire du privé ? À deux SMIC : ' + nb(smic);
+  if (hlmSmic.max !== smic.max) t += ' (' + nb(hlmSmic) + ' en HLM)';
+  else if (hlmSmic.marges[1].m < 0 && hlmSmic.marges[1].m > -50) t += ' (en HLM, le premier enfant manque de ' + Math.abs(Math.round(hlmSmic.marges[1].m)) + ' € par mois)';
+  t += ' ; aux revenus médians : ' + nb(med);
+  if (hlmMed.max !== med.max) t += ' (' + nb(hlmMed) + ' en HLM)';
+  t += ' ; aux revenus moyens : ' + nb(moy) + '. Avec un seul revenu médian, le couple est déjà sous le budget décent sans enfant.';
+  return t;
+}
+(function () {
+  ['enf-prix', 'enf-taux'].forEach((id) => document.getElementById(id).addEventListener('input', renderEnfants));
+  const t = resumeEnfants();
+  const a = document.getElementById('bilan-enfants'); if (a) a.textContent = t;
+  const b = document.getElementById('enf-resume'); if (b) b.textContent = t;
 })();
 
 /* ------------------------------------------------------------ sources */
@@ -781,6 +1111,8 @@ function drawLong() {
   AUTO.src.forEach(([t, u], k) => add(t, u, AUTO.weak.includes(k)));
   EXTRA_SRC.forEach(([t, u]) => add(t, u, false));
   LONG_SRC.forEach(([t, u]) => add(t, u, false));
+  ENF_SRC.forEach(([t, u]) => add(t, u, false));
+  ENF_WEAK.forEach(([t, u]) => add(t, u, true));
   const ul = document.getElementById('refs');
   [...vus.entries()].sort((a, b) => a[1][0].localeCompare(b[1][0], 'fr')).forEach(([u, [t, f]]) => { const li = el('li'); li.appendChild(lien(t, u)); if (f) { li.appendChild(document.createTextNode(' ')); li.appendChild(el('span', 'weak', 'source faible')); } ul.appendChild(li); });
 })();
@@ -797,6 +1129,9 @@ function drawLong() {
   });
   sync();
 })();
+/* onglet demandé dans l’adresse, une fois tout le script chargé */
+if (location.hash === '#sur-60-ans') window.__showTab('tab-long');
+if (location.hash === '#combien-d-enfants') window.__showTab('tab-enfants');
 </script>
 </body>
 </html>
