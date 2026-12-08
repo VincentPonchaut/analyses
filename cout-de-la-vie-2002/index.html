@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Depuis l’euro, qu’est-ce qui a vraiment augmenté ? Prix et revenus, 2002-2025</title>
-<meta name="description" content="Quinze postes de dépense des ménages et l’achat d’un logement, classés du plus fort au plus faible renchérissement entre 2002 et 2025, rapportés aux revenus, avec l’écart en euros par ménage.">
+<title>Coût de la vie : qu’est-ce qui a vraiment augmenté ? Depuis l’euro et sur 60 ans</title>
+<meta name="description" content="Ce qui coûte plus et ce qui coûte moins d’effort qu’avant : quinze postes de dépense et l’achat d’un logement depuis 2002, en euros par ménage, et les courbes longues depuis 1960 (niveau de vie, logement, propriété, crédit).">
 <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <style>
 :root{
@@ -13,6 +13,7 @@
   --ink:#ffffff; --ink-2:#c3c2b7; --ink-muted:#898781;
   --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,.10);
   --acc:#3987e5; --up:#d95926; --down:#3987e5; --vn:#8c6fd6; --vo:#199e70;
+  --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#8c6fd6; --c0:#5b6170;
 }
 :root[data-theme="light"]{
   color-scheme:light;
@@ -20,6 +21,7 @@
   --ink:#0b0b0b; --ink-2:#52514e; --ink-muted:#898781;
   --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,.10);
   --acc:#2a78d6; --up:#eb6834; --down:#2a78d6; --vn:#7656c4; --vo:#1baf7a;
+  --c1:#2a78d6; --c2:#eb6834; --c3:#1baf7a; --c4:#7656c4; --c0:#b9b8b0;
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -113,6 +115,48 @@ tfoot td{font-weight:600;border-bottom:0}
 .refs{padding-left:1.3em;font-size:.82rem;color:var(--ink-2)}
 .refs li{margin-bottom:5px}
 .weak{font-size:.72rem;padding:0 5px;border:1px solid var(--axis);border-radius:999px;color:var(--ink-muted);white-space:nowrap}
+.tabs{display:flex;gap:2px;margin:20px 0 18px;border-bottom:1px solid var(--ring);overflow-x:auto}
+.tabs button{font:inherit;font-size:.95rem;color:var(--ink-2);background:transparent;border:0;border-bottom:2px solid transparent;padding:8px 12px;cursor:pointer;margin-bottom:-1px;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+@media(max-width:600px){.tabs .yr{display:none}.tabs button{flex:1 1 0}}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:6px 0 12px}
+.col{background:var(--surface-2);border-radius:10px;padding:12px 14px}
+.col h3{margin:0 0 8px;font-size:.95rem;line-height:1.3;display:flex;align-items:baseline;gap:8px}
+.col h3 .dot{width:10px;height:10px;border-radius:3px;flex:none;transform:translateY(1px)}
+.col ul{margin:0;padding-left:1.1em;font-size:.88rem;color:var(--ink-2)}
+.col li{margin-bottom:7px}
+.col li b{color:var(--ink)}
+.ccard{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:16px 16px 12px;margin:16px 0}
+.ccard h2{margin:0 0 4px;font-size:1.08rem}
+.ccard .csub{font-size:.86rem;color:var(--ink-2);margin:0 0 10px}
+.lc{position:relative;outline:none;touch-action:pan-y}
+.lc svg{display:block;width:100%;overflow:visible}
+.lc .gl{stroke:var(--grid);stroke-width:1}
+.lc .ax{fill:var(--ink-muted);font-size:11px;font-variant-numeric:tabular-nums}
+.lc .ref{stroke:var(--ink-muted);stroke-width:1;stroke-dasharray:3 3}
+.lc .band{fill:var(--ink);opacity:.06}
+.lc .bandlab{fill:var(--ink-muted);font-size:10.5px}
+.lc .lab{font-size:11.5px;font-weight:600;fill:var(--ink)}
+.lc .lab2{font-size:11px;fill:var(--ink-2)}
+.lc .cross{stroke:var(--ink-muted);stroke-width:1}
+.lc:focus-visible{box-shadow:0 0 0 2px var(--acc);border-radius:6px}
+.ltip{position:absolute;top:0;z-index:3;pointer-events:none;background:var(--surface-2);border:1px solid var(--ring);border-radius:8px;padding:6px 10px;font-size:.8rem;line-height:1.45;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.ltip b{font-variant-numeric:tabular-nums}
+.ltip .sw{width:9px;height:9px;margin-right:5px;vertical-align:-1px}
+.cbars{display:flex;align-items:flex-end;gap:14px;height:190px;padding:18px 4px 0;border-bottom:1px solid var(--axis)}
+.cbar{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.cbar .v{font-size:.95rem;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.cbar .b{width:100%;max-width:90px;border-radius:4px 4px 0 0}
+.cx{display:flex;gap:14px;padding:6px 4px 0}
+.cx span{flex:1 1 0;text-align:center;font-size:.8rem;color:var(--ink-2)}
+.hb{display:flex;flex-direction:column;gap:6px}
+.hb .g{font-size:.88rem;font-weight:600;margin-top:6px}
+.hb .r{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:.82rem;color:var(--ink-2)}
+.hb .t{height:16px;background:var(--grid);border-radius:4px;position:relative}
+.hb .f{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.hb .n{text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--grid);font-size:.84rem;color:var(--ink-muted)}
 @media(max-width:600px){
   .wrap{padding:20px 14px 40px}
@@ -127,17 +171,48 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--grid);font-si
 <div class="wrap">
   <div class="topbar"><a href="../">← Toutes les analyses</a><button type="button" class="theme" id="theme" aria-pressed="false">Thème clair</button></div>
 
-  <h1>Depuis l’euro, qu’est-ce qui a vraiment augmenté ?</h1>
-  <p class="meta">France · prix et revenus 2002 → 2025 (2026 quand disponible) · Recherche documentaire et calculs : Claude Opus 5.5 (Anthropic) · 8 décembre 2026</p>
+  <h1>Coût de la vie : qu’est-ce qui a vraiment augmenté ?</h1>
+  <p class="meta">France · depuis l’euro (2002-2025) et sur 60 ans (1960-2025) · Recherche documentaire et calculs : Claude Opus 5.5 (Anthropic) · 8 décembre 2026</p>
 
-  <p class="lede">Entre 2002 et 2025, les prix à la consommation ont été multipliés par <b>1,53</b>. Le revenu disponible par ménage l’a été par <b>1,55</b> environ : une fois l’inflation retirée, il n’a presque pas bougé (+1 %), parce que les ménages sont plus petits. Par personne (unité de consommation), le niveau de vie a progressé de <b>16 %</b> selon l’Insee. Derrière ces moyennes, les postes ont divergé : le tabac, l’énergie du logement et l’achat d’un logement ont décroché, tandis que le téléphone et l’informatique, les vêtements et les meubles coûtent moins d’effort qu’en 2002.</p>
+  <div class="tabs" role="tablist" id="tabs">
+    <button type="button" role="tab" id="tab-euro" aria-controls="panel-euro" aria-selected="true">Depuis l’euro<span class="yr"> · 2002-2025</span></button>
+    <button type="button" role="tab" id="tab-long" aria-controls="panel-long" aria-selected="false" tabindex="-1">Sur 60 ans<span class="yr"> · 1960-2025</span></button>
+  </div>
+
+  <section role="tabpanel" id="panel-euro" aria-labelledby="tab-euro">
+
+  <p class="lede">Entre 2002 et 2025, les prix à la consommation ont été multipliés par <b>1,53</b>. Le revenu disponible par ménage l’a été par <b>1,55</b> environ : une fois l’inflation retirée, il n’a presque pas bougé (+1 % à +6 % selon l’indice de prix retenu), parce que les ménages sont plus petits. Par personne (unité de consommation), le niveau de vie a progressé de <b>16 %</b> selon l’Insee. Derrière ces moyennes, les postes ont divergé : le tabac, l’énergie du logement et l’achat d’un logement ont décroché, tandis que le téléphone et l’informatique, les vêtements et les meubles coûtent moins d’effort qu’en 2002.</p>
 
   <div class="kpis">
     <div class="kpi"><div class="k">Acheter un logement</div><div class="v">×2,20</div><div class="d">prix des logements 2002 → 2025</div></div>
     <div class="kpi"><div class="k">Énergie du logement</div><div class="v">×2,71</div><div class="d">électricité, gaz, fioul</div></div>
-    <div class="kpi"><div class="k">Revenu par ménage</div><div class="v">×1,55</div><div class="d">+1 % hors inflation (estimation)</div></div>
+    <div class="kpi"><div class="k">Revenu par ménage</div><div class="v">×1,55</div><div class="d">+1 à +6 % hors inflation (estimation)</div></div>
     <div class="kpi"><div class="k">Niveau de vie par UC</div><div class="v">×1,78</div><div class="d">+16 % hors inflation (Insee)</div></div>
   </div>
+
+  <section class="card">
+    <h2>Le bilan d’abord : plus de consommation courante, moins de patrimoine</h2>
+    <div class="cols">
+      <div class="col">
+        <h3><span class="dot" style="background:var(--down)"></span>Plus accessible qu’en 2002 : la consommation courante</h3>
+        <ul>
+          <li><b>Niveau de vie par personne +16 %</b> hors inflation entre 2002 et 2025 (Insee, par unité de consommation).</li>
+          <li><b>Biens d’équipement et de confort</b> : vêtements ×1,13, meubles et électroménager ×1,29, loisirs ×1,34, téléphone et informatique ×0,48, quand les revenus ont été multipliés par 1,55 à 1,78.</li>
+          <li><b>Alimentation, restaurants, transports collectifs</b> : à peu près au rythme des revenus.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3><span class="dot" style="background:var(--up)"></span>Moins accessible : le patrimoine et les dépenses contraintes</h3>
+        <ul>
+          <li><b>Acheter un logement</b> : prix ÷ revenu par ménage ×1,42. Avec le même revenu, un ménage achète <b>30 % de surface en moins</b> qu’en 2002.</li>
+          <li><b>Crédit</b> : pour le même logement, 15 ans d’emprunt en 2000, 29 ans au 3e trimestre 2023 (IGEDD).</li>
+          <li><b>Dépenses contraintes</b> : énergie du logement ×2,71, eau et déchets ×1,86, assurances ×1,83. Les dépenses pré-engagées absorbent 30,3 % du revenu disponible en 2024 (Insee).</li>
+          <li><b>Revenu par ménage</b> : quasi stable hors inflation, car les ménages comptent moins de personnes.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="howto">En résumé : un ménage moyen peut s’offrir davantage de biens et de services courants qu’en 2002, mais se constituer un patrimoine immobilier lui demande nettement plus d’effort. La suite détaille poste par poste ; l’onglet « Sur 60 ans » remonte à 1960.</p>
+  </section>
 
   <div class="card howto">
     <h2>Comment lire cette page</h2>
@@ -156,21 +231,12 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--grid);font-si
 
   <div id="postes"></div>
 
-  <section class="card bilan">
-    <h2>Bilan des quinze postes de consommation</h2>
-    <p class="howto" style="margin-bottom:6px">Somme des écarts par ménage et par an, à part de revenu égale avec 2002 :</p>
-    <p><span class="big" id="tot">…</span> <span class="meta" id="tot-lab"></span></p>
-    <p class="howto">Sans le poste téléphone, internet et informatique, dominé par l’effet qualité : <b class="num" id="tot-hors">…</b>.</p>
-    <p class="howto">Ces quinze postes représentent 68 % de la dépense de consommation des ménages en 2025. L’achat d’un logement n’y est pas compté, car ce n’est pas une dépense de consommation ; c’est pourtant là que l’écart est le plus lourd, en dizaines de milliers d’euros par achat. Le total dépend fortement de l’étalon choisi. Hors téléphone et informatique, il est d’environ +560 € par an comparé au revenu par ménage (hausses et baisses se compensent presque), et d’environ −4 000 € comparé au niveau de vie par UC (le panier demande nettement moins d’effort qu’en 2002).</p>
-  </section>
-
   <h2>Tableau récapitulatif</h2>
   <p class="meta" id="tab-lab"></p>
   <div class="tw">
     <table id="tab">
       <thead><tr><th>Poste</th><th class="n">Prix 2025 ÷ 2002</th><th class="n">Dépense 2025 / ménage</th><th class="n">Écart / an</th></tr></thead>
       <tbody></tbody>
-      <tfoot></tfoot>
     </table>
   </div>
 
@@ -185,6 +251,79 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--grid);font-si
     <li><b>Ménage moyen.</b> Un ménage modeste, rural, fumeur ou locataire dans une grande ville n’est pas le ménage moyen : l’énergie, les carburants et les loyers pèsent plus pour certains que d’autres.</li>
     <li><b>Années.</b> 2025 est la dernière année complète pour les revenus. 2026 ne sert qu’aux carburants, à titre indicatif.</li>
   </ul>
+
+  </section>
+
+  <section role="tabpanel" id="panel-long" aria-labelledby="tab-long" hidden>
+    <p class="lede">Sur soixante ans, deux mouvements se superposent. Le niveau de vie a triplé et la consommation courante demande beaucoup moins d’effort qu’en 1970. Mais depuis 2002, le prix des logements s’est détaché des revenus, et l’accès des jeunes ménages modestes à la propriété a reculé de moitié entre 1973 et 2013. Tout est exprimé en indices ou en parts du revenu : un franc de 1970 n’a pas d’équivalent simple en euros d’aujourd’hui.</p>
+
+    <div class="kpis">
+      <div class="kpi"><div class="k">Niveau de vie par UC</div><div class="v">×3,2</div><div class="d">1960 → 2025, hors inflation (Insee)</div></div>
+      <div class="kpi"><div class="k">Dépenses pré-engagées</div><div class="v">13 → 30 %</div><div class="d">du revenu disponible, années 1960 → 2024</div></div>
+      <div class="kpi"><div class="k">Logement : prix ÷ revenu</div><div class="v">+74 %</div><div class="d">1970 → 2025 (courbe de Friggit)</div></div>
+      <div class="kpi"><div class="k">Jeunes modestes propriétaires</div><div class="v">34 → 16 %</div><div class="d">ménages de 25-44 ans, 1973 → 2013</div></div>
+    </div>
+
+    <section class="ccard">
+      <h2>Le niveau de vie a été multiplié par 3,2 depuis 1960</h2>
+      <p class="csub">Pouvoir d’achat du revenu disponible par unité de consommation, hors inflation, base 100 en 1960. Il a doublé de 1960 à 1980, puis progressé de 57 % en quarante-cinq ans.</p>
+      <div class="lc" id="lc-pa" tabindex="0"></div>
+      <p class="src">Insee, comptes nationaux (base 100 en 1960 ; 2024 et 2025 : +2,2 % et −0,7 %).</p>
+    </section>
+
+    <section class="ccard">
+      <h2>Depuis 2002, le logement s’est détaché des revenus</h2>
+      <p class="csub">Prix des logements et revenu disponible par ménage, hors inflation, base 100 en 1970. Les deux avancent à peu près ensemble jusqu’en 2000 ; en 2025, le logement est à 241, le revenu par ménage à 138.</p>
+      <div class="lc" id="lc-hr" tabindex="0"></div>
+      <p class="src">Prix : indice BRI (logements neufs et anciens). Revenu par ménage : prix divisé par le ratio de Friggit (IGEDD ; Eco3min après 2020), donc dérivé. Déflateur : indice des prix Insee.</p>
+    </section>
+
+    <section class="ccard">
+      <h2>Le quotidien demande moins d’effort qu’en 1970, acheter un logement beaucoup plus</h2>
+      <p class="csub">Effort = prix du poste ÷ revenu disponible par ménage, base 100 en 1970. En 2025 : achat d’un logement 174, loyer 88, alimentation 83, panier moyen de consommation 72.</p>
+      <div class="lc" id="lc-effort" tabindex="0"></div>
+      <p class="src">Loyer et alimentation : indices OCDE via FRED (1er trimestre de chaque année ; le loyer suit un même logement). Panier : indice des prix Insee. Logement : ratio de Friggit. Points tous les cinq ans. Calculs de Claude.</p>
+    </section>
+
+    <section class="ccard">
+      <h2>Avec le même revenu, 43 % de surface en moins qu’en 1970</h2>
+      <p class="csub">Surface de logement qu’un ménage peut payer avec son revenu, base 100 en 1970, sans tenir compte du crédit. Elle oscille entre 85 et 110 jusqu’en 2001, tombe de 86 à 53 entre 2001 et 2007 et ne remonte presque pas.</p>
+      <div class="lc" id="lc-surface" tabindex="0"></div>
+      <p class="src">Inverse du ratio prix/revenu par ménage de J. Friggit (IGEDD 1965-2020, prolongement Eco3min 2021-2025). Ne tient pas compte des taux d’intérêt ni de la durée des prêts.</p>
+    </section>
+
+    <section class="ccard">
+      <h2>Crédit compris : deux fois plus d’années d’emprunt qu’en 2000</h2>
+      <p class="csub">Durée d’emprunt nécessaire pour acheter le même logement avec la même part du revenu, selon l’IGEDD. La baisse des taux a compensé une partie de la hausse des prix, pas tout.</p>
+      <div id="cb-credit"></div>
+      <p class="src">J. Friggit, IGEDD (1965, 2000, 2007) ; note pour une mission d’information du Sénat, janvier 2024 (3e trimestre 2023). Chiffres lus dans des extraits des documents.</p>
+    </section>
+
+    <section class="ccard">
+      <h2>Jeunes ménages propriétaires : les plus modestes décrochent</h2>
+      <p class="csub">Part de propriétaires parmi les ménages de 25 à 44 ans, selon leur niveau de vie, en 1973 et en 2013 (enquêtes Logement de l’Insee).</p>
+      <ul class="legend"><li><span class="sw" style="background:var(--c0)"></span>1973</li><li><span class="sw" style="background:var(--c1)"></span>2013</li></ul>
+      <div class="hb" id="hb-prop"></div>
+      <p class="key">Selon les auteurs, plus de 60 % de la baisse chez les plus modestes vient de changements dans la composition de ce groupe (davantage de familles monoparentales, moins de ménages ruraux) ; la hausse des prix et les aides familiales, plus fréquentes chez les plus aisés, jouent sur le reste. Tous âges confondus, la part des ménages propriétaires a augmenté : 58 % en 2014.</p>
+      <p class="src">C. Bonnet, B. Garbinti, S. Grobon, Économie et Statistique n° 500-502, Insee, 2018 ; Insee Focus n° 132, 2018.</p>
+    </section>
+
+    <section class="ccard">
+      <h2>Fécondité et logement : un frein, pas la seule cause</h2>
+      <p class="csub">Prix du logement ÷ revenu par ménage (haut, base 1 en 2000) et enfants par femme (bas), 1965-2025. Les zones grisées marquent les périodes où les deux courbes ne vont pas dans le sens attendu : la fécondité chute de 1965 à 1975 alors que le logement reste abordable, et remonte de 2000 à 2010 pendant que les prix décollent. Depuis 2010, elle recule avec un logement durablement cher.</p>
+      <div class="lc" id="lc-ratio" tabindex="0"></div>
+      <div class="lc" id="lc-icf" tabindex="0" style="margin-top:8px"></div>
+      <p class="src">Fécondité : indicateur conjoncturel, France métropolitaine, Insee (2024 et 2025 d’après les bilans démographiques). Ratio : J. Friggit (IGEDD), prolongement Eco3min. Une coïncidence dans le temps ne prouve pas une cause.</p>
+    </section>
+
+    <h2>Méthode et limites (60 ans)</h2>
+    <ul class="fix">
+      <li><b>Pas d’euros.</b> Sur soixante ans, convertir des francs en euros d’aujourd’hui n’a pas de sens simple : tout est exprimé en indices ou en parts du revenu.</li>
+      <li><b>Par ménage ou par personne.</b> Le niveau de vie par unité de consommation (Insee) tient compte de la taille des ménages ; le revenu par ménage, utilisé pour le logement, progresse moins, car les ménages sont plus petits qu’en 1970.</li>
+      <li><b>Logement.</b> Le ratio de Friggit rapporte l’indice Notaires-Insee des logements anciens au revenu disponible par ménage ; ses valeurs après 2020 viennent d’un prolongement d’Eco3min, pas de l’IGEDD.</li>
+      <li><b>Dépenses pré-engagées.</b> 13 % au début des années 1960 (Observatoire des inégalités, d’après l’Insee) et 30,3 % en 2024 (Insee, base 2020) : les bases des comptes nationaux diffèrent ; l’ordre de grandeur est fiable, pas la décimale.</li>
+    </ul>
+  </section>
 
   <h2>Sources</h2>
   <ul class="refs" id="refs"></ul>
@@ -373,7 +512,6 @@ function render() {
   const b = BENCH[mode]; const rb = b.r;
   document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === mode)));
   document.getElementById('mode-expl').textContent = b.expl;
-  let tot = 0, totHors = 0;
   let premierBas = null;
   POSTES.forEach((p) => {
     const R = refs[p.id];
@@ -403,7 +541,6 @@ function render() {
       return;
     }
     const e = ecart(p, rb);
-    tot += e; if (!p.tech) totHors += e;
     R.ev.className = 'ev ' + (e >= 0 ? 'up' : 'down');
     R.ev.innerHTML = ''; R.ev.appendChild(el('i', null, e >= 0 ? '▲' : '▼')); R.ev.appendChild(document.createTextNode(fe(e)));
     R.sm.textContent = 'par ménage et par an';
@@ -418,9 +555,6 @@ function render() {
   // séparateur : avant le premier poste moins cher que les revenus
   sep.textContent = '▲ plus cher qu’en 2002 par rapport aux ' + b.court + ' · ▼ moins cher';
   if (premierBas) box.insertBefore(sep, document.getElementById(premierBas));
-  document.getElementById('tot').textContent = fe(tot);
-  document.getElementById('tot-lab').textContent = 'par ménage et par an, comparé à l’évolution ' + b.nom;
-  document.getElementById('tot-hors').textContent = fe(totHors);
   document.getElementById('tab-lab').textContent = 'Écart par ménage et par an, comparé à l’évolution ' + b.nom + '.';
   // tableau
   const tb = document.querySelector('#tab tbody'); tb.innerHTML = '';
@@ -432,14 +566,212 @@ function render() {
     else { trr.appendChild(el('td', 'n', fm(arr(parMenage(p), 10)))); trr.appendChild(el('td', 'n', fe(ecart(p, rb)))); }
     tb.appendChild(trr);
   });
-  const tf = document.querySelector('#tab tfoot'); tf.innerHTML = '';
-  const sumS = POSTES.filter((p) => p.S).reduce((a, p) => a + parMenage(p), 0);
-  const trf = el('tr'); trf.appendChild(el('td', null, 'Total des 15 postes de consommation')); trf.appendChild(el('td', 'n', ''));
-  trf.appendChild(el('td', 'n', fm(arr(sumS, 10)))); trf.appendChild(el('td', 'n', fe(tot))); tf.appendChild(trf);
 }
 
 document.querySelectorAll('.seg button').forEach((x) => x.addEventListener('click', () => { mode = x.dataset.mode; try { localStorage.setItem('cdv-mode', mode); } catch (e) {} render(); }));
 render();
+
+/* ------------------------------------------------------------ onglet 60 ans */
+const LONG = {"pa":{"x":[1960,1961,1962,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[100.0,103.6,112.2,117.4,122.2,126.6,131.6,137.6,142.7,148.0,156.9,163.4,170.8,179.0,183.4,188.1,191.5,195.2,204.9,204.8,204.4,206.1,208.6,207.0,203.5,203.9,208.4,210.6,216.2,221.9,229.1,230.5,234.2,234.2,233.9,238.1,239.3,242.7,249.1,255.3,263.0,269.5,275.8,276.9,280.9,283.4,290.3,297.0,295.8,299.0,301.1,300.1,297.3,292.3,294.2,295.3,298.2,301.6,302.6,308.6,307.4,316.1,314.9,315.8,322.7,320.4]},"hr":{"x":[1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"logement":[100.0,100.2,102.9,104.3,105.3,105.4,111.5,117.4,120.1,122.7,129.4,126.6,119.6,114.7,111.0,108.4,110.4,114.7,123.8,133.9,140.9,143.4,136.9,132.1,129.7,126.1,124.7,123.3,124.7,131.5,141.5,149.6,159.3,173.9,194.8,220.5,241.9,253.6,249.0,233.6,240.8,249.3,243.1,236.4,231.7,228.6,230.5,235.4,238.0,243.3,254.7,266.7,269.3,255.6,241.3,240.8],"revenu":[100.0,103.3,106.9,109.3,111.6,113.1,114.4,115.8,120.5,119.9,118.0,118.2,119.4,117.6,115.4,115.1,116.9,117.2,119.8,123.1,125.8,125.0,126.5,124.7,123.0,123.0,120.7,121.4,123.1,123.0,127.2,129.3,130.0,128.2,128.6,128.6,130.9,134.1,133.6,133.9,133.6,131.9,129.6,126.9,127.3,128.3,129.4,130.5,130.9,132.9,132.1,134.8,133.6,136.8,140.1,138.4]},"effort":{"x":[1970,1975,1980,1985,1990,1995,2000,2005,2010,2015,2020,2025],"achat":[100,93,110,94,112,103,111,171,180,178,193,174],"loyer":[100,82,81,85,89,99,97,98,100,105,98,88],"alim":[100,87,84,90,84,81,79,80,78,81,81,83],"panier":[100,88,85,87,80,81,79,78,75,78,76,72]},"surface":{"x":[1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[94.5,91.6,93.3,94.0,94.1,100.0,103.1,103.8,104.8,106.0,107.3,102.6,98.7,100.3,97.7,91.2,93.4,99.8,102.5,103.9,106.3,105.9,102.2,96.8,91.9,89.3,87.1,92.4,94.3,94.8,97.5,96.8,98.5,98.7,93.5,89.9,86.4,81.7,73.7,66.0,58.3,54.1,52.9,53.6,57.3,55.5,52.9,53.3,53.7,55.0,56.1,56.2,55.4,55.0,54.6,51.9,50.5,49.6,53.5,58.0,57.5]},"ratio":{"x":[1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[0.951,0.981,0.964,0.956,0.955,0.899,0.872,0.866,0.858,0.848,0.838,0.876,0.911,0.896,0.92,0.986,0.963,0.901,0.877,0.865,0.846,0.849,0.88,0.929,0.978,1.007,1.032,0.973,0.953,0.948,0.922,0.929,0.913,0.911,0.961,1.0,1.04,1.101,1.219,1.362,1.541,1.662,1.7,1.676,1.569,1.621,1.699,1.686,1.674,1.636,1.602,1.601,1.622,1.635,1.646,1.733,1.779,1.812,1.68,1.549,1.564]},"icf":{"x":[1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[2.849,2.801,2.671,2.588,2.534,2.48,2.497,2.419,2.309,2.112,1.927,1.829,1.862,1.822,1.855,1.945,1.946,1.912,1.784,1.802,1.814,1.831,1.801,1.805,1.788,1.778,1.77,1.733,1.66,1.663,1.713,1.733,1.726,1.764,1.791,1.874,1.877,1.864,1.874,1.898,1.92,1.98,1.959,1.99,1.989,2.016,1.996,1.992,1.973,1.974,1.925,1.891,1.858,1.836,1.827,1.782,1.793,1.757,1.639,1.59,1.54]}};
+const LONG_SRC = [
+  ['Insee, pouvoir d’achat du revenu disponible par unité de consommation depuis 1960', 'https://www.insee.fr/fr/statistiques/8242381'],
+  ['Insee, indice des prix à la consommation 1986-1999', 'https://www.insee.fr/fr/statistiques/2854085'],
+  ['Insee, indice des prix à la consommation depuis 2000', 'https://www.insee.fr/fr/statistiques/4268033'],
+  ['Indice OCDE des loyers, France (via FRED)', 'https://fred.stlouisfed.org/series/FRACP040100IXOBQ'],
+  ['Indice OCDE de l’alimentation, France (via FRED)', 'https://fred.stlouisfed.org/series/FRACP010000IXOBQ'],
+  ['Bonnet, Garbinti, Grobon, « Hausse des inégalités d’accès à la propriété entre jeunes ménages en France, 1973-2013 », Insee', 'https://www.insee.fr/fr/statistiques/3622011'],
+  ['Bonnet, Garbinti, Grobon, résumé en une page (Insee)', 'https://www.insee.fr/fr/statistiques/fichier/3621915/500-501-502_Bonnet-Garbinti-Grobon_1p-FR.pdf'],
+  ['Insee Focus n° 132, ménages propriétaires depuis 50 ans', 'https://www.insee.fr/fr/statistiques/3642600'],
+  ['Insee, part des dépenses pré-engagées en 2024', 'https://www.insee.fr/fr/statistiques/8612566'],
+  ['Observatoire des inégalités, budgets contraints (d’après l’Insee)', 'https://www.inegalites.fr/Les-budgets-contraints-des-menages-modestes?id_theme=19'],
+  ['Insee, bilan démographique 2025', 'https://www.insee.fr/fr/statistiques/8719824']
+];
+
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs, cls) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (cls) e.setAttribute('class', cls); return e; };
+const dec = (v, n) => v.toFixed(n).replace('.', ',');
+
+function lineChart(host, cfg) {
+  const W = Math.max(280, host.clientWidth || 600);
+  const narrow = W < 520;
+  const H = cfg.h || (narrow ? 230 : 270);
+  const m = { l: 38, r: narrow ? 92 : 118, t: 12, b: 24 };
+  const xs = cfg.x, x0 = xs[0], x1 = xs[xs.length - 1];
+  const X = (v) => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = (v) => m.t + (1 - (v - cfg.yMin) / (cfg.yMax - cfg.yMin)) * (H - m.t - m.b);
+  host.innerHTML = '';
+  if (cfg.series.length > 1) {
+    const lg = el('ul', 'legend');
+    cfg.series.forEach((s) => { const li = el('li'); const w = el('span', 'sw'); w.style.background = s.color; li.appendChild(w); li.appendChild(document.createTextNode(s.long || s.name)); lg.appendChild(li); });
+    host.appendChild(lg);
+  }
+  const svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, height: H, role: 'img', 'aria-label': cfg.label });
+  (cfg.bands || []).forEach(([a, b, t]) => {
+    svg.appendChild(sv('rect', { x: X(a), y: m.t, width: X(b) - X(a), height: H - m.t - m.b }, 'band'));
+    if (t) { const tx = sv('text', { x: X(a) + 4, y: m.t + 12 }, 'bandlab'); tx.textContent = t; svg.appendChild(tx); }
+  });
+  cfg.yTicks.forEach((v) => {
+    svg.appendChild(sv('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, 'gl'));
+    const t = sv('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end' }, 'ax'); t.textContent = cfg.yFmt(v); svg.appendChild(t);
+  });
+  if (cfg.ref != null) {
+    svg.appendChild(sv('line', { x1: m.l, x2: W - m.r, y1: Y(cfg.ref), y2: Y(cfg.ref) }, 'ref'));
+    if (cfg.refLabel) { const t = sv('text', { x: W - m.r - 4, y: Y(cfg.ref) - 5, 'text-anchor': 'end' }, 'bandlab'); t.textContent = cfg.refLabel; svg.appendChild(t); }
+  }
+  (cfg.vlines || []).forEach(([xv, t]) => {
+    svg.appendChild(sv('line', { x1: X(xv), x2: X(xv), y1: m.t, y2: H - m.b }, 'ref'));
+    const tx = sv('text', { x: X(xv) + 4, y: m.t + 12 }, 'bandlab'); tx.textContent = t; svg.appendChild(tx);
+  });
+  (narrow ? (cfg.xTicksN || cfg.xTicks) : cfg.xTicks).forEach((v) => {
+    const t = sv('text', { x: X(v), y: H - 6, 'text-anchor': 'middle' }, 'ax'); t.textContent = String(v); svg.appendChild(t);
+  });
+  cfg.series.forEach((s) => {
+    const d = xs.map((xv, i) => (i ? 'L' : 'M') + X(xv).toFixed(1) + ' ' + Y(s.y[i]).toFixed(1)).join('');
+    const p = sv('path', { d: d, fill: 'none' });
+    p.setAttribute('style', 'stroke:' + s.color + ';stroke-width:' + (s.w || 2) + 'px;stroke-linejoin:round;stroke-linecap:round' + (s.dash ? ';stroke-dasharray:' + s.dash : ''));
+    svg.appendChild(p);
+  });
+  // étiquettes en bout de courbe, écartées si elles se chevauchent
+  const lx = X(x1);
+  const ends = cfg.series.map((s) => ({ s: s, v: s.y[s.y.length - 1], y: Y(s.y[s.y.length - 1]) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 27) ends[i].y = ends[i - 1].y + 27;
+  const over = ends.length ? ends[ends.length - 1].y + 14 - (H - m.b + 6) : 0;
+  if (over > 0) ends.forEach((e) => { e.y -= over; });
+  ends.forEach((e) => {
+    const c = sv('circle', { cx: lx, cy: Y(e.v), r: 4 }); c.setAttribute('style', 'fill:' + e.s.color + ';stroke:var(--surface);stroke-width:2px'); svg.appendChild(c);
+    const t1 = sv('text', { x: lx + 9, y: e.y - 1 }, 'lab'); t1.textContent = e.s.name; svg.appendChild(t1);
+    const t2 = sv('text', { x: lx + 9, y: e.y + 12 }, 'lab2'); t2.textContent = (cfg.endFmt || cfg.tipFmt)(e.v, e.s); svg.appendChild(t2);
+  });
+  // survol : réticule et infobulle
+  const g = sv('g', {}); g.style.display = 'none';
+  const cross = sv('line', { y1: m.t, y2: H - m.b }, 'cross'); g.appendChild(cross);
+  const dots = cfg.series.map((s) => { const c = sv('circle', { r: 4 }); c.setAttribute('style', 'fill:' + s.color + ';stroke:var(--surface);stroke-width:2px'); g.appendChild(c); return c; });
+  svg.appendChild(g);
+  const hit = sv('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' }); svg.appendChild(hit);
+  const wrap = el('div'); wrap.style.position = 'relative'; wrap.appendChild(svg); host.appendChild(wrap);
+  const tip = el('div', 'ltip'); tip.style.display = 'none'; wrap.appendChild(tip);
+  let idx = -1;
+  const show = (i) => {
+    idx = Math.max(0, Math.min(xs.length - 1, i));
+    const xv = xs[idx], px = X(xv);
+    g.style.display = ''; cross.setAttribute('x1', px); cross.setAttribute('x2', px);
+    cfg.series.forEach((s, k) => { dots[k].setAttribute('cx', px); dots[k].setAttribute('cy', Y(s.y[idx])); });
+    tip.innerHTML = '';
+    tip.appendChild(el('div', null, String(xv))).style.fontWeight = '600';
+    cfg.series.forEach((s) => { const r = el('div'); const w = el('span', 'sw'); w.style.background = s.color; r.appendChild(w); r.appendChild(document.createTextNode((s.long || s.name) + '\u202f: ')); r.appendChild(el('b', null, cfg.tipFmt(s.y[idx], s))); tip.appendChild(r); });
+    tip.style.display = '';
+    const tw = tip.offsetWidth;
+    tip.style.left = (px + 12 + tw > W ? Math.max(0, px - 12 - tw) : px + 12) + 'px';
+  };
+  const hide = () => { g.style.display = 'none'; tip.style.display = 'none'; };
+  const near = (ev) => { const r = svg.getBoundingClientRect(); const xv = x0 + (ev.clientX - r.left - m.l) / (W - m.l - m.r) * (x1 - x0); let best = 0; xs.forEach((v, i) => { if (Math.abs(v - xv) < Math.abs(xs[best] - xv)) best = i; }); return best; };
+  hit.addEventListener('pointermove', (ev) => show(near(ev)));
+  hit.addEventListener('pointerdown', (ev) => show(near(ev)));
+  hit.addEventListener('pointerleave', hide);
+  host.onkeydown = (ev) => { if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); show(idx < 0 ? xs.length - 1 : idx + (ev.key === 'ArrowRight' ? 1 : -1)); } else if (ev.key === 'Escape') hide(); };
+  host.onblur = hide;
+  host.setAttribute('aria-label', cfg.label + ' (flèches gauche et droite pour parcourir les années)');
+}
+
+function colBars(host, cats, vals, cols, fmt, max) {
+  host.innerHTML = '';
+  const b = el('div', 'cbars');
+  vals.forEach((v, i) => { const c = el('div', 'cbar'); c.title = cats[i] + ' : ' + fmt(v); c.appendChild(el('div', 'v', fmt(v))); const r = el('div', 'b'); r.style.height = (v / max * 100) + '%'; r.style.background = cols[i]; c.appendChild(r); b.appendChild(c); });
+  const x = el('div', 'cx'); cats.forEach((c) => x.appendChild(el('span', null, c)));
+  host.appendChild(b); host.appendChild(x);
+}
+
+function hBars(host, groups) {
+  host.innerHTML = '';
+  groups.forEach((gr) => {
+    host.appendChild(el('div', 'g', gr.g));
+    [['1973', gr.a, 'var(--c0)'], ['2013', gr.b, 'var(--c1)']].forEach(([y, v, c]) => {
+      const r = el('div', 'r'); r.title = gr.g + ', ' + y + ' : ' + v + ' % de propriétaires';
+      r.appendChild(el('span', null, y));
+      const t = el('div', 't'); const f = el('div', 'f'); f.style.width = v + '%'; f.style.background = c; t.appendChild(f); r.appendChild(t);
+      r.appendChild(el('span', 'n', v + ' %'));
+      host.appendChild(r);
+    });
+  });
+}
+
+const DEC = [1960, 1970, 1980, 1990, 2000, 2010, 2025];
+function drawLong() {
+  lineChart(document.getElementById('lc-pa'), {
+    label: 'Pouvoir d’achat par unité de consommation, base 100 en 1960', x: LONG.pa.x,
+    series: [{ name: 'Niveau de vie', long: 'Niveau de vie par UC', y: LONG.pa.y, color: 'var(--c1)', w: 2.5 }],
+    yMin: 80, yMax: 340, yTicks: [100, 150, 200, 250, 300], yFmt: String, ref: 100, refLabel: '1960 = 100',
+    xTicks: DEC, xTicksN: [1960, 1980, 2000, 2025],
+    tipFmt: (v) => 'indice ' + Math.round(v), endFmt: (v) => '×' + dec(v / 100, 1)
+  });
+  lineChart(document.getElementById('lc-hr'), {
+    label: 'Prix des logements et revenu par ménage, hors inflation, base 100 en 1970', x: LONG.hr.x,
+    series: [{ name: 'Logement', long: 'Prix des logements', y: LONG.hr.logement, color: 'var(--c2)', w: 2.5 }, { name: 'Revenu/ménage', long: 'Revenu par ménage', y: LONG.hr.revenu, color: 'var(--c1)' }],
+    yMin: 50, yMax: 270, yTicks: [50, 100, 150, 200, 250], yFmt: String, ref: 100, vlines: [[2002, '2002']],
+    xTicks: [1970, 1980, 1990, 2000, 2010, 2025], xTicksN: [1970, 1990, 2010, 2025],
+    tipFmt: (v) => String(Math.round(v)), endFmt: (v) => (v >= 100 ? '+' : '−') + Math.abs(Math.round(v - 100)) + ' %'
+  });
+  lineChart(document.getElementById('lc-effort'), {
+    label: 'Effort en revenu par poste, base 100 en 1970', x: LONG.effort.x,
+    series: [
+      { name: 'Logement', long: 'Acheter un logement', y: LONG.effort.achat, color: 'var(--c2)', w: 2.5 },
+      { name: 'Loyer', long: 'Loyer (même logement)', y: LONG.effort.loyer, color: 'var(--c4)' },
+      { name: 'Alimentation', long: 'Alimentation', y: LONG.effort.alim, color: 'var(--c3)' },
+      { name: 'Panier moyen', long: 'Panier moyen (IPC)', y: LONG.effort.panier, color: 'var(--c0)', dash: '5 4' }
+    ],
+    yMin: 50, yMax: 210, yTicks: [50, 100, 150, 200], yFmt: String, ref: 100,
+    xTicks: [1970, 1980, 1990, 2000, 2010, 2025], xTicksN: [1970, 1990, 2010, 2025],
+    tipFmt: (v) => String(Math.round(v)), endFmt: (v) => (v >= 100 ? '+' : '−') + Math.abs(Math.round(v - 100)) + ' %'
+  });
+  lineChart(document.getElementById('lc-surface'), {
+    label: 'Surface de logement achetable avec le même revenu, base 100 en 1970', x: LONG.surface.x,
+    series: [{ name: 'Surface', long: 'Surface achetable', y: LONG.surface.y, color: 'var(--c2)', w: 2.5 }],
+    yMin: 40, yMax: 120, yTicks: [40, 60, 80, 100, 120], yFmt: String, ref: 100, refLabel: '1970 = 100',
+    xTicks: [1965, 1975, 1985, 1995, 2005, 2015, 2025], xTicksN: [1965, 1985, 2005, 2025],
+    tipFmt: (v) => String(Math.round(v)), endFmt: (v) => '−' + Math.round(100 - v) + ' %'
+  });
+  colBars(document.getElementById('cb-credit'), ['1965', '2000', '2007', 'T3 2023'], [15, 15, 33, 29], ['var(--c0)', 'var(--c0)', 'var(--c2)', 'var(--c2)'], (v) => v + ' ans', 38);
+  hBars(document.getElementById('hb-prop'), [{ g: '25 % les plus modestes', a: 34, b: 16 }, { g: '25 % les plus aisés', a: 43, b: 66 }]);
+  const bands = [[1965, 1975, ''], [2000, 2010, '']];
+  lineChart(document.getElementById('lc-ratio'), {
+    label: 'Prix du logement divisé par le revenu par ménage, base 1 en 2000', x: LONG.ratio.x, h: 190,
+    series: [{ name: 'Prix ÷ revenu', long: 'Prix du logement ÷ revenu', y: LONG.ratio.y, color: 'var(--c2)', w: 2.5 }],
+    yMin: 0.7, yMax: 1.9, yTicks: [0.8, 1.2, 1.6], yFmt: (v) => dec(v, 1), bands: bands,
+    xTicks: [1965, 1975, 1985, 1995, 2005, 2015, 2025], xTicksN: [1965, 1985, 2005, 2025],
+    tipFmt: (v) => dec(v, 2)
+  });
+  lineChart(document.getElementById('lc-icf'), {
+    label: 'Indicateur conjoncturel de fécondité, France métropolitaine', x: LONG.icf.x, h: 190,
+    series: [{ name: 'Enfants/femme', long: 'Enfants par femme', y: LONG.icf.y, color: 'var(--c1)', w: 2.5 }],
+    yMin: 1.4, yMax: 3.0, yTicks: [1.5, 2.0, 2.5, 3.0], yFmt: (v) => dec(v, 1), bands: bands, ref: 2.05, refLabel: 'renouvellement ≈ 2,05',
+    xTicks: [1965, 1975, 1985, 1995, 2005, 2015, 2025], xTicksN: [1965, 1985, 2005, 2025],
+    tipFmt: (v) => dec(v, 2)
+  });
+}
+
+/* ------------------------------------------------------------ onglets */
+(function () {
+  const tabs = [...document.querySelectorAll('#tabs [role=tab]')];
+  const show = (id, focus) => {
+    tabs.forEach((t) => {
+      const on = t.id === id;
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      if (on && focus) t.focus();
+    });
+    if (id === 'tab-long') drawLong();
+    try { history.replaceState(null, '', id === 'tab-long' ? '#sur-60-ans' : location.pathname + location.search); } catch (e) {}
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t.id));
+    t.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); const n = tabs[(i + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; show(n.id, true); }
+    });
+  });
+  if (location.hash === '#sur-60-ans') show('tab-long');
+  let tm = null;
+  window.addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if (!document.getElementById('panel-long').hidden) drawLong(); }, 150); });
+})();
 
 /* ------------------------------------------------------------ sources */
 (function () {
@@ -448,6 +780,7 @@ render();
   POSTES.forEach((p) => p.src.forEach(([t, u], k) => add(t, u, (p.weakIdx || []).includes(k))));
   AUTO.src.forEach(([t, u], k) => add(t, u, AUTO.weak.includes(k)));
   EXTRA_SRC.forEach(([t, u]) => add(t, u, false));
+  LONG_SRC.forEach(([t, u]) => add(t, u, false));
   const ul = document.getElementById('refs');
   [...vus.entries()].sort((a, b) => a[1][0].localeCompare(b[1][0], 'fr')).forEach(([u, [t, f]]) => { const li = el('li'); li.appendChild(lien(t, u)); if (f) { li.appendChild(document.createTextNode(' ')); li.appendChild(el('span', 'weak', 'source faible')); } ul.appendChild(li); });
 })();

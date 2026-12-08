@@ -5,7 +5,7 @@ Pages d’analyse autonomes, publiées avec GitHub Pages.
 | Dossier | Page |
 |---|---|
 | `arrets-maladie/` | Auto-déclaration des arrêts maladie courts : modèle interactif et modèle Excel |
-| `cout-de-la-vie-2002/` | Coût de la vie depuis le passage à l’euro : prix de quinze postes de dépense et du logement rapportés aux revenus, 2002-2025, écart en euros par ménage |
+| `cout-de-la-vie-2002/` | Coût de la vie : depuis l’euro, quinze postes de dépense et le logement rapportés aux revenus avec l’écart en euros par ménage ; sur 60 ans, niveau de vie, logement, crédit, propriété et fécondité |
 | `debat-restos-du-coeur/` | Débat présidentiel LCI/TF1 du 16 novembre 2026 aux Restos du cœur : 148 affirmations vérifiées, bilan par candidat et par thème |
 | `medias-cdjm/` | Orientation et exactitude des médias : avis du CDJM |
 | `milliardaires-impots/` | Imposition des milliardaires : comparaison harmonisée France–États-Unis, débat sur les chiffres, simulateur 2026 et taux légaux des 38 pays de l’OCDE |
