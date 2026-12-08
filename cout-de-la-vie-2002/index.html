@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Depuis l’euro, qu’est-ce qui a vraiment augmenté ? Prix et revenus, 2002-2025</title>
+<meta name="description" content="Quinze postes de dépense des ménages et l’achat d’un logement, classés du plus fort au plus faible renchérissement entre 2002 et 2025, rapportés aux revenus, avec l’écart en euros par ménage.">
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<style>
+:root{
+  color-scheme:dark;
+  --plane:#0d0d0d; --surface:#1a1a19; --surface-2:#242422;
+  --ink:#ffffff; --ink-2:#c3c2b7; --ink-muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,.10);
+  --acc:#3987e5; --up:#d95926; --down:#3987e5; --vn:#8c6fd6; --vo:#199e70;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --plane:#f9f9f7; --surface:#fcfcfb; --surface-2:#f1f0ec;
+  --ink:#0b0b0b; --ink-2:#52514e; --ink-muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,.10);
+  --acc:#2a78d6; --up:#eb6834; --down:#2a78d6; --vn:#7656c4; --vo:#1baf7a;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--plane);color:var(--ink);font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 56px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--ink-muted);text-decoration:none}
+.topbar a:hover{color:var(--ink)}
+.theme{font:inherit;font-size:.8rem;color:var(--ink-2);background:transparent;flex:none;border:1px solid var(--axis);border-radius:999px;padding:5px 12px;cursor:pointer}
+.theme:hover,.theme:focus-visible{color:var(--ink);border-color:var(--ink-muted)}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.25rem;line-height:1.3;margin:28px 0 10px}
+p{margin:0 0 12px}
+.meta{color:var(--ink-muted);font-size:.85rem;margin-bottom:14px}
+.lede{color:var(--ink-2)}
+.lede b,.num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:18px 0}
+@media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpi .v{font-size:1.35rem}}
+.kpi{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:12px 14px}
+.kpi .k{font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-muted)}
+.kpi .v{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;margin:2px 0}
+.kpi .d{font-size:.8rem;color:var(--ink-2);line-height:1.35}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:16px 18px;margin:14px 0}
+.card h2{margin-top:0;font-size:1.1rem}
+.howto{font-size:.9rem;color:var(--ink-2)}
+.howto p:last-child{margin:0}
+.modebar{position:sticky;top:0;z-index:5;background:var(--plane);padding:10px 0 10px;margin-top:18px;border-bottom:1px solid var(--grid)}
+.modebar .lab{font-size:.8rem;color:var(--ink-muted);margin-bottom:6px}
+.seg{display:flex;gap:4px;background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:3px}
+.seg button{flex:1 1 0;font:inherit;font-size:.84rem;line-height:1.3;color:var(--ink-2);background:transparent;border:0;border-radius:7px;padding:7px 8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface-2);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--axis)}
+.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.poste{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:14px 16px 12px;margin:12px 0}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start}
+.rk{width:28px;height:28px;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;font-size:.82rem;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.pt h3{margin:0;font-size:1.05rem;line-height:1.3}
+.pt .ps{font-size:.8rem;color:var(--ink-muted);line-height:1.35}
+.eur{text-align:right;white-space:nowrap}
+.eur .ev{font-size:1.22rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.eur .ev i{font-style:normal;font-size:.8rem;margin-right:4px}
+.eur .up i{color:var(--up)}.eur .down i{color:var(--down)}
+.eur small{display:block;font-size:.72rem;color:var(--ink-muted)}
+.mx{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.84rem;color:var(--ink-2);margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.mx b{color:var(--ink)}
+.chart{position:relative;padding-bottom:18px;margin:4px 0 2px;outline:none}
+.track{position:relative;height:14px;background:var(--grid);border-radius:4px}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;transition:background .2s}
+.mark{position:absolute;top:-5px;height:24px;width:0;border-left:2px dashed var(--ink-2)}
+.marklab{position:absolute;top:19px;transform:translateX(-50%);font-size:.72rem;color:var(--ink-muted);white-space:nowrap}
+.chart:hover .track,.chart:focus-visible .track{box-shadow:0 0 0 2px var(--axis)}
+.key{font-size:.86rem;color:var(--ink-2);margin:8px 0 4px}
+details{margin-top:6px;font-size:.85rem;color:var(--ink-2)}
+summary{cursor:pointer;color:var(--ink-muted);font-size:.8rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";}
+details[open] summary::before{content:"▾ ";}
+details p{margin:8px 0 6px}
+.src{font-size:.78rem;color:var(--ink-muted);margin:6px 0 0}
+.src a{color:var(--ink-muted)}
+.sep{display:flex;align-items:center;gap:10px;margin:22px 0 8px;color:var(--ink-2);font-size:.84rem;font-weight:600;text-align:center}
+.sep::before,.sep::after{content:"";flex:1 1 0;border-top:1px dashed var(--axis)}
+.calc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 4px;font-size:.88rem;color:var(--ink-2)}
+.calc input{font:inherit;font-size:.9rem;width:9.5em;color:var(--ink);background:var(--plane);border:1px solid var(--axis);border-radius:7px;padding:5px 8px;font-variant-numeric:tabular-nums}
+.calcout{font-size:.9rem;color:var(--ink-2);margin:4px 0 0}
+.calcout b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sub{margin:14px 0 6px;font-size:.92rem;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;color:var(--ink-2);margin:0 0 8px;padding:0;list-style:none}
+.legend li{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px}
+.mkt{display:flex;flex-direction:column;gap:10px}
+.mrow{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;align-items:center;font-size:.82rem}
+.mrow .y{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.stack{display:flex;gap:2px;height:22px}
+.stack span{display:flex;align-items:center;padding:0 6px;font-size:.74rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden}
+.stack span:first-child{border-radius:4px 0 0 4px}
+.stack span:last-child{border-radius:0 4px 4px 0}
+.mnote{font-size:.8rem;color:var(--ink-muted);margin:2px 0 0 calc(3.2em + 8px)}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
+th{color:var(--ink-muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.n{white-space:normal}
+.tw{overflow-x:auto;border:1px solid var(--ring);border-radius:10px}
+.tw table{min-width:0}
+@media(max-width:600px){table{font-size:.78rem}th,td{padding:5px 6px}}
+tfoot td{font-weight:600;border-bottom:0}
+.bilan .big{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+.fix{padding-left:1.2em;font-size:.88rem;color:var(--ink-2)}
+.fix li{margin-bottom:8px}
+.refs{padding-left:1.3em;font-size:.82rem;color:var(--ink-2)}
+.refs li{margin-bottom:5px}
+.weak{font-size:.72rem;padding:0 5px;border:1px solid var(--axis);border-radius:999px;color:var(--ink-muted);white-space:nowrap}
+footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--grid);font-size:.84rem;color:var(--ink-muted)}
+@media(max-width:600px){
+  .wrap{padding:20px 14px 40px}
+  h1{font-size:1.4rem}
+  .eur .ev{font-size:1.08rem}
+  .poste{padding:12px 12px 10px}
+}
+@media print{.modebar{position:static}.theme{display:none}details{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="../">← Toutes les analyses</a><button type="button" class="theme" id="theme" aria-pressed="false">Thème clair</button></div>
+
+  <h1>Depuis l’euro, qu’est-ce qui a vraiment augmenté ?</h1>
+  <p class="meta">France · prix et revenus 2002 → 2025 (2026 quand disponible) · Recherche documentaire et calculs : Claude Opus 5.5 (Anthropic) · 8 décembre 2026</p>
+
+  <p class="lede">Entre 2002 et 2025, les prix à la consommation ont été multipliés par <b>1,53</b>. Le revenu disponible par ménage l’a été par <b>1,55</b> environ : une fois l’inflation retirée, il n’a presque pas bougé (+1 %), parce que les ménages sont plus petits. Par personne (unité de consommation), le niveau de vie a progressé de <b>16 %</b> selon l’Insee. Derrière ces moyennes, les postes ont divergé : le tabac, l’énergie du logement et l’achat d’un logement ont décroché, tandis que le téléphone et l’informatique, les vêtements et les meubles coûtent moins d’effort qu’en 2002.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">Acheter un logement</div><div class="v">×2,20</div><div class="d">prix des logements 2002 → 2025</div></div>
+    <div class="kpi"><div class="k">Énergie du logement</div><div class="v">×2,71</div><div class="d">électricité, gaz, fioul</div></div>
+    <div class="kpi"><div class="k">Revenu par ménage</div><div class="v">×1,55</div><div class="d">+1 % hors inflation (estimation)</div></div>
+    <div class="kpi"><div class="k">Niveau de vie par UC</div><div class="v">×1,78</div><div class="d">+16 % hors inflation (Insee)</div></div>
+  </div>
+
+  <div class="card howto">
+    <h2>Comment lire cette page</h2>
+    <p>Chaque poste compare la hausse de son prix entre 2002 et 2025 (barre) à celle du revenu (trait pointillé). Les postes sont classés du plus fort au plus faible renchérissement.</p>
+    <p>Le montant en haut à droite répond à la question : <i>pour ce que consomme aujourd’hui un ménage moyen, combien paie-t-il de plus (ou de moins) qu’en 2002, à part de revenu égale ?</i> Exemple : l’électricité et le gaz du logement coûtent en moyenne 2 100 € par ménage et par an. Leur prix a été multiplié par 2,71, le revenu par ménage par 1,55. À effort égal, la facture de 2002 vaudrait aujourd’hui 2 100 × 1,55 ÷ 2,71 ≈ 1 200 € : l’écart est d’environ +900 € par an.</p>
+  </div>
+
+  <div class="modebar" role="group" aria-labelledby="mode-lab">
+    <div class="lab" id="mode-lab">Comparer les prix à l’évolution :</div>
+    <div class="seg">
+      <button type="button" data-mode="menage" aria-pressed="true">du revenu par ménage · ×1,55</button>
+      <button type="button" data-mode="uc" aria-pressed="false">du niveau de vie par UC · ×1,78</button>
+    </div>
+  </div>
+  <p class="meta" id="mode-expl" style="margin-top:10px"></p>
+
+  <div id="postes"></div>
+
+  <section class="card bilan">
+    <h2>Bilan des quinze postes de consommation</h2>
+    <p class="howto" style="margin-bottom:6px">Somme des écarts par ménage et par an, à part de revenu égale avec 2002 :</p>
+    <p><span class="big" id="tot">…</span> <span class="meta" id="tot-lab"></span></p>
+    <p class="howto">Sans le poste téléphone, internet et informatique, dominé par l’effet qualité : <b class="num" id="tot-hors">…</b>.</p>
+    <p class="howto">Ces quinze postes représentent 68 % de la dépense de consommation des ménages en 2025. L’achat d’un logement n’y est pas compté, car ce n’est pas une dépense de consommation ; c’est pourtant là que l’écart est le plus lourd, en dizaines de milliers d’euros par achat. Le total dépend fortement de l’étalon choisi. Hors téléphone et informatique, il est d’environ +560 € par an comparé au revenu par ménage (hausses et baisses se compensent presque), et d’environ −4 000 € comparé au niveau de vie par UC (le panier demande nettement moins d’effort qu’en 2002).</p>
+  </section>
+
+  <h2>Tableau récapitulatif</h2>
+  <p class="meta" id="tab-lab"></p>
+  <div class="tw">
+    <table id="tab">
+      <thead><tr><th>Poste</th><th class="n">Prix 2025 ÷ 2002</th><th class="n">Dépense 2025 / ménage</th><th class="n">Écart / an</th></tr></thead>
+      <tbody></tbody>
+      <tfoot></tfoot>
+    </table>
+  </div>
+
+  <h2>Méthode et limites</h2>
+  <ul class="fix">
+    <li><b>Prix.</b> Indices des prix à la consommation harmonisés (IPCH) d’Eurostat pour la France, via FRED : moyenne des douze mois de 2002 et de 2025. Ces indices sont à qualité constante : ils corrigent la hausse de prix due à des produits meilleurs (téléphones, voitures). Le tabac, les assurances et les forfaits téléphoniques viennent de séries de l’ancienne nomenclature (base 2015), qui s’arrêtent fin 2025.</li>
+    <li><b>Logement à l’achat.</b> Indice des prix résidentiels de la BRI pour la France (logements neufs et anciens), moyenne annuelle.</li>
+    <li><b>Revenu par ménage (×1,55).</b> Estimation : indice BRI des prix des logements divisé par le ratio prix/revenu par ménage de J. Friggit (IGEDD jusqu’en 2020, prolongement Eco3min de 2021 à 2025, d’après l’Insee). Le ratio étant calculé sur l’indice Notaires-Insee des logements anciens, cette dérivation est approximative.</li>
+    <li><b>Niveau de vie par UC (×1,78).</b> Pouvoir d’achat du revenu disponible brut par unité de consommation ×1,162 entre 2002 et 2025 (Insee), multiplié par l’IPCH (×1,533). L’Insee déflate par le prix de la dépense de consommation, pas par l’IPCH : c’est une approximation.</li>
+    <li><b>Dépense par ménage.</b> Comptes nationaux 2025 provisoires (Insee Première n° 2110, juin 2026) divisés par 31,4 millions de ménages. Ce nombre est une estimation de Claude à partir des 30,9 millions de ménages du 1er janvier 2022 (recensement). C’est une moyenne sur tous les ménages, fumeurs ou non, locataires ou non.</li>
+    <li><b>Formule.</b> Écart = dépense 2025 × (1 − évolution du revenu ÷ évolution du prix). Le calcul garde les quantités consommées en 2025 : il ne dit pas qu’on consommait la même chose en 2002.</li>
+    <li><b>Ménage moyen.</b> Un ménage modeste, rural, fumeur ou locataire dans une grande ville n’est pas le ménage moyen : l’énergie, les carburants et les loyers pèsent plus pour certains que d’autres.</li>
+    <li><b>Années.</b> 2025 est la dernière année complète pour les revenus. 2026 ne sert qu’aux carburants, à titre indicatif.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul class="refs" id="refs"></ul>
+
+  <footer>Page autonome, sans dépendance. Les données et les calculs figurent dans le code de la page. Sources consultées entre octobre et décembre 2026 ; les chiffres marqués <span class="weak">source faible</span> viennent de sites de presse ou de petites annonces, pas de statistiques publiques.</footer>
+</div>
+
+<script>
+/* ------------------------------------------------------------ données */
+const H = 31.4; // millions de ménages en 2025 (estimation de Claude)
+const BENCH = {
+  menage: { r: 1.5519, nom: 'du revenu par ménage', court: 'revenus par ménage', expl: 'Revenu disponible par ménage ×1,55 entre 2002 et 2025 (estimation d’après l’IGEDD et Eco3min) : à peine plus que les prix (×1,53), car les ménages comptent moins de personnes. Les montants comparent la dépense d’un ménage à son revenu.' },
+  uc: { r: 1.7811, nom: 'du niveau de vie par UC', court: 'niveau de vie par UC', expl: 'Niveau de vie par unité de consommation ×1,78 entre 2002 et 2025 (pouvoir d’achat par UC +16 %, Insee, × prix) : c’est la mesure officielle, qui tient compte de la taille des ménages.' }
+};
+const FRED = (id) => 'https://fred.stlouisfed.org/series/' + id + 'FRM086NEST';
+const INSEE25 = ['Insee Première n° 2110, juin 2026 (dépense 2025)', 'https://www.insee.fr/fr/statistiques/9006503'];
+
+const POSTES = [
+  { id: 'tabac', t: 'Tabac', s: 'cigarettes, tabac à rouler', r: 4.0269, S: 23.6, serie: 'CP0220',
+    key: 'Hausse voulue : les taxes sur le tabac ont été relevées par paliers pour faire reculer le tabagisme. La moyenne porte sur tous les ménages ; pour un ménage fumeur, l’écart est bien plus grand.',
+    src: [['IPCH tabac, France (CP0220)', FRED('CP0220')], INSEE25] },
+  { id: 'energie', t: 'Électricité, gaz et fioul du logement', s: 'chauffage, éclairage, cuisson', r: 2.7097, S: 66.0, serie: 'CP0450',
+    key: 'Le poste courant qui a le plus renchéri. Les prix ont reculé de 3,0 % en 2025 après la crise de 2022-2023 (Insee), mais restent 2,7 fois ceux de 2002.',
+    src: [['IPCH électricité, gaz et autres combustibles, France (CP0450)', FRED('CP0450')], INSEE25] },
+  { id: 'achat', type: 'achat', t: 'Acheter un logement', s: 'prix des logements neufs et anciens · hors dépense de consommation', r: 2.2046,
+    key: 'Rapporté au revenu par ménage, l’effort pour acheter a augmenté de 42 % : le ratio prix/revenu de Friggit passe de 1,10 en 2002 à 1,56 en 2025. Crédit compris (les taux ont baissé), il fallait emprunter sur 15 ans en 2000 et sur 29 ans au 3e trimestre 2023 pour acheter le même logement, selon les calculs de l’IGEDD (chiffres lus dans des extraits des notes).',
+    src: [['Prix des logements, France (BRI, via FRED)', 'https://fred.stlouisfed.org/series/QFRN628BIS'], ['J. Friggit, prix de l’immobilier sur le long terme (IGEDD)', 'https://www.igedd.developpement-durable.gouv.fr/prix-immobilier-evolution-a-long-terme-a1048.html'], ['Courbe de Friggit 1965-2025, prolongement Eco3min', 'https://eco3min.fr/courbe-de-friggit-prix-immobilier-revenu-menages-dataset/'], ['J. Friggit, « La baisse des prix de l’immobilier » (IGEDD)', 'https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/baisse-prix-immobilier_cle7681d5.pdf']] },
+  { id: 'carbu', t: 'Carburants', s: 'essence, gazole', r: 1.9020, S: 49.5, serie: 'CP0722', r26: 2.564,
+    key: 'Le litre de SP95 coûtait 1,00 € en moyenne en 2002 ; le SP95-E10 1,70 € en 2025 et 1,94 € en moyenne sur 2026 en cours. En octobre 2026, l’indice des carburants atteint 2,56 fois son niveau de 2002.',
+    src: [['IPCH carburants et lubrifiants, France (CP0722)', FRED('CP0722')], ['Prix moyens annuels des carburants (prix-carburant.eu, d’après Insee et ministère)', 'https://prix-carburant.eu/historique/'], INSEE25], weakIdx: [1] },
+  { id: 'eau', t: 'Eau, déchets et charges du logement', s: 'eau, assainissement, ordures ménagères', r: 1.8631, S: 26.6, serie: 'CP0440',
+    key: 'La dépense est estimée par différence dans le poste logement de l’Insee (433,0 Md€ moins loyers, loyers imputés, entretien et énergie) : c’est un ordre de grandeur.',
+    src: [['IPCH eau et services liés au logement, France (CP0440)', FRED('CP0440')], INSEE25] },
+  { id: 'assur', t: 'Assurances', s: 'habitation, auto, complémentaire santé', r: 1.8290, S: 79.7, serie: 'CP1250',
+    key: 'Les prix des assurances ont encore augmenté de 7,3 % en 2025 (Insee). Indice IPCH « assurances » de l’ancienne nomenclature.',
+    src: [['IPCH assurances, France (CP1250)', FRED('CP1250')], INSEE25] },
+  { id: 'resto', t: 'Restaurants, cafés et hôtels', s: 'repas hors domicile, hébergement', r: 1.6976, S: 141.0, serie: 'CP1100',
+    key: 'Les prix ont un peu plus augmenté que les revenus par ménage. Les ménages y dépensent pourtant davantage : en volume, plus de 20 % au-dessus de 2019 (Insee).',
+    src: [['IPCH restaurants et hébergement, France (CP1100)', FRED('CP1100')], INSEE25] },
+  { id: 'alim', t: 'Alimentation', s: 'produits alimentaires, hors boissons', r: 1.6067, S: 175.7, serie: 'CP0110',
+    key: 'Le choc de 2023 (+12,2 % sur les prix de l’alimentation et des boissons, Insee) a effacé l’avance prise par les revenus. Par ménage, l’alimentation demande un peu plus d’effort qu’en 2002 ; par unité de consommation, un peu moins.',
+    src: [['IPCH alimentation, France (CP0110)', FRED('CP0110')], ['Insee Première n° 2056, juin 2025 (prix 2023-2024)', 'https://www.insee.fr/fr/statistiques/8582021'], INSEE25] },
+  { id: 'transp', t: 'Train, avion, bus', s: 'services de transport', r: 1.5445, S: 37.3, serie: 'CP0730',
+    key: 'Prix très saisonniers (billets d’avion) : on compare des moyennes annuelles.',
+    src: [['IPCH services de transport, France (CP0730)', FRED('CP0730')], INSEE25] },
+  { id: 'loyer', t: 'Loyers', s: 'loyers payés par les locataires', r: 1.4424, S: 80.1, serie: 'CP0410',
+    key: 'L’indice suit le loyer d’un même logement, baux en cours et logement social compris, dont la révision est encadrée. Les loyers à la relocation dans les villes chères ont augmenté plus vite, et l’indice ne voit pas que davantage de ménages louent dans ces villes. Moyenne sur tous les ménages : 2 550 € par an ; par ménage locataire, de l’ordre de 6 400 € (hypothèse de Claude : environ 40 % de ménages locataires).',
+    src: [['IPCH loyers effectifs, France (CP0410)', FRED('CP0410')], INSEE25] },
+  { id: 'loisirs', t: 'Loisirs, sport et culture', s: 'sorties, abonnements, jeux, livres', r: 1.3407, S: 107.9, serie: 'CP0900',
+    key: 'Prix +34 % en vingt-trois ans, moins que l’inflation (+53 %).',
+    src: [['IPCH loisirs, sport et culture, France (CP0900)', FRED('CP0900')], INSEE25] },
+  { id: 'auto', type: 'auto', t: 'Voitures (achat)', s: 'neuves et d’occasion, à qualité constante', r: 1.3351, S: 40.4, serie: 'CP0711',
+    key: 'L’indice corrige les prix de la qualité (puissance, sécurité, équipements obligatoires) : à voiture équivalente, les voitures ont moins augmenté que les revenus. Le prix payé, lui, a fortement monté : les ventes se sont déplacées vers des modèles plus gros et mieux équipés (CCFA), et les acheteurs se sont reportés sur l’occasion.',
+    src: [['IPCH automobiles, France (CP0711)', FRED('CP0711')], INSEE25] },
+  { id: 'sante', t: 'Santé (reste à charge)', s: 'médicaments, consultations, optique, dentaire', r: 1.3140, S: 61.0, serie: 'CP0600',
+    key: 'Dépenses à la charge des ménages, après remboursements de la Sécurité sociale.',
+    src: [['IPCH santé, France (CP0600)', FRED('CP0600')], INSEE25] },
+  { id: 'meubles', t: 'Meubles, électroménager, entretien', s: 'équipement et entretien courant du foyer', r: 1.2934, S: 57.0, serie: 'CP0500',
+    key: 'Prix +29 % en vingt-trois ans, moins que l’inflation (+53 %).',
+    src: [['IPCH ameublement et équipement du foyer, France (CP0500)', FRED('CP0500')], INSEE25] },
+  { id: 'habits', t: 'Vêtements et chaussures', s: 'habillement', r: 1.1260, S: 43.6, serie: 'CP0300',
+    key: 'Prix presque stables en vingt-trois ans (+13 %), alors que les revenus ont crû de 55 % à 78 %.',
+    src: [['IPCH habillement et chaussures, France (CP0300)', FRED('CP0300')], INSEE25] },
+  { id: 'info', t: 'Téléphone, internet, informatique', s: 'forfaits, téléphones, ordinateurs, télévisions', r: 0.4787, S: 55.2, serie: 'CP0800', tech: true,
+    key: 'L’indice tient compte de la puissance des appareils : un téléphone ou un ordinateur de 2025 « vaut » bien plus qu’en 2002, d’où la division par deux. Les seuls services de téléphonie ont baissé de 42 % (indice ×0,58). Le montant compare au coût en 2002 d’équipements et de services qui n’existaient souvent pas : à lire avec prudence.',
+    src: [['IPCH information et communication, France (CP0800)', FRED('CP0800')], ['IPCH services de téléphonie, ancienne nomenclature (CP0830)', FRED('CP0830')], INSEE25] }
+];
+
+const AUTO = {
+  mkt: [ { y: '2002', vn: 2.145, vo: 5.266 }, { y: '2025', vn: 1.665, vo: 5.534 } ],
+  faits: [
+    ['Prix catalogue moyen d’une voiture neuve vendue', '19 767 € en 2010 → 34 600 € en 2025 (×1,75, quand les prix à la consommation ont augmenté de 28 %). Série disponible à partir de 2006 seulement.'],
+    ['Clio la moins chère', '11 050 € en 2001 → 19 900 € pour la Clio 6 en octobre 2025 (×1,80). Le moteur d’entrée de gamme passe à 115 ch (65 ch sur la Clio 5) et les aides à la conduite sont devenues obligatoires.'],
+    ['Indices Insee 2001 → 2025', 'voitures neuves +48 %, voitures d’occasion +9 %, ensemble des prix +49 % (à qualité constante).'],
+    ['Prix moyen d’une voiture d’occasion', '13 985 € en 2013 et 15 590 € en 2017 (L’argus, ventes de professionnels à particuliers) ; environ 20 000 € sur les annonces de La Centrale et 21 842 € selon RTL en 2025. Aucune moyenne comparable trouvée pour 2002.']
+  ],
+  src: [
+    ['F. Geerolf, « Le prix des voitures » (OFCE, octobre 2026)', 'https://fgeerolf.com/prix-des-voitures.pdf'],
+    ['IMT / C-Ways via CB News, prix moyen 2019-2025', 'https://www.cbnews.fr/node/101453'],
+    ['CCFA, analyse et statistiques 2025 (prix et montée en gamme)', 'https://ccfa.fr/wp-content/uploads/2026/05/CCFA-2025-FR-64.pdf'],
+    ['Prix de la Clio 6 (Presse-citron)', 'https://www.presse-citron.net/nouvelle-renault-clio-toute-la-gamme-et-les-prix-a-partir-de-19-900-e/'],
+    ['SDES, immatriculations 2025', 'https://www.statistiques.developpement-durable.gouv.fr/donnees-2025-sur-les-immatriculations-des-vehicules'],
+    ['L’argus, voitures neuves 2002', 'https://www.largus.fr/actualite-automobile/2002-dans-le-club-des-cinq-71245.html'],
+    ['L’argus, occasion 2002 (5 265 792 transactions)', 'https://www.largus.fr/actualite-automobile/les-vehicules-de-2003-entrent-en-cote-85533.html'],
+    ['Le Journal de l’Automobile, rapport occasion/neuf', 'https://journalauto.com/constructeurs/une-annee-2003-atypique/'],
+    ['Motor1, prix moyen de l’occasion 2013-2017 (L’argus)', 'https://fr.motor1.com/news/251436/voitures-occasion-prix-hausse-2017/'],
+    ['Le Journal de l’Automobile, prix La Centrale 2025', 'https://journalauto.com/services/prix-des-vo-la-centrale-et-leboncoin-accordes-sur-la-tendance/'],
+    ['Économie Matin, prix moyen de l’occasion 2025 (d’après RTL)', 'https://www.economiematin.fr/?p=209943']
+  ],
+  weak: [8, 9, 10]
+};
+
+const EXTRA_SRC = [
+  ['Insee, revenu disponible brut et pouvoir d’achat 1960-2025', 'https://www.insee.fr/fr/statistiques/2830244'],
+  ['Insee, pouvoir d’achat par unité de consommation (série longue)', 'https://www.insee.fr/fr/statistiques/8612564'],
+  ['Insee, ménages au 1er janvier 2022', 'https://www.insee.fr/fr/statistiques/8612510'],
+  ['IPCH ensemble, France (CP0000)', FRED('CP0000')]
+];
+
+/* ------------------------------------------------------------ outils */
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const fx = (r) => '×' + r.toFixed(2).replace('.', ',');
+const arr = (v, pas) => Math.round(v / pas) * pas;
+const fe = (v, pas = 10) => { const a = arr(v, pas); return (a > 0 ? '+' : a < 0 ? '−' : '') + Math.abs(a).toLocaleString('fr-FR') + '\u00a0€'; };
+const fm = (v) => Math.round(v).toLocaleString('fr-FR') + '\u00a0€';
+const lienSur = (u) => /^https:\/\//.test(u);
+const lien = (t, u) => { const a = el('a', null, t); a.href = u; a.rel = 'noopener'; return a; };
+const MAXR = 4.2;
+let mode = 'menage';
+try { if (localStorage.getItem('cdv-mode') === 'uc') mode = 'uc'; } catch (e) {}
+
+const parMenage = (p) => p.S * 1e9 / (H * 1e6);
+const ecart = (p, rb, r) => parMenage(p) * (1 - rb / (r || p.r));
+
+/* ------------------------------------------------------------ rendu */
+const box = document.getElementById('postes');
+const sep = el('div', 'sep');
+const refs = {};
+
+POSTES.forEach((p, i) => {
+  const c = el('section', 'poste'); c.id = p.id; refs[p.id] = {};
+  const ph = el('div', 'ph');
+  ph.appendChild(el('div', 'rk', String(i + 1)));
+  const pt = el('div', 'pt'); pt.appendChild(el('h3', null, p.t)); pt.appendChild(el('div', 'ps', p.s)); ph.appendChild(pt);
+  const eur = el('div', 'eur'); const ev = el('div', 'ev'); const sm = el('small');
+  eur.appendChild(ev); eur.appendChild(sm); ph.appendChild(eur);
+  c.appendChild(ph);
+  refs[p.id].ev = ev; refs[p.id].sm = sm;
+
+  const mx = el('div', 'mx'); c.appendChild(mx); refs[p.id].mx = mx;
+
+  const ch = el('div', 'chart'); ch.tabIndex = 0;
+  const tr = el('div', 'track'); const fill = el('div', 'fill'); fill.style.width = (p.r / MAXR * 100) + '%';
+  const mk = el('div', 'mark'); const ml = el('div', 'marklab');
+  tr.appendChild(fill); tr.appendChild(mk); ch.appendChild(tr); ch.appendChild(ml); c.appendChild(ch);
+  Object.assign(refs[p.id], { fill, mk, ml, ch });
+
+  c.appendChild(el('p', 'key', p.key));
+
+  if (p.r26) { const q = el('p', 'calcout'); c.appendChild(q); refs[p.id].r26 = q; }
+
+  if (p.type === 'achat') {
+    const lab = el('label', 'calc'); lab.appendChild(document.createTextNode('Prix d’un logement acheté en 2025 :'));
+    const inp = el('input'); inp.type = 'number'; inp.min = '20000'; inp.step = '10000'; inp.value = '250000'; inp.inputMode = 'numeric';
+    lab.appendChild(inp); lab.appendChild(document.createTextNode('€')); c.appendChild(lab);
+    const out = el('p', 'calcout'); c.appendChild(out);
+    Object.assign(refs[p.id], { inp, out });
+    inp.addEventListener('input', render);
+  }
+
+  if (p.type === 'auto') {
+    c.appendChild(el('p', 'sub', 'Neuf ou occasion : la part de l’occasion monte'));
+    const lg = el('ul', 'legend');
+    [['Voitures neuves immatriculées', 'var(--vn)'], ['Voitures d’occasion vendues', 'var(--vo)']].forEach(([t, col]) => { const li = el('li'); const s = el('span', 'sw'); s.style.background = col; li.appendChild(s); li.appendChild(document.createTextNode(t)); lg.appendChild(li); });
+    c.appendChild(lg);
+    const mk2 = el('div', 'mkt');
+    const tot = Math.max(...AUTO.mkt.map((m) => m.vn + m.vo));
+    AUTO.mkt.forEach((m) => {
+      const row = el('div', 'mrow'); row.appendChild(el('span', 'y', m.y));
+      const st = el('div', 'stack'); st.style.width = ((m.vn + m.vo) / tot * 100) + '%';
+      const t = m.vn + m.vo;
+      const a = el('span', null, Math.round(m.vn / t * 100) + '\u00a0%'); a.style.background = 'var(--vn)'; a.style.flex = String(m.vn);
+      const b = el('span', null, Math.round(m.vo / t * 100) + '\u00a0% d’occasion'); b.style.background = 'var(--vo)'; b.style.flex = String(m.vo);
+      a.title = m.y + ' : ' + m.vn.toLocaleString('fr-FR') + ' million de voitures neuves'; b.title = m.y + ' : ' + m.vo.toLocaleString('fr-FR') + ' millions de voitures d’occasion';
+      st.appendChild(a); st.appendChild(b); row.appendChild(st); mk2.appendChild(row);
+      mk2.appendChild(el('div', 'mnote', m.vn.toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + '\u00a0M neuves · ' + m.vo.toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + '\u00a0M d’occasion · ' + (m.vo / m.vn).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' occasions pour une neuve'));
+    });
+    c.appendChild(mk2);
+    c.appendChild(el('p', 'src', '2002 : L’argus et CCFA ; 2025 : SDES. Sources différentes, ordres de grandeur concordants (5,40 à 5,53 millions de ventes d’occasion en 2025 selon les sources).'));
+    c.appendChild(el('p', 'sub', 'Prix payés'));
+    const ul = el('ul', 'fix');
+    AUTO.faits.forEach(([a, b], k) => { const li = el('li'); const bb = el('b', null, a + ' : '); li.appendChild(bb); li.appendChild(document.createTextNode(b)); if (k === 3) { li.appendChild(document.createTextNode(' ')); li.appendChild(el('span', 'weak', 'source faible')); } ul.appendChild(li); });
+    c.appendChild(ul);
+  }
+
+  const det = el('details'); det.appendChild(el('summary', null, 'Sources'));
+  const sp = el('p', 'src');
+  const all = p.type === 'auto' ? p.src.concat(AUTO.src) : p.src;
+  const weak = p.type === 'auto' ? AUTO.weak.map((k) => k + p.src.length) : (p.weakIdx || []);
+  all.forEach(([t, u], k) => { if (k) sp.appendChild(document.createTextNode(' · ')); sp.appendChild(lien(t, u)); if (weak.includes(k)) { sp.appendChild(document.createTextNode(' ')); sp.appendChild(el('span', 'weak', 'source faible')); } });
+  det.appendChild(sp); c.appendChild(det);
+  box.appendChild(c);
+});
+
+function render() {
+  const b = BENCH[mode]; const rb = b.r;
+  document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === mode)));
+  document.getElementById('mode-expl').textContent = b.expl;
+  let tot = 0, totHors = 0;
+  let premierBas = null;
+  POSTES.forEach((p) => {
+    const R = refs[p.id];
+    const effort = p.r / rb;
+    const up = p.r > rb;
+    R.fill.style.background = up ? 'var(--up)' : 'var(--down)';
+    R.mk.style.left = (rb / MAXR * 100) + '%';
+    R.ml.style.left = (rb / MAXR * 100) + '%';
+    R.ml.textContent = b.court + ' ' + fx(rb);
+    R.ch.title = p.t + ' — prix ' + fx(p.r) + ', ' + b.court + ' ' + fx(rb) + ', effort ' + fx(effort);
+    R.ch.setAttribute('aria-label', R.ch.title);
+    R.mx.textContent = '';
+    [['Prix ', fx(p.r)], [b.court.charAt(0).toUpperCase() + b.court.slice(1) + ' ', fx(rb)], ['Effort ', fx(effort)]].forEach(([a, v]) => { const s = el('span'); s.appendChild(document.createTextNode(a)); s.appendChild(el('b', null, v)); R.mx.appendChild(s); });
+    if (!up && premierBas === null) premierBas = p.id;
+    if (p.type === 'achat') {
+      const P = Math.max(0, Number(R.inp.value) || 0);
+      const p02 = P * rb / p.r; const d = P - p02;
+      R.ev.className = 'ev ' + (d >= 0 ? 'up' : 'down');
+      R.ev.innerHTML = ''; R.ev.appendChild(el('i', null, d >= 0 ? '▲' : '▼')); R.ev.appendChild(document.createTextNode(fe(d, 1000)));
+      R.sm.textContent = 'par achat';
+      R.out.innerHTML = '';
+      R.out.appendChild(document.createTextNode('À part de revenu égale, ce logement aurait coûté '));
+      R.out.appendChild(el('b', null, fm(arr(p02, 1000))));
+      R.out.appendChild(document.createTextNode(' en 2002 (en euros d’aujourd’hui, rapportés aux ' + b.court + ') : '));
+      R.out.appendChild(el('b', null, fe(d, 1000)));
+      R.out.appendChild(document.createTextNode(' aujourd’hui. Exemple de prix, pas une moyenne publiée.'));
+      return;
+    }
+    const e = ecart(p, rb);
+    tot += e; if (!p.tech) totHors += e;
+    R.ev.className = 'ev ' + (e >= 0 ? 'up' : 'down');
+    R.ev.innerHTML = ''; R.ev.appendChild(el('i', null, e >= 0 ? '▲' : '▼')); R.ev.appendChild(document.createTextNode(fe(e)));
+    R.sm.textContent = 'par ménage et par an';
+    if (R.r26) {
+      const e26 = ecart(p, rb, p.r26);
+      R.r26.innerHTML = '';
+      R.r26.appendChild(document.createTextNode('Aux prix d’octobre 2026 (indice ' + fx(p.r26) + ' par rapport à 2002), l’écart passerait à '));
+      R.r26.appendChild(el('b', null, fe(e26)));
+      R.r26.appendChild(document.createTextNode(' par an, à consommation et revenus de 2025.'));
+    }
+  });
+  // séparateur : avant le premier poste moins cher que les revenus
+  sep.textContent = '▲ plus cher qu’en 2002 par rapport aux ' + b.court + ' · ▼ moins cher';
+  if (premierBas) box.insertBefore(sep, document.getElementById(premierBas));
+  document.getElementById('tot').textContent = fe(tot);
+  document.getElementById('tot-lab').textContent = 'par ménage et par an, comparé à l’évolution ' + b.nom;
+  document.getElementById('tot-hors').textContent = fe(totHors);
+  document.getElementById('tab-lab').textContent = 'Écart par ménage et par an, comparé à l’évolution ' + b.nom + '.';
+  // tableau
+  const tb = document.querySelector('#tab tbody'); tb.innerHTML = '';
+  POSTES.forEach((p) => {
+    const trr = el('tr');
+    trr.appendChild(el('td', null, p.t));
+    trr.appendChild(el('td', 'n', fx(p.r)));
+    if (p.type === 'achat') { trr.appendChild(el('td', 'n', '—')); trr.appendChild(el('td', 'n', 'voir ci-dessus')); }
+    else { trr.appendChild(el('td', 'n', fm(arr(parMenage(p), 10)))); trr.appendChild(el('td', 'n', fe(ecart(p, rb)))); }
+    tb.appendChild(trr);
+  });
+  const tf = document.querySelector('#tab tfoot'); tf.innerHTML = '';
+  const sumS = POSTES.filter((p) => p.S).reduce((a, p) => a + parMenage(p), 0);
+  const trf = el('tr'); trf.appendChild(el('td', null, 'Total des 15 postes de consommation')); trf.appendChild(el('td', 'n', ''));
+  trf.appendChild(el('td', 'n', fm(arr(sumS, 10)))); trf.appendChild(el('td', 'n', fe(tot))); tf.appendChild(trf);
+}
+
+document.querySelectorAll('.seg button').forEach((x) => x.addEventListener('click', () => { mode = x.dataset.mode; try { localStorage.setItem('cdv-mode', mode); } catch (e) {} render(); }));
+render();
+
+/* ------------------------------------------------------------ sources */
+(function () {
+  const vus = new Map();
+  const add = (t, u, faible) => { if (lienSur(u) && !vus.has(u)) vus.set(u, [t, faible]); };
+  POSTES.forEach((p) => p.src.forEach(([t, u], k) => add(t, u, (p.weakIdx || []).includes(k))));
+  AUTO.src.forEach(([t, u], k) => add(t, u, AUTO.weak.includes(k)));
+  EXTRA_SRC.forEach(([t, u]) => add(t, u, false));
+  const ul = document.getElementById('refs');
+  [...vus.entries()].sort((a, b) => a[1][0].localeCompare(b[1][0], 'fr')).forEach(([u, [t, f]]) => { const li = el('li'); li.appendChild(lien(t, u)); if (f) { li.appendChild(document.createTextNode(' ')); li.appendChild(el('span', 'weak', 'source faible')); } ul.appendChild(li); });
+})();
+
+/* ------------------------------------------------------------ thème */
+(function () {
+  const b = document.getElementById('theme');
+  const sync = () => { const light = document.documentElement.getAttribute('data-theme') === 'light'; b.textContent = light ? 'Thème sombre' : 'Thème clair'; b.setAttribute('aria-pressed', String(light)); };
+  b.addEventListener('click', () => {
+    const light = document.documentElement.getAttribute('data-theme') !== 'light';
+    if (light) document.documentElement.setAttribute('data-theme', 'light'); else document.documentElement.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
