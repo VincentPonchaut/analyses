@@ -14,7 +14,6 @@
   --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,.10);
   --acc:#3987e5; --up:#d95926; --down:#3987e5; --vn:#8c6fd6; --vo:#199e70;
   --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#8c6fd6; --c0:#5b6170;
-  --y85:#1757ac; --y05:#338ced; --y25:#9dc8f7;
 }
 :root[data-theme="light"]{
   color-scheme:light;
@@ -23,7 +22,6 @@
   --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,.10);
   --acc:#2a78d6; --up:#eb6834; --down:#2a78d6; --vn:#7656c4; --vo:#1baf7a;
   --c1:#2a78d6; --c2:#eb6834; --c3:#1baf7a; --c4:#7656c4; --c0:#b9b8b0;
-  --y85:#84b9f3; --y05:#257de0; --y25:#0f4a96;
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -355,14 +353,14 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--grid);font-si
     <section class="ccard">
       <h2>Enfants possibles au budget décent, selon le logement</h2>
       <p class="csub">2,5 = deux enfants, plus la moitié de ce que coûte un troisième. Ressources : salaires, prestations, moins l’impôt.</p>
-      <ul class="legend"><li><span class="sw" style="background:var(--y85)"></span>1985</li><li><span class="sw" style="background:var(--y05)"></span>2005</li><li><span class="sw" style="background:var(--y25)"></span>2025</li></ul>
+      <ul class="legend"><li><span class="sw" style="background:var(--c1)"></span>Deux SMIC</li><li><span class="sw" style="background:var(--c2)"></span>Deux revenus médians</li><li><span class="sw" style="background:var(--c3)"></span>Deux revenus moyens</li></ul>
       <div class="eg3">
         <div class="eb"><h3>Locataire du privé</h3><div class="ebc" id="eb-prive"></div></div>
         <div class="eb"><h3>Locataire HLM</h3><div class="ebc" id="eb-hlm"></div></div>
         <div class="eb"><h3>Accédant</h3><div class="ebc" id="eb-acces"></div></div>
       </div>
       <p class="key" id="enf-prixans"></p>
-      <p class="key">Un seul salaire (SMIC ou médian), l’autre parent au foyer : sous le budget décent même sans enfant, aux trois dates. Deux salaires du 9e décile : 4 enfants ou plus partout.</p>
+      <p class="key" id="enf-d9"></p>
     </section>
 
     <section class="ccard">
@@ -398,13 +396,13 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--grid);font-si
     <details class="more">
       <summary>Méthode et limites</summary>
       <ul class="fix">
-        <li><b>Budget décent.</b> Budgets de référence de l’Onpes pour un couple d’actifs à Dijon et Tours (2014) : 1 985 € par mois sans enfant en HLM, 2 133 € dans le privé ; 3 284 € et 3 515 € avec deux adolescents. Le coût d’un premier enfant vient du rapport Crédoc-Ires (moyenne des tranches d’âge sur 18 ans) ; les suivants coûtent un peu moins (facteur 0,81 en HLM, 0,68 dans le privé, tiré du budget à deux enfants et appliqué aussi au 3e et au 4e). Montants de 2014 portés en 2025 par l’indice des prix (×1,21). Le budget suppose deux parents qui travaillent : pour un parent au foyer, il surestime la garde et les trajets.</li>
+        <li><b>Budget décent.</b> Budgets de référence de l’Onpes pour un couple d’actifs à Dijon et Tours (2014) : 1 985 € par mois sans enfant en HLM, 2 133 € dans le privé ; 3 284 € et 3 515 € avec deux adolescents. Le coût d’un premier enfant vient du rapport Crédoc-Ires (moyenne des tranches d’âge sur 18 ans) ; les suivants coûtent un peu moins (facteur 0,81 en HLM, 0,68 dans le privé, tiré du budget à deux enfants et appliqué à tous les suivants). Montants de 2014 portés en 2025 par l’indice des prix (×1,21). Le budget suppose deux parents qui travaillent : pour un parent au foyer, il surestime la garde et les trajets.</li>
         <li><b>Revenus 2025.</b> Revenu salarial net médian et moyen des 25-39 ans (Insee, 2023, porté en 2025) : environ 2 000 € et 2 540 € par mois ; SMIC net : 1 426 € ; 9e décile : 4 441 €. Prestations 2025 (allocations familiales, complément familial, Paje, allocation de rentrée), prime d’activité, aides au logement calées sur les cas types de la Drees, impôt au barème des revenus 2025. Pour le couple au SMIC dont un parent reste au foyer, le calcul retrouve à 120 € près les revenus publiés par la Drees.</li>
         <li><b>1985 et 2005 : même place dans l’échelle des salaires.</b> Les salaires des profils suivent le salaire net moyen à temps complet (Insee : 86 110 F par an en 1985 ; 22 850 € en 2005 ; environ 2 800 € par mois en 2025, en équivalent temps plein, série différente). Le SMIC net est recalculé à partir du SMIC horaire et des cotisations de l’époque (barèmes IPP) : 3 609 F en 1985, 933 € en 2005. On suppose que les 25-39 ans occupent la même place dans l’échelle des salaires qu’en 2025 ; or, selon l’OFCE, l’écart de salaire entre jeunes et moins jeunes a augmenté depuis les années 1970, ce qui sous-estime sans doute les revenus des jeunes couples de 1985.</li>
         <li><b>Un budget décent qui suit son époque.</b> En 1985 et 2005, la partie hors logement du budget suit le salaire moyen, comme un seuil de pauvreté suit le niveau de vie ; la partie logement suit l’indice des loyers. Si l’on gardait le panier de 2014 en euros constants, 1985 paraîtrait bien plus difficile (deux revenus médians, location privée : 0,7 enfant en 1985, 1,3 en 2005, 2,7 en 2025), parce que les salaires réels ont augmenté depuis.</li>
         <li><b>Prestations et impôt de 1985 et 2005.</b> Barèmes de l’époque (IPP, repris par OpenFisca) : allocations familiales sans condition de ressources, complément familial, allocation pour jeune enfant (1985) ou Paje (2005), allocation de rentrée scolaire, prime pour l’emploi (2005), impôt avec abattement de 20 % et quotient familial (part entière pour le 3e enfant en 1985). Les aides au logement sont extrapolées de 2025 (montants suivant les loyers, seuils suivant les salaires) : approximation. Non comptés : prêts aidés et APL accession de 1985, prêt à taux zéro de 2005 et 2025, majorations pour âge des allocations familiales.</li>
-        <li><b>Accédant.</b> Même budget que le locataire du privé, la mensualité remplaçant le loyer, pour 45 m² sans enfant puis 65, 80, 95 et 110 m² (une chambre par enfant). Prix : 2 680 € le m² à Dijon en 2025, ramené à 578 € (3 790 F) en 1985 et 1 784 € en 2005 par l’indice national des prix des logements anciens. Crédit, assurance comprise : 12,1 % sur 15 ans en 1985 (taux long de l’État, 11,7 %, que J. Friggit retient comme taux immobilier, et durée moyenne de 14 à 17 ans selon l’IGEDD), 3,9 % sur 19 ans en 2005 (durée déduite de l’IGEDD), 3,5 % sur 25 ans en 2025. La banque refuse si la mensualité dépasse 33 % des revenus (35 % en 2025, norme du HCSF). On compte la mensualité de la première année ; en 1985, l’inflation l’allégeait vite, mais même en en tenant compte, l’achat reste moins accessible au mois qu’en 2025. L’apport n’entre pas dans le budget mensuel.</li>
-        <li><b>Ce que le calcul ne dit pas.</b> Les prix de Dijon ne sont pas ceux de Paris ou Lyon, où l’achat est hors de portée de ces profils en 2025. Un couple peut avoir plus d’enfants que le chiffre indiqué : il vit alors sous le budget décent, ce qui ne veut pas dire dans la pauvreté.</li>
+        <li><b>Accédant.</b> Même budget que le locataire du privé, la mensualité remplaçant le loyer, pour 45 m² sans enfant puis 65, 80, 95 et 110 m² (une chambre par enfant), et 15 m² de plus par enfant au-delà. Prix : 2 680 € le m² à Dijon en 2025, ramené à 578 € (3 790 F) en 1985 et 1 784 € en 2005 par l’indice national des prix des logements anciens. Crédit, assurance comprise : 12,1 % sur 15 ans en 1985 (taux long de l’État, 11,7 %, que J. Friggit retient comme taux immobilier, et durée moyenne de 14 à 17 ans selon l’IGEDD), 3,9 % sur 19 ans en 2005 (durée déduite de l’IGEDD), 3,5 % sur 25 ans en 2025. La banque refuse si la mensualité dépasse 33 % des revenus (35 % en 2025, norme du HCSF). On compte la mensualité de la première année ; en 1985, l’inflation l’allégeait vite, mais même en en tenant compte, l’achat reste moins accessible au mois qu’en 2025. L’apport n’entre pas dans le budget mensuel.</li>
+        <li><b>Ce que le calcul ne dit pas.</b> L’Onpes n’a chiffré que des familles de deux enfants au plus : au-delà de 3 ou 4 enfants, les chiffres sont des ordres de grandeur, et on s’arrête à « plus de 8 ». Les prix de Dijon ne sont pas ceux de Paris ou Lyon, où l’achat est hors de portée de ces profils en 2025. Un couple peut avoir plus d’enfants que le chiffre indiqué : il vit alors sous le budget décent, ce qui ne veut pas dire dans la pauvreté.</li>
         <li><b>Autres repères sur le coût d’un enfant.</b> Échelle de l’Insee : un enfant de moins de 14 ans compte pour 0,3 unité de consommation, un plus âgé pour 0,5. Coût mesuré en 2015 : 967 € par mois pour un enfant de 3 à 19 ans selon cette échelle, 781 € selon le budget décent ; la part compensée par les aides va de 99 % pour les 10 % de familles les plus modestes à 10 % pour les plus aisées. Coût pour la société : environ 1 500 € par mois par enfant de moins de 20 ans, dépenses publiques comprises (Haut Conseil de la famille, 2015).</li>
       </ul>
     </details>
@@ -884,7 +882,7 @@ const M = (function () {
   const SURF = [45, 65, 80, 95, 110]; // T2 à T6
   const LOYER_M2 = 13.3;               // loyer de marché, Dijon 2025 (carte des loyers)
   const K_HLM = 0.70;                  // loyer HLM / loyer privé, déduit de l'écart des budgets Onpes sans enfant
-  const surf = (n) => SURF[Math.min(n, 4)];
+  const surf = (n) => (n <= 4 ? SURF[n] : SURF[4] + 15 * (n - 4)); // au-delà de 4 enfants : 15 m² par enfant
   function loge25(kind, n) { return surf(n) * LOYER_M2 * (kind === 'hlm' ? K_HLM : 1); }
 
   /* --------------------------------------------------------------- les trois années
@@ -1084,12 +1082,11 @@ const M = (function () {
     // accédant : budget du privé + (mensualité - loyer de marché) pour la même surface
     return budget('prive', n, Y, norme) + credit(n, opt, Y).mens - loge25('prive', n) * e.L;
   }
-  return { budget, besoin, ressources, salaires, credit, c1, f, CPI, SURF, LOYER_M2, ERA, FRF, SMIC25 };
+  return { budget, besoin, ressources, salaires, credit, surf, c1, f, CPI, SURF, LOYER_M2, ERA, FRF, SMIC25 };
 })();
 
 /* ------------------------------------------------------------ onglet enfants */
 const ANS = [1985, 2005, 2025];
-const AN_COL = ['var(--y85)', 'var(--y05)', 'var(--y25)'];
 const PROFILS = [
   { nom: 'Deux SMIC', court: '2 SMIC', s: ['smic', 'smic'] },
   { nom: 'Deux revenus médians', court: '2 médians', s: [2001, 2001] },
@@ -1099,8 +1096,9 @@ const PROFILS = [
   { nom: 'Un revenu médian, l’autre au foyer', court: '1 médian', s: [2001, 0] }
 ];
 const GRAPHE = [0, 1, 2]; // profils montrés dans les histogrammes
+const PR_COL = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
 const LOGTS = [['prive', 'Locataire du privé'], ['hlm', 'Locataire HLM'], ['acces', 'Accédant à la propriété']];
-const NMAX = 4;
+const NMAX = 8; // au-delà, le budget décent ne contraint plus : on s'arrête à « plus de 8 »
 const OPT0 = { prixM2: 2680, taux: 0.035, duree: 25 };
 const feur = (v) => (v < 0 ? '−' : '+') + Math.abs(Math.round(v / 10) * 10).toLocaleString('fr-FR') + '\u00a0€';
 const eur0 = (v) => Math.round(v).toLocaleString('fr-FR') + '\u00a0€';
@@ -1171,39 +1169,40 @@ const capTxt = (v) => v >= NMAX ? NMAX + '+' : v <= 0 ? '0' : dec(v, 1);
 const nEnf = (n) => n + (n > 1 ? ' enfants' : ' enfant');
 function capPhrase(c, court) {
   if (c.n0 < 0) return 'sous le budget décent même sans enfant (il manque ' + eur10(c.m[0].m) + ' par mois)';
-  if (c.n0 >= NMAX) return (court ? '' : NMAX + ' enfants ou plus\u202f: ') + 'reste ' + eur10(c.m[NMAX].m) + ' par mois avec 4';
+  if (c.n0 >= NMAX) return (court ? '' : 'plus de ' + NMAX + ' enfants\u202f: ') + 'reste ' + eur10(c.m[NMAX].m) + ' par mois avec ' + NMAX;
   const nx = c.m[c.n0 + 1], rg = (c.n0 + 1) + (c.n0 === 0 ? 'er' : 'e');
   const a = c.n0 === 0 ? 'sans enfant, reste ' + eur10(c.m[0].m) : (court ? 'reste ' : nEnf(c.n0) + '\u202f: reste ') + eur10(c.m[c.n0].m);
   const b = nx.hcsf && nx.m >= 0 ? 'crédit refusé pour un ' + rg + ' (taux d’endettement)' : 'pour un ' + rg + ', il manque ' + eur10(nx.m);
   return a + ' par mois\u202f; ' + b;
 }
 
-/* Histogramme : groupes de trois barres (1985, 2005, 2025), échelle commune 0 à 4 enfants. */
-function yearBars(host, rows, titre) {
+/* Histogramme : un groupe par année (1985, 2005, 2025), une barre par profil ; même échelle pour les trois logements. */
+function yearBars(host, rows, titre, yMax) {
   host.innerHTML = '';
   const W = Math.max(240, host.clientWidth || 300);
-  const H = 196, m = { l: 22, r: 4, t: 18, b: 30 };
-  const Y = (v) => m.t + (1 - Math.min(v, NMAX) / NMAX) * (H - m.t - m.b);
-  const svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, height: H, role: 'img', 'aria-label': titre + ' : nombre d’enfants possibles au budget décent, 1985, 2005 et 2025' });
-  for (let k = 0; k <= NMAX; k++) {
+  const H = 206, m = { l: 22, r: 4, t: 18, b: 30 };
+  const Y = (v) => m.t + (1 - Math.min(v, yMax) / yMax) * (H - m.t - m.b);
+  const svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, height: H, role: 'img', 'aria-label': titre + ' : nombre d’enfants possibles au budget décent, par profil, en 1985, 2005 et 2025' });
+  for (let k = 0; k <= yMax; k++) {
     svg.appendChild(sv('line', { x1: m.l, x2: W - m.r, y1: Y(k), y2: Y(k) }, k ? 'gl' : 'base'));
-    const t = sv('text', { x: m.l - 6, y: Y(k) + 4, 'text-anchor': 'end' }, 'ax'); t.textContent = k === NMAX ? '4+' : String(k); svg.appendChild(t);
+    const t = sv('text', { x: m.l - 6, y: Y(k) + 4, 'text-anchor': 'end' }, 'ax'); t.textContent = String(k); svg.appendChild(t);
   }
-  const gw = (W - m.l - m.r) / rows.length, inner = gw * 0.72, gap = 3, bw = (inner - 2 * gap) / 3;
+  const gw = (W - m.l - m.r) / ANS.length, nb = rows.length, inner = gw * 0.8, gap = 3, bw = (inner - (nb - 1) * gap) / nb;
   const bars = [];
-  rows.forEach((row, g) => {
+  ANS.forEach((an, g) => {
     const x0 = m.l + g * gw + (gw - inner) / 2;
-    row.caps.forEach((c, i) => {
+    rows.forEach((row, i) => {
+      const c = row.caps[g];
       const x = x0 + i * (bw + gap), y = Y(c.v), h = Y(0) - y;
       let shape;
       if (h >= 4) shape = sv('path', { d: 'M' + x + ' ' + Y(0) + 'V' + (y + 4) + 'q0 -4 4 -4h' + (bw - 8) + 'q4 0 4 4V' + Y(0) + 'Z' });
       else shape = sv('rect', { x: x, y: Y(0) - 2, width: bw, height: 2 });
-      shape.setAttribute('style', 'fill:' + AN_COL[i]);
+      shape.setAttribute('style', 'fill:' + PR_COL[i]);
       svg.appendChild(shape);
       const t = sv('text', { x: x + bw / 2, y: Math.min(y, Y(0) - 2) - 4, 'text-anchor': 'middle' }, 'bv'); t.textContent = capTxt(c.v); svg.appendChild(t);
-      bars.push({ x: x, w: bw, row: row, i: i, c: c });
+      bars.push({ x: x, w: bw, row: row, i: i, g: g, c: c });
     });
-    const lt = sv('text', { x: m.l + g * gw + gw / 2, y: H - 10, 'text-anchor': 'middle' }, 'gx'); lt.textContent = row.p.court; svg.appendChild(lt);
+    const lt = sv('text', { x: m.l + g * gw + gw / 2, y: H - 10, 'text-anchor': 'middle' }, 'gx'); lt.textContent = String(an); svg.appendChild(lt);
   });
   const sel = sv('rect', { y: m.t - 14, height: H - m.t - m.b + 14, rx: 4 }, 'hov'); sel.style.display = 'none'; svg.insertBefore(sel, svg.firstChild);
   const wrap = el('div'); wrap.style.position = 'relative'; wrap.appendChild(svg); host.appendChild(wrap);
@@ -1213,10 +1212,10 @@ function yearBars(host, rows, titre) {
     idx = (k + bars.length) % bars.length; const b = bars[idx];
     sel.setAttribute('x', b.x - 2); sel.setAttribute('width', b.w + 4); sel.style.display = '';
     tip.innerHTML = '';
-    const h = el('div'); const w = el('span', 'sw'); w.style.background = AN_COL[b.i]; h.appendChild(w); h.appendChild(el('b', null, b.row.p.nom + ', ' + ANS[b.i])); tip.appendChild(h);
-    tip.appendChild(el('div', null, 'Capacité\u202f: ' + (b.c.v >= NMAX ? '4 enfants ou plus' : dec(b.c.v, 1) + '\u00a0enfant' + (b.c.v >= 2 ? 's' : ''))));
+    const h = el('div'); const w = el('span', 'sw'); w.style.background = PR_COL[b.i]; h.appendChild(w); h.appendChild(el('b', null, b.row.p.nom + ', ' + ANS[b.g])); tip.appendChild(h);
+    tip.appendChild(el('div', null, 'Capacité\u202f: ' + (b.c.v >= NMAX ? 'plus de ' + NMAX + ' enfants' : dec(b.c.v, 1) + '\u00a0enfant' + (b.c.v >= 2 ? 's' : ''))));
     tip.appendChild(el('div', null, capPhrase(b.c)));
-    if (ANS[b.i] !== 2025) tip.appendChild(el('div', 'tn', 'euros 2025, à niveau de salaires équivalent'));
+    if (ANS[b.g] !== 2025) tip.appendChild(el('div', 'tn', 'euros 2025, à niveau de salaires équivalent'));
     tip.style.display = '';
     const tw = tip.offsetWidth; const cx = b.x + b.w / 2;
     tip.style.left = Math.max(0, Math.min(W - tw, cx - tw / 2)) + 'px';
@@ -1262,7 +1261,7 @@ function calcMenage() {
     const c = enfCap(s, lg, 2025, opt);
     const k = el('div', 'kpi');
     k.appendChild(el('div', 'k', nom));
-    k.appendChild(el('div', 'v', c.n0 < 0 ? 'aucun' : c.n0 >= NMAX ? '4 ou plus' : c.n0 === 0 ? 'aucun' : nEnf(c.n0)));
+    k.appendChild(el('div', 'v', c.n0 <= 0 ? 'aucun' : c.n0 >= NMAX ? 'plus de ' + NMAX : nEnf(c.n0)));
     k.appendChild(el('div', 'd', capPhrase(c, true)));
     host.appendChild(k);
   });
@@ -1273,12 +1272,20 @@ function calcMenage() {
 let ENF = null;
 function renderEnfants() {
   if (!ENF) ENF = enfTout(OPT0, 'rel');
+  let yMax = 4;
+  LOGTS.forEach(([lg]) => GRAPHE.forEach((i) => ENF[lg][i].forEach((c) => { yMax = Math.max(yMax, Math.ceil(c.v - 1e-9)); })));
+  yMax = Math.min(yMax, NMAX);
   LOGTS.forEach(([lg, nom]) => {
-    yearBars(document.getElementById('eb-' + lg), GRAPHE.map((i) => ({ p: PROFILS[i], caps: ENF[lg][i] })), nom);
+    yearBars(document.getElementById('eb-' + lg), GRAPHE.map((i) => ({ p: PROFILS[i], caps: ENF[lg][i] })), nom, yMax);
     enfTable(document.getElementById('enf-tab-' + lg), PROFILS.map((p, i) => ({ p: p, caps: ENF[lg][i] })));
   });
   const pa = prixAns(OPT0);
   document.getElementById('enf-prixans').textContent = 'Prix d’un 80\u00a0m² à Dijon, en années de revenus d’un couple à deux revenus médians\u202f: ' + pa.map((x, i) => dec(x.ans, 1) + ' en ' + ANS[i]).join(', ') + '. Crédit\u202f: ' + pa.map((x) => dec(x.taux * 100, 1) + '\u00a0% sur ' + x.duree + '\u00a0ans').join(', ') + '.';
+  const v9 = (c) => c.v >= NMAX ? 'plus de ' + NMAX : String(Math.floor(c.v + 1e-9));
+  const loc = ['prive', 'hlm'].every((lg) => ENF[lg][3].every((c) => c.v >= NMAX)) ? 'plus de ' + NMAX + ' enfants en location, aux trois dates' : 'en location privée ' + ENF.prive[3].map(v9).join(' / ') + ', en HLM ' + ENF.hlm[3].map(v9).join(' / ');
+  const ac = ENF.acces[3];
+  const lim = ac.map((c, k) => (c.n0 >= 0 && c.n0 < NMAX && c.m[c.n0 + 1].hcsf ? ANS[k] : null)).filter((x) => x);
+  document.getElementById('enf-d9').textContent = 'Un seul salaire (SMIC ou médian), l’autre parent au foyer\u202f: sous le budget décent même sans enfant, aux trois dates. Deux salaires du 9e décile\u202f: ' + loc + '\u202f; en achetant, ' + ac.map((c, k) => v9(c) + ' en ' + ANS[k]).join(', ') + (lim.length ? ' (en ' + lim.join(' et ') + ', c’est le taux d’endettement maximal qui limite)' : '') + '.';
   calcMenage();
 }
 
