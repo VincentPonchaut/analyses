@@ -351,13 +351,13 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--grid);font-si
     <p class="key" id="enf-resume"></p>
 
     <section class="ccard">
-      <h2>Enfants possibles au budget décent, selon le logement</h2>
+      <h2>Enfants possibles au budget décent, selon le revenu et le logement</h2>
       <p class="csub">2,5 = deux enfants, plus la moitié de ce que coûte un troisième. Ressources : salaires, prestations, moins l’impôt.</p>
-      <ul class="legend"><li><span class="sw" style="background:var(--c1)"></span>Deux SMIC</li><li><span class="sw" style="background:var(--c2)"></span>Deux revenus médians</li><li><span class="sw" style="background:var(--c3)"></span>Deux revenus moyens</li></ul>
+      <ul class="legend"><li><span class="sw" style="background:var(--c1)"></span>Locataire HLM</li><li><span class="sw" style="background:var(--c2)"></span>Locataire du privé</li><li><span class="sw" style="background:var(--c3)"></span>Accédant</li></ul>
       <div class="eg3">
-        <div class="eb"><h3>Locataire du privé</h3><div class="ebc" id="eb-prive"></div></div>
-        <div class="eb"><h3>Locataire HLM</h3><div class="ebc" id="eb-hlm"></div></div>
-        <div class="eb"><h3>Accédant</h3><div class="ebc" id="eb-acces"></div></div>
+        <div class="eb"><h3>Deux SMIC</h3><div class="ebc" id="eb-p0"></div></div>
+        <div class="eb"><h3>Deux revenus médians</h3><div class="ebc" id="eb-p1"></div></div>
+        <div class="eb"><h3>Deux revenus moyens</h3><div class="ebc" id="eb-p2"></div></div>
       </div>
       <p class="key" id="enf-prixans"></p>
       <p class="key" id="enf-d9"></p>
@@ -1096,7 +1096,8 @@ const PROFILS = [
   { nom: 'Un revenu médian, l’autre au foyer', court: '1 médian', s: [2001, 0] }
 ];
 const GRAPHE = [0, 1, 2]; // profils montrés dans les histogrammes
-const PR_COL = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
+const BARRES = [['hlm', 'Locataire HLM'], ['prive', 'Locataire du privé'], ['acces', 'Accédant']]; // ordre des barres dans chaque année
+const LG_COL = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
 const LOGTS = [['prive', 'Locataire du privé'], ['hlm', 'Locataire HLM'], ['acces', 'Accédant à la propriété']];
 const NMAX = 8; // au-delà, le budget décent ne contraint plus : on s'arrête à « plus de 8 »
 const OPT0 = { prixM2: 2680, taux: 0.035, duree: 25 };
@@ -1176,13 +1177,13 @@ function capPhrase(c, court) {
   return a + ' par mois\u202f; ' + b;
 }
 
-/* Histogramme : un groupe par année (1985, 2005, 2025), une barre par profil ; même échelle pour les trois logements. */
+/* Histogramme d'un profil : un groupe par année (1985, 2005, 2025), une barre par logement ; même échelle pour les trois profils. */
 function yearBars(host, rows, titre, yMax) {
   host.innerHTML = '';
   const W = Math.max(240, host.clientWidth || 300);
   const H = 206, m = { l: 22, r: 4, t: 18, b: 30 };
   const Y = (v) => m.t + (1 - Math.min(v, yMax) / yMax) * (H - m.t - m.b);
-  const svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, height: H, role: 'img', 'aria-label': titre + ' : nombre d’enfants possibles au budget décent, par profil, en 1985, 2005 et 2025' });
+  const svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, height: H, role: 'img', 'aria-label': titre + ' : nombre d’enfants possibles au budget décent, en HLM, en location privée et en accession, en 1985, 2005 et 2025' });
   for (let k = 0; k <= yMax; k++) {
     svg.appendChild(sv('line', { x1: m.l, x2: W - m.r, y1: Y(k), y2: Y(k) }, k ? 'gl' : 'base'));
     const t = sv('text', { x: m.l - 6, y: Y(k) + 4, 'text-anchor': 'end' }, 'ax'); t.textContent = String(k); svg.appendChild(t);
@@ -1197,7 +1198,7 @@ function yearBars(host, rows, titre, yMax) {
       let shape;
       if (h >= 4) shape = sv('path', { d: 'M' + x + ' ' + Y(0) + 'V' + (y + 4) + 'q0 -4 4 -4h' + (bw - 8) + 'q4 0 4 4V' + Y(0) + 'Z' });
       else shape = sv('rect', { x: x, y: Y(0) - 2, width: bw, height: 2 });
-      shape.setAttribute('style', 'fill:' + PR_COL[i]);
+      shape.setAttribute('style', 'fill:' + LG_COL[i]);
       svg.appendChild(shape);
       const t = sv('text', { x: x + bw / 2, y: Math.min(y, Y(0) - 2) - 4, 'text-anchor': 'middle' }, 'bv'); t.textContent = capTxt(c.v); svg.appendChild(t);
       bars.push({ x: x, w: bw, row: row, i: i, g: g, c: c });
@@ -1212,7 +1213,7 @@ function yearBars(host, rows, titre, yMax) {
     idx = (k + bars.length) % bars.length; const b = bars[idx];
     sel.setAttribute('x', b.x - 2); sel.setAttribute('width', b.w + 4); sel.style.display = '';
     tip.innerHTML = '';
-    const h = el('div'); const w = el('span', 'sw'); w.style.background = PR_COL[b.i]; h.appendChild(w); h.appendChild(el('b', null, b.row.p.nom + ', ' + ANS[b.g])); tip.appendChild(h);
+    const h = el('div'); const w = el('span', 'sw'); w.style.background = LG_COL[b.i]; h.appendChild(w); h.appendChild(el('b', null, titre + ' · ' + b.row.nom + ', ' + ANS[b.g])); tip.appendChild(h);
     tip.appendChild(el('div', null, 'Capacité\u202f: ' + (b.c.v >= NMAX ? 'plus de ' + NMAX + ' enfants' : dec(b.c.v, 1) + '\u00a0enfant' + (b.c.v >= 2 ? 's' : ''))));
     tip.appendChild(el('div', null, capPhrase(b.c)));
     if (ANS[b.g] !== 2025) tip.appendChild(el('div', 'tn', 'euros 2025, à niveau de salaires équivalent'));
@@ -1275,8 +1276,8 @@ function renderEnfants() {
   let yMax = 4;
   LOGTS.forEach(([lg]) => GRAPHE.forEach((i) => ENF[lg][i].forEach((c) => { yMax = Math.max(yMax, Math.ceil(c.v - 1e-9)); })));
   yMax = Math.min(yMax, NMAX);
+  GRAPHE.forEach((i) => yearBars(document.getElementById('eb-p' + i), BARRES.map(([lg, nom]) => ({ nom: nom, caps: ENF[lg][i] })), PROFILS[i].nom, yMax));
   LOGTS.forEach(([lg, nom]) => {
-    yearBars(document.getElementById('eb-' + lg), GRAPHE.map((i) => ({ p: PROFILS[i], caps: ENF[lg][i] })), nom, yMax);
     enfTable(document.getElementById('enf-tab-' + lg), PROFILS.map((p, i) => ({ p: p, caps: ENF[lg][i] })));
   });
   const pa = prixAns(OPT0);
