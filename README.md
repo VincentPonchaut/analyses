@@ -9,7 +9,7 @@ Pages d’analyse autonomes, publiées avec GitHub Pages.
 | `debat-restos-du-coeur/` | Débat présidentiel LCI/TF1 du 16 novembre 2026 aux Restos du cœur : 148 affirmations vérifiées, bilan par candidat et par thème |
 | `medias-cdjm/` | Orientation et exactitude des médias : avis du CDJM |
 | `milliardaires-impots/` | Imposition des milliardaires : comparaison harmonisée France–États-Unis, débat sur les chiffres, simulateur 2026 et taux légaux des 38 pays de l’OCDE |
-| `plan-climat-mondial/` | Plan climat mondial : huit règles pour revenir à 1,5 °C en 2100, frise des émissions et du réchauffement, coût pour un foyer français, page en français et en anglais |
+| `plan-climat-mondial/` | Plan climat mondial : limite de 1,5, 2 ou 3 °C et dix règles réglables, frise des émissions et du réchauffement jusqu’en 2150, vie dans un pays occidental avant et après, coût pour un foyer français, page en français et en anglais |
 | `salaires-cout-employeur/` | Salaires nets et coût employeur : salaires Insee 2025, barèmes 2026 |
 | `violences-politiques/` | Menaces et violences visant les acteurs politiques : camp de la victime et degré de violence, page ouverte aux contributions |
 
