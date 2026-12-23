@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Huit règles pour ramener le monde à 1,5 °C : frise du plan climat mondial</title>
+<meta name="description" content="Expérience de pensée interactive, en français et en anglais : huit règles mondiales, dès 2027, pour revenir à 1,5 °C de réchauffement en 2100. Ce qui doit s’arrêter et quand, ce que chaque règle évite, et ce que ça coûte à un foyer français.">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121314);--ink:light-dark(#17181a,#f1efea);--dim:light-dark(#5d6064,#a5a7a8);--rule:light-dark(#dfe1e3,#33363a);--soot:light-dark(#17181a,#e9e6df);--onsoot:light-dark(#fff,#17181a);--sky:light-dark(#7cc3f2,#2c78ad);--onsky:light-dark(#10212d,#fff);--ember:light-dark(#e23b14,#ff6a42);--soft:light-dark(#e6f3fc,#182630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding:12px 0 110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(34px,8.6vw,60px);line-height:1.02;font-weight:800;letter-spacing:-.024em;margin:0;text-wrap:balance}
+h2{font-size:clamp(25px,5.4vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.016em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:19px;font-weight:800;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 12px;max-width:64ch}a{color:inherit;text-underline-offset:3px}ul{margin:0;padding-left:19px}li{margin:0 0 6px}
+svg{display:block;width:100%;overflow:visible}svg text{font-family:inherit;fill:var(--ink)}
+button{font-family:inherit;font-weight:600;font-size:15px;line-height:1.15;color:var(--ink);background:none;border:1.5px solid var(--ink);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.dim{color:var(--dim)}.small{font-size:14px;line-height:1.4}summary{cursor:pointer}
+.sec{padding-block:40px}.tint{background:var(--soft)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px 16px}.head a{font-size:15px;color:var(--dim);text-decoration:none;padding-block:10px}.head a:hover{color:var(--ink)}.head div{display:flex;gap:8px;flex:none}.head button{padding:0 14px}header .kind{font-size:15px;color:var(--dim);margin:0 0 6px}
+header p{margin:12px 0 0;font-size:17px}
+.trio{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 26px;margin:16px 0 4px;font-size:14px;line-height:1.3}.trio b{display:block;font-size:clamp(22px,6.2vw,30px);font-weight:800;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#chart,#warm{touch-action:pan-y;cursor:ew-resize}#chart{margin-top:14px}#chart [data-g]{cursor:pointer}#chart path[data-g]:hover{filter:brightness(1.07)}
+#rules{display:grid;gap:8px;margin-top:14px}@media(min-width:760px){#rules{grid-template-columns:1fr 1fr}}
+#rules button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;text-align:left;border:0;border-radius:10px;background:var(--sky);color:var(--onsky);padding:11px 14px;font-weight:500;font-size:16px;line-height:1.3}
+#rules strong{font-size:14px;font-weight:600}#rules span{grid-column:1}#rules b{grid-column:2;grid-row:1/3;text-align:right;font-size:22px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}#rules b small{display:block;font-size:13px;font-weight:500;margin-top:3px}
+.dl{list-style:none;margin:14px 0 0;padding:0;border-left:3px solid var(--ember)}.dl li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:baseline;margin:0;padding:7px 0 7px 14px;font-size:17px;line-height:1.35}.dl b{font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+@media(min-width:820px){.dl{max-width:720px}}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.seg button{padding:0 14px}
+.res{margin:12px 0 10px;font-size:16px}.res b{display:block;font-size:clamp(28px,7.6vw,40px);font-weight:800;line-height:1.08;letter-spacing:-.015em}
+.sq{display:flex;align-items:flex-end;gap:22px;margin:18px 0 24px}.sq i{display:block;background:var(--soot);border-radius:3px}.sq div:last-child i{background:var(--ember)}.sq b{display:block;font-size:22px;font-weight:800;margin-top:8px;line-height:1.1;white-space:nowrap}.sq span{font-size:14px;color:var(--dim)}
+.life{border-top:1px solid var(--rule)}.life div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.15fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.35}.life div>:first-child{font-weight:600}.life div>:last-child{font-weight:600}.life .h{font-size:14px;color:var(--dim)}.life .h>*{font-weight:400!important}
+.cg{display:grid;gap:22px;margin-top:14px}@media(min-width:820px){.cg{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px}}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px}.f output{font-weight:800;font-variant-numeric:tabular-nums}.f input{grid-column:1/-1;width:100%;height:34px;margin:0 0 4px;accent-color:var(--ink)}
+.net{font-size:clamp(38px,10vw,54px);font-weight:800;line-height:1;letter-spacing:-.02em}.sw{display:grid;gap:2px;border-top:1.5px solid var(--ink);margin-top:14px;padding-top:12px;font-size:15px}.sw b{font-size:25px;font-weight:800;line-height:1.1}
+.cb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;font-size:15px;margin:9px 0}.cb b{font-variant-numeric:tabular-nums}.cb i{grid-column:1/-1;height:12px;background:var(--soot);border-radius:0 3px 3px 0}.cb i.s{background:var(--sky)}
+.phys{display:grid;gap:24px;margin-top:16px}@media(min-width:820px){.phys{grid-template-columns:1fr 1fr;gap:28px 44px}}.phys p{font-size:15px;line-height:1.42;margin:0}
+.m{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-top:8px}.m b{font-weight:800;white-space:nowrap}.meter{height:14px;background:var(--bg);border-radius:3px;margin:3px 0 8px}.meter i{display:block;height:100%;background:var(--soot);border-radius:0 3px 3px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:8px 0 8px 12px;border-bottom:1px solid var(--rule);text-align:right;font-weight:400;vertical-align:baseline}th:first-child,td:first-child{text-align:left;padding-left:0}thead th,tr.t td,.cmp td:nth-child(2){font-weight:600}.num td,.num th{white-space:nowrap}.num td:first-child,.num th:first-child{white-space:normal}
+.cmp{font-size:15px;line-height:1.3;max-width:760px}
+@media(max-width:600px){.num{font-size:13px}.num th,.num td{padding-left:7px}.cmp{font-size:14px}.cmp th,.cmp td{padding-left:9px}.cmp td:first-child,.num td:first-child,.num th:first-child{padding-left:0}}
+.three{display:grid;gap:18px;margin-top:14px}@media(min-width:820px){.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}
+.fold{border-top:1px solid var(--rule)}.fold:last-of-type{border-bottom:1px solid var(--rule);margin-bottom:36px}.fold>summary{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:20px;line-height:1.2;font-weight:800;list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:"+";font-size:28px;font-weight:500}.fold[open]>summary::after{content:"–"}.fold>div{padding-bottom:22px}
+#full{display:grid;gap:20px;margin-top:6px}@media(min-width:820px){#full{grid-template-columns:1fr 1fr;gap:26px 44px}}#full ul{line-height:1.4}
+.src{font-size:15px;columns:2 320px;column-gap:40px}.src li{break-inside:avoid}
+.bar{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1.5px solid var(--ink);padding-block:8px max(8px,env(safe-area-inset-bottom,0px))}
+.bar .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.bar b{font-size:26px;font-weight:800;line-height:1}.bar span{font-size:15px;line-height:1.25}.bar input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--ember)}
+@media(min-width:760px){.bar .in{grid-template-columns:auto 250px minmax(0,1fr) auto}.bar input{grid-column:auto}.bar button{order:4}}
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:100%;max-width:640px;max-height:90vh;max-height:90dvh;margin:auto auto 0;border-radius:18px 18px 0 0;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(0 0 0/.55)}html.lock{overflow:hidden}@media(min-width:700px){dialog{margin:auto;border-radius:18px}}
+.dh{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--sky);color:var(--onsky);padding:12px 18px}.dh h2{margin:0;font-size:22px}.dh button{color:inherit;border-color:currentColor;flex:none}
+.db{padding:18px}.db .big{font-size:clamp(23px,6vw,28px);font-weight:800;line-height:1.14;letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance}
+.vb{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px 10px;align-items:center;font-size:15px;margin-bottom:18px}.vb div{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}.vb i{height:22px;background:var(--soot);border-radius:0 4px 4px 0;flex:none}.vb i.s{background:var(--sky)}.vb p{grid-column:1/-1;margin:0;font-size:14px;color:var(--dim)}
+.facts{display:grid;gap:12px;margin:0 0 20px}.facts div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:baseline;font-size:15px;line-height:1.35}.facts b{font-size:22px;font-weight:800;line-height:1.1}.facts a,.facts em{font-size:13px;font-style:normal;color:var(--dim)}
+.tag{display:inline-block;font-size:13px;font-weight:600;line-height:1.5;padding:0 8px;border-radius:4px;border:1.5px solid var(--ink)}.tag.ban{background:var(--ember);border-color:var(--ember);color:light-dark(#fff,#17181a)}.tag.must{background:var(--ink);color:var(--bg)}.tag.pay{border-color:transparent;background:var(--sky);color:var(--onsky)}
+.do{border-top:1px solid var(--rule);padding:12px 0;display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.35}.do .tag{justify-self:start;align-self:start}.do ul{padding:0;list-style:none}.do li:last-child{margin:0}
+.ph{margin:20px 0 8px}.db .dl li{font-size:16px;padding-block:5px}.db .dl b{font-size:18px}
+.me{background:var(--soft);border-radius:12px;padding:14px 16px;margin:14px 0 0}.me ul,.few{line-height:1.4}
+.few{list-style:none;padding:0;margin-bottom:16px}.few li::before{content:"✕";color:var(--ember);font-weight:800;margin-right:8px}
+.wo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1.5px solid var(--ink);padding:12px 0 16px;font-size:16px}.wo b{font-size:24px;font-weight:800;white-space:nowrap;flex:none}
+.nx{display:grid;gap:12px}.nx button{width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="in">
+<div class="head"><a href="../" data-t="back">← All analyses</a><div><button id="theme" type="button"></button><button id="lang" type="button" lang="fr">Français</button></div></div>
+<p class="kind" data-t="kind">Thought experiment</p>
+<h1 data-t="h1">Eight rules to bring the world back to 1.5°C</h1>
+<p data-t="lead">One ruler, every country, from 2027, no exceptions. This shows how big the job is, not what people would accept.</p>
+<div class="trio"><div><b id="k1"></b><span data-t="k1">billion tonnes a year, 2025 to 2060</span></div><div><b id="k2"></b><span data-t="k2">peak warming, in the 2040s</span></div><div><b id="k3"></b><span data-t="k3">warming in 2100</span></div></div>
+</header>
+<main>
+<section class="in">
+<svg id="chart" role="img" data-a="chart" aria-label="World greenhouse gas emissions from 2025 to 2060. Black is what remains. Blue bands are what each rule avoids."></svg>
+<p class="dim small" style="margin-top:8px" data-t="cap">Gt CO₂e a year. White dots: the deadlines listed below. Pale strip: likely range.</p>
+</section>
+<section class="in" style="padding-top:22px">
+<h2 data-t="ruH">The whole plan. Tap a rule to see what it takes.</h2>
+<div id="rules"></div>
+</section>
+<section class="in sec">
+<h2 data-t="dlH">What ends, and when</h2>
+<ol class="dl" id="dl"></ol>
+</section>
+<section class="tint sec"><div class="in">
+<h2 data-t="coH">A Covid-sized drop, seven years in a row</h2>
+<p data-t="coP">Lockdowns cut fossil CO₂ by about 2.4 billion tonnes in 2020, the largest fall on record. Then it bounced back. This plan needs that much or more every year from 2031 to 2037, by changing machines, without locking anyone down.</p>
+<svg id="falls" role="img" data-a="falls" aria-label="Fall in fossil CO2 each year from 2027 to 2050, compared with the fall in 2020."></svg>
+</div></section>
+<section class="in sec">
+<h2 data-t="ovH">What happens if we do less</h2>
+<div class="seg" id="seg"></div>
+<svg id="warm" role="img" data-a="warm" aria-label="Global warming from 2025 to 2100 under the plan, with its likely range, and under current policies."></svg>
+<p class="res" id="res" aria-live="polite"></p>
+<p class="dim small" data-t="ovN">Even odds only if every rule works fully. Count delays and failures too, and the chance of being at 1.5°C or below in 2100 drops to about one in four.</p>
+</section>
+<section class="tint sec" id="france"><div class="in">
+<h2 data-t="liH">What changes for someone in France</h2>
+<div class="sq" id="sq"></div>
+<div class="life" id="life"></div>
+<p class="dim small" style="margin-top:12px" data-t="liN">Today: official French footprint. Later years: the world’s remaining net emissions, shared equally. Flights and red meat: my arithmetic, assuming equal shares.</p>
+<h3 style="margin-top:30px;font-size:22px" data-t="caH">What it costs a French home</h3>
+<p data-t="caP">Extra cost compared with today. Change the year with the slider below.</p>
+<div class="cg"><div id="cf"></div><div><div class="net" id="cn"></div><p id="cm" style="margin:4px 0 12px"></p><div id="cbars"></div><div class="sw"><span id="c1"></span><b id="c2"></b><span class="dim small" id="c3"></span></div></div></div>
+<p class="dim small" style="margin:14px 0 0" data-t="caN">My estimate, at December 2026 energy prices, on top of today’s taxes. The permit price is my assumption. Leaves out wages, power prices, food prices and the price of an electric car.</p>
+</div></section>
+<section class="in sec">
+<h2 data-t="phH">Can it physically be built?</h2>
+<div class="phys">
+<div><h3 data-t="p1H">Clean power: about twice today’s pace, or more</h3><p data-t="p1">The equivalent of about 1,700 GW of solar a year until 2035. The world added 511 GW of solar in 2025, plus wind. If all of it were solar on open ground, it would cover about 20,000 km² a year, the size of Slovenia.</p></div>
+<div><h3 data-t="p2H">Metals: enough in the ground, not enough mines</h3><p data-t="p2">Share of today’s known reserves used by 2050:</p>
+<div class="m tint0"><span data-t="me1">Copper, all uses</span><b class="n" data-n="71"></b></div><div class="meter tint"><i style="width:71%"></i></div>
+<div class="m"><span data-t="me2">Lithium, all uses</span><b class="n" data-n="58"></b></div><div class="meter tint"><i style="width:58%"></i></div>
+<div class="m"><span data-t="me3">Silver, if all new power were solar</span><b class="n" data-n="36"></b></div><div class="meter tint"><i style="width:36%"></i></div>
+<p><span data-t="p2b">Copper mines are on course to meet only 75% of demand in 2035, even without this plan. If shortages slowed electric technology by a quarter:</span> <b id="mslip"></b>.</p></div>
+<div><h3 data-t="p3H">Land: it fits, if people eat less meat</h3><p data-t="p3">The forest this plan regrows needs about 3.3 million km². Healthier diets, less waste and better yields would free about 3.4 million km².</p></div>
+<div><h3 data-t="p4H">Carbon removal: unproven</h3><p data-t="p4">Machines and minerals remove 0.002 Gt a year today. The plan needs 3.3 Gt in 2050 and 8 Gt in 2075. This is the weakest part of the plan.</p></div>
+</div>
+</section>
+<section class="tint sec"><div class="in">
+<h2 data-t="cpH">How it compares with the toughest published plans</h2>
+<div class="scroll"><table class="cmp"><thead><tr><th></th><th data-t="cp0">This plan</th><th>Climate Analytics</th><th data-t="cp2">IEA net zero</th></tr></thead><tbody id="cmp"></tbody></table></div>
+<p class="small" style="margin-top:14px" data-t="cpP">The rules cover the main options the IPCC assessed in 2022, now including insulation, public transport and using less. The IPCC assesses options. It doesn’t prescribe laws.</p>
+</div></section>
+<section class="in sec">
+<h2 data-t="trH">How far to trust this</h2>
+<p class="dim small" data-t="by">Calculations and page: Claude Opus 5.6 (Anthropic) · 23 December 2026</p>
+<div class="three">
+<div><h3 data-t="s1">Sourced</h3><ul data-t="s1l"><li>Emissions today, by sector</li><li>Current policies to 2035</li><li>The two published paths above</li><li>Farmland freed, carbon removed today, metal reserves</li></ul></div>
+<div><h3 data-t="s2">Inferred</h3><ul data-t="s2l"><li>How fast each rule works, at 90% of its potential</li><li>How overlapping savings are split</li><li>Warming: FaIR climate model. I add up to 0.07°C before 2060 to match published results</li><li>Prices, quotas and deadlines are my choices</li></ul></div>
+<div><h3 data-t="s3">Uncertain</h3><ul data-t="s3l"><li>That everyone obeys, everywhere</li><li>Carbon removal at this scale</li><li>Clean steel and cement at this speed</li><li>How the climate responds: 1.3 to 1.7°C in 2100 for the same emissions</li></ul></div>
+</div>
+</section>
+<section class="in">
+<details class="fold" id="fullfold"><summary data-t="fuH">The full plan: 32 more measures</summary><div><p data-t="fuP">What Claude, the AI that built this page, would add to the eight rules to solve the problem for good. This is its judgment, not a consensus. None of it is counted in the charts.</p><div id="full"></div></div></details>
+<details class="fold"><summary data-t="tbH">All the numbers</summary><div><p class="dim small" data-t="tbP">Gt CO₂e saved. Totals run from 2027 to 2060. Each tonne is counted once.</p><div class="scroll"><table class="num"><thead><tr><th data-t="law">Rule</th><th>2030</th><th>2035</th><th>2040</th><th>2050</th><th>Total</th></tr></thead><tbody id="tb"></tbody></table></div></div></details>
+<details class="fold"><summary data-t="srH">Sources</summary><div><p class="dim small" data-t="srP">Read as search excerpts, tables or summaries, not full reports.</p><ul class="src" id="src"></ul></div></details>
+</section>
+<div class="bar"><div class="in"><b id="yr">2035</b><span id="rd" aria-live="polite"></span><button id="play">Play</button><input type="range" id="year" min="2025" max="2060" value="2035" aria-label="Year"></div></div>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button id="dx" type="button"></button></div><div class="db" id="dbody"></div></dialog>
+<script>
+// Sector model of the plan. Units: billion tonnes CO2e a year (Gt). No libraries.
+const Y0=2025,Y1=2100,YEARS=Array.from({length:Y1-Y0+1},(_,i)=>Y0+i);
+// Current-policies path by sector. 2025 from EDGAR/UNEP; 2035 total from UNEP; the rest is extrapolated, flat after 2060.
+const KNOTS=[2025,2030,2035,2040,2050,2060,2100];
+const BASE={power:[16.1,16.0,14.5,13.3,11.5,10.5,10.5],industry:[11.4,11.7,11.6,11.5,11.2,10.9,10.9],
+ transport:[8.7,8.7,8.3,8.0,7.6,7.4,7.4],supply:[6.0,5.7,5.1,4.9,4.5,4.2,4.2],buildings:[3.6,3.5,3.2,3.1,2.8,2.6,2.6],
+ farming:[6.5,6.6,6.7,6.8,7.0,7.1,7.1],waste:[1.9,2.0,2.0,2.1,2.2,2.2,2.2],land:[4.2,3.5,2.8,2.5,2.2,2.0,2.0]};
+const NONCO2={industry:2.5/11.4,supply:3.7/6.0};            // share of the sector that is not CO2
+const FGAS=1.8/11.4,AVIATION=[1.0,1.1,1.3,1.4,1.7,1.8,1.8];      // refrigerants inside industry; planes inside transport
+const lerp=(xs,ys,x)=>{let i=0;while(i<xs.length-2&&x>xs[i+1])i++;return ys[i]+(ys[i+1]-ys[i])*(x-xs[i])/(xs[i+1]-xs[i])};
+const ramp=(t,s,f)=>{const u=Math.min(1,Math.max(0,(t-s)/(f-s)));return u*u*(3-2*u)};
+// Eight rules. Each part: start year, year of full effect, share of the REMAINING emissions it removes. lo/hi: range of the whole rule.
+const LAWS={
+ power:{s:2027,p:{power:[2026,2044,.96]},lo:.7,hi:1.1},
+ transport:{s:2027,p:{ground:[2027,2050,.93],planes:[2028,2036,.66]},lo:.7,hi:1.08},
+ homes:{s:2027,p:{buildings:[2026,2049,.95]},lo:.65,hi:1.08},
+ industry:{s:2027,p:{industry:[2027,2054,.76]},lo:.55,hi:1.2},
+ cap:{s:2027,p:{power:[2026,2050,.75],industry:[2026,2050,.62],ground:[2026,2050,.62],planes:[2030,2050,.55],buildings:[2026,2050,.62]},lo:.5,hi:1.2},
+ leaks:{s:2027,p:{methane:[2027,2037,.80],fgas:[2028,2045,.88],waste:[2027,2042,.65]},lo:.65,hi:1.12},
+ food:{s:2027,p:{farming:[2027,2046,.42],clearing:[2027,2036,2.9],regrow:[2028,2055,3.7]},lo:.5,hi:1.3},
+ remove:{s:2030,p:{},lo:.25,hi:1.2}};
+const ORDER=Object.keys(LAWS);
+const MACHINES=t=>t<2030?0:lerp([2030,2035,2040,2045,2050,2060,2075,2100],[.01,.06,.35,1.4,3.3,5.5,8,8],t);  // CO2 captured or pulled from the air and buried, Gt
+const DELIVERY=.9;                                           // rules reach 90% of their potential
+function run(on={},mult={},delivery=DELIVERY,late=0){
+ const out=[];let cum=0;
+ for(const t of YEARS){
+  const b={};for(const k in BASE)b[k]=lerp(KNOTS,BASE[k],t);
+  const base=Object.values(b).reduce((a,c)=>a+c,0),sav=Object.fromEntries(ORDER.map(k=>[k,0]));
+  const m=k=>on[k]===false?0:(mult[k]??1)*delivery;
+  const part=(k,q)=>{const p=LAWS[k].p[q];return p?p[2]*m(k)*ramp(t-late,p[0],p[1]):0};
+  // pools that the rules work on
+  const av=lerp(KNOTS,AVIATION,t),r={power:b.power,ground:b.transport-av,planes:av,buildings:b.buildings,industry:b.industry*(1-FGAS),fgas:b.industry*FGAS,waste:b.waste,farming:b.farming};
+  const cut=(k,q)=>{const x=r[q]*Math.min(.985,part(k,q));r[q]-=x;sav[k]+=x};
+  const f0=r.power+r.ground+r.planes+r.buildings+r.industry;
+  for(const k of ORDER)for(const q in LAWS[k].p)if(q in r)cut(k,q);
+  // fuel supply: leaks first, then less digging as fossil use falls (shared among the rules that cut it)
+  const ch4=b.supply*NONCO2.supply,c1=ch4*Math.min(.95,part('leaks','methane'));sav.leaks+=c1;
+  let ch4left=ch4-c1,sup=b.supply-ch4;const f1=r.power+r.ground+r.planes+r.buildings+r.industry,q=1-f1/f0,who=['cap','power','transport','homes','industry'];
+  const tot=who.reduce((a,k)=>a+sav[k],0);if(tot>0)for(const k of who)sav[k]+=q*(ch4left+sup)*sav[k]/tot;
+  ch4left*=1-q;sup*=1-q;
+  // land: stop clearing (gross ~4 Gt), then regrow
+  const x=Math.min(3.5,part('food','clearing'))*(b.land/2.8*.5+.5),y=part('food','regrow')*(t<2060?1:lerp([2060,2100],[1,.6],t));sav.food+=x+y;const land=b.land-x-y;
+  // CO2 captured at the last chimneys or pulled from the air
+  const burn=r.power+r.ground+r.planes+r.buildings+r.industry*(1-(NONCO2.industry-FGAS)/(1-FGAS))+sup,st=MACHINES(t-late)*Math.min(1.25,m('remove')/DELIVERY);sav.remove+=st;
+  const sec={power:r.power,transport:r.ground+r.planes,buildings:r.buildings,industry:r.industry+r.fgas,supply:ch4left+sup,farming:r.farming,waste:r.waste,land};
+  const net=Object.values(sec).reduce((a,c)=>a+c,0)-st,co2=burn-st+land;
+  if(t>=2027)cum+=co2;
+  out.push({t,base,net,co2,cum,sav,stored:st,sec,ch4:ch4left,fgas:r.fgas,burn,land,planes:r.planes});
+ }
+ return out;
+}
+// Range: 300 draws of every rule's low/high multiplier and of overall delivery. Returns 10th and 90th percentiles.
+function range(on={}){
+ let seed=7;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+ const tri=(a,c,b)=>{const u=rnd(),f=(c-a)/(b-a);return u<f?a+Math.sqrt(u*(b-a)*(c-a)):b-Math.sqrt((1-u)*(b-a)*(b-c))};
+ const all=[];for(let i=0;i<300;i++){const m={};for(const k of ORDER)m[k]=tri(LAWS[k].lo,1,LAWS[k].hi);all.push(run(on,m,tri(.65,DELIVERY,1.05)))}
+ const pick=(v,p)=>v.sort((a,b)=>a-b)[Math.floor(p*v.length)];
+ return {band:YEARS.slice(0,36).map((t,i)=>{const v=all.map(o=>o[i].net);return [pick(v,.1),pick(v,.9),pick(v,.5)]}),cum:[.1,.9].map(p=>pick(all.map(o=>o.at(-1).cum),p))};
+}
+
+// Warming above 1850-1900, 2025 to 2100. A formula fitted to 16 runs of the FaIR 1.6.4 climate model (60 members each, error under 0.04 C),
+// started at the observed 1.37 C. Up to 0.07 C is added until 2060, then faded out by 2100: my FaIR setup runs cooler than published
+// benchmarks around mid-century, but not at the end of the century on low-emission paths.
+const K=[.3229,.067,-.2104,.6888,.0108,.0224,.6961,.1932];
+const SPREAD=[[2025,2030,2035,2040,2050,2060,2080,2100],[0,.011,.031,.040,.058,.069,.090,.113],[0,.013,.031,.059,.110,.163,.272,.355]];
+function warm(o){
+ const z=o[0];let cum=0,l1=0,l2=0,l3=0,ag=0,fg=0;
+ return o.map((e,i)=>{
+  const co2=(e.burn-e.stored)*38.4/z.burn+e.land*4.4/z.land,ch=124*e.ch4/z.ch4+150*e.sec.farming/z.sec.farming+70*e.sec.waste/z.sec.waste-344;
+  const fos=e.burn/z.burn*(1-.012*Math.min(35,i))-1;
+  if(i){cum+=co2;l1+=(ch-l1)/14;l2+=(fos-l2)/6;l3+=(fos-l3)/60}
+  ag+=e.sec.farming/z.sec.farming-1;fg+=e.fgas/z.fgas-1;const x=i/100;
+  return 1.37+[cum/1000,l1/100,l2,l3,ag/10,fg/10,x,x*x].reduce((a,v,j)=>a+v*K[j],0)+.07*Math.min(1,i/15)*Math.min(1,(75-i)/40)});
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),Q=s=>[...document.querySelectorAll(s)];
+let lang='en',year=2035,sc='plan',timer,ppg=6,cat,out,rg,T,TB,TS;
+const num=(x,d=0)=>x.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d}),f1=x=>Math.abs(x)<.005?'0':(x<0?'−':'')+num(Math.abs(x),Math.abs(x)<.05?2:1),n0=x=>num(Math.round(x)),fr=(e,f)=>lang=='fr'?f:e;
+const deg=(x,d=2)=>num(x,d)+fr('','\u00a0')+'°C',at=y=>out[y-2025],sec=(...k)=>y=>k.reduce((a,q)=>a+at(y).sec[q],0);
+/* ---------- words ---------- */
+const EN={},FR={back:'← Toutes les analyses',by:'Calculs et page : Claude Opus 5.6 (Anthropic) · 23 décembre 2026',kind:'Expérience de pensée',h1:'Huit règles pour ramener le monde à 1,5 °C',lead:'Un seul souverain, tous les pays, dès 2027, sans exception. Cette page montre l’ampleur de la tâche, pas ce que les gens accepteraient.',
+k1:'milliards de tonnes par an, de 2025 à 2060',k2:'pic de réchauffement, dans les années 2040',k3:'réchauffement en 2100',
+cap:'Gt éq. CO₂ par an. Points blancs : les échéances listées plus bas. Bande pâle : fourchette probable.',ruH:'Tout le plan. Touchez une règle pour voir ce qu’elle exige.',dlH:'Ce qui s’arrête, et quand',
+coH:'Une baisse comme celle du Covid, sept ans de suite',coP:'Les confinements ont réduit le CO₂ fossile d’environ 2,4 milliards de tonnes en 2020, la plus forte baisse jamais mesurée. Puis tout est remonté. Ce plan exige au moins autant chaque année de 2031 à 2037, en changeant les machines, sans confiner personne.',
+ovH:'Ce qui se passe si on en fait moins',ovN:'Une chance sur deux seulement si chaque règle marche pleinement. En comptant aussi les retards et les échecs, la chance d’être à 1,5 °C ou moins en 2100 tombe à environ une sur quatre.',
+liH:'Ce qui change pour une personne en France',liN:'Aujourd’hui : empreinte carbone française officielle. Ensuite : émissions nettes mondiales restantes, réparties à parts égales. Vols et viande rouge : mon calcul, à parts égales.',
+caH:'Ce que ça coûte à un foyer français',caP:'Surcoût par rapport à aujourd’hui. Changez l’année avec le curseur du bas.',caN:'Mon estimation, aux prix de l’énergie de décembre 2026, en plus des taxes actuelles. Le prix du permis est mon hypothèse. Ne compte pas les salaires, le prix de l’électricité, celui de l’alimentation ni celui d’une voiture électrique.',
+phH:'Est-ce physiquement possible ?',p1H:'Électricité propre : au moins deux fois le rythme actuel',p1:'L’équivalent d’environ 1 700 GW de solaire par an jusqu’en 2035. Le monde en a ajouté 511 GW en 2025, plus l’éolien. Si tout était du solaire au sol, il faudrait environ 20 000 km² par an, la taille de la Slovénie.',
+p2H:'Métaux : assez sous terre, pas assez de mines',p2:'Part des réserves connues utilisée d’ici 2050 :',me1:'Cuivre, tous usages',me2:'Lithium, tous usages',me3:'Argent, si tout le nouveau était solaire',p2b:'Les mines de cuivre ne couvriraient que 75 % de la demande en 2035, même sans ce plan. Si les pénuries ralentissaient d’un quart les techniques électriques :',
+p3H:'Terres : ça tient, si l’on mange moins de viande',p3:'La forêt que ce plan fait repousser occupe environ 3,3 millions de km². Des régimes plus sains, moins de gaspillage et de meilleurs rendements en libéreraient environ 3,4 millions.',p4H:'Retrait du CO₂ : pas encore prouvé',p4:'Machines et minéraux en retirent 0,002 Gt par an aujourd’hui. Le plan en demande 3,3 Gt en 2050 et 8 Gt en 2075. C’est le point le plus fragile du plan.',
+cpH:'Face aux plans publiés les plus exigeants',cp0:'Ce plan',cp2:'AIE, zéro net',cpP:'Les règles couvrent les principales options évaluées par le GIEC en 2022, y compris désormais l’isolation, les transports publics et la sobriété. Le GIEC évalue des options. Il ne prescrit pas de lois.',
+trH:'Quelle confiance accorder à ces chiffres',s1:'Sourcé',s1l:'<li>Émissions actuelles, par secteur</li><li>Politiques actuelles jusqu’en 2035</li><li>Les deux plans publiés ci-dessus</li><li>Terres libérées, CO₂ retiré aujourd’hui, réserves de métaux</li>',s2:'Déduit',s2l:'<li>Vitesse d’effet de chaque règle, à 90 % de son potentiel</li><li>Partage des gains qui se recoupent</li><li>Réchauffement : modèle climatique FaIR. J’ajoute jusqu’à 0,07 °C avant 2060 pour coller aux résultats publiés</li><li>Prix, quotas et échéances sont mes choix</li>',s3:'Incertain',s3l:'<li>Que tout le monde obéisse, partout</li><li>Le retrait du CO₂ à cette échelle</li><li>L’acier et le ciment propres à cette vitesse</li><li>La réaction du climat : 1,3 à 1,7 °C en 2100 pour les mêmes émissions</li>',
+fuH:'Le plan complet : 32 mesures de plus',fuP:'Ce que Claude, l’IA qui a construit cette page, ajouterait aux huit règles pour régler le problème pour de bon. C’est son avis, pas un consensus. Rien n’en est compté dans les graphiques.',
+tbH:'Tous les chiffres',tbP:'Gt éq. CO₂ évitées. Totaux de 2027 à 2060. Chaque tonne est comptée une seule fois.',law:'Règle',srH:'Sources',srP:'Lues sous forme d’extraits, de tableaux ou de résumés, pas en intégralité.'};
+const A={fr:{chart:'Émissions mondiales de gaz à effet de serre de 2025 à 2060. En noir, ce qui reste. En bleu, ce que chaque règle évite.',falls:'Baisse du CO₂ fossile chaque année de 2027 à 2050, comparée à celle de 2020.',warm:'Réchauffement mondial de 2025 à 2100 avec ce plan, sa fourchette probable, et avec les politiques actuelles.'},en:{}};
+const U={en:{today:'58 Gt today',cur:'Current policies',rem:['What','remains'],lim:'1.5°C',plan:'This plan',play:'Play',pause:'Pause',yr:'a year',over:' over 1.5°C',under:' under 1.5°C',in:'Gt in ',all:'All rules together',remain:'What remains',w1:'Warming, this plan',w2:'Warming, current policies',close:'Close',next:'Next: ',you:'What it means for you, in France',ends:'What can’t continue, and until when',how:'How',few:'Not enough on its own',calc:'my arithmetic',other:'Français',note:'Rules, dates and prices are this plan’s own choices. Facts link to their source.',bar:'Emissions of this sector, Gt CO₂e a year',barB:'Fossil CO₂ still produced, Gt a year',barS:'CO₂ captured and buried, Gt a year',title:'Eight rules to bring the world back to 1.5°C: world climate plan timeline',year:'Year',wo:'Drop this rule, and 2100 is warmer by',cov:'2020, lockdowns: 2.4 Gt',
+sc:{plan:'The full plan',half:'Half the effort',late:'Start 5 years late',norem:'No CO₂ removal'}},
+fr:{today:'58 Gt en 2025',cur:'Politiques actuelles',rem:['Ce qui','reste'],lim:'1,5 °C',plan:'Ce plan',play:'Lecture',pause:'Pause',yr:'par an',over:' °C de trop',under:' °C de marge',in:'Gt en ',all:'Toutes les règles',remain:'Ce qui reste',w1:'Réchauffement, ce plan',w2:'Réchauffement, politiques actuelles',close:'Fermer',next:'Suivant : ',you:'Ce que ça change pour vous, en France',ends:'Ce qui doit s’arrêter, et quand',how:'Comment',few:'Ce qui ne suffit pas',calc:'mon calcul',other:'English',note:'Règles, dates et prix sont les choix de ce plan. Les faits renvoient à leur source.',bar:'Émissions du secteur, Gt éq. CO₂ par an',barB:'CO₂ fossile encore produit, Gt par an',barS:'CO₂ capté et enfoui, Gt par an',title:'Huit règles pour ramener le monde à 1,5 °C : frise du plan climat mondial',year:'Année',wo:'Sans cette règle, 2100 est plus chaud de',cov:'2020, confinements : 2,4 Gt',
+sc:{plan:'Le plan complet',half:'Moitié moins d’efforts',late:'Commencer 5 ans plus tard',norem:'Sans retrait du CO₂'}}};
+const TAG={en:{ban:'Banned',must:'Required',tax:'Priced',pay:'Funded'},fr:{ban:'Interdit',must:'Obligatoire',tax:'Payant',pay:'Financé'}};
+const DL=[[2027,'New coal plants, coal mines, oil fields and gas fields','Les nouvelles centrales et mines de charbon, les nouveaux gisements de pétrole et de gaz'],[2028,'New gas and oil boilers','Les chaudières neuves au gaz et au fioul'],[2030,'New petrol and diesel cars','Les voitures neuves à essence et diesel'],[2035,'Clearing forest, and half of all flights','Le défrichement des forêts, et la moitié des vols'],[2040,'Coal power, and homes that leak heat','L’électricité au charbon, et les passoires thermiques'],[2045,'Petrol on the roads, gas heating, gas power, and half of all cattle and sheep','L’essence sur les routes, le chauffage au gaz, l’électricité au gaz, et la moitié des bovins et moutons'],[2050,'Nine-tenths of all coal, oil and gas sales','Neuf dixièmes des ventes de charbon, de pétrole et de gaz']];
+/* ---------- money: permit price is this plan's assumption; euro rate of December 2026 ---------- */
+const EUR=1/1.07,VAT=1.2,price=y=>y<2027?0:50+20*(y-2027),pe=y=>price(y)*EUR,POP=y=>8.3+(y-2025)*.055;
+const petL=y=>pe(y)*.0023*VAT,gasK=y=>pe(y)*.000182*VAT,cash=y=>at(y).burn*price(y)/2/POP(y)*EUR,share=y=>at(y).net/POP(y);
+const eur=(x,d=0)=>{const t=num(Math.abs(x),d);return fr('€'+t,t+'\u00a0€')},ten=x=>Math.round(x/10)*10,usd=x=>fr('$'+num(x),num(x)+'\u00a0$');
+const V={P:y=>usd(price(y)),CASH:y=>eur(ten(cash(y))),KM:y=>eur(ten(11600*.067*petL(y))),GAS:y=>eur(ten(13000*gasK(y)))};
+const nb=t=>lang=='fr'?t.replace(/ ([:;?!%€$»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/(\d) (?=(Gt|Mt|GW|W|km|kg|°C|Md|M|\d{3})(?![\w’]))/g,'$1\u00a0'):t,say=t=>nb(t.replace(/\{(\w+):(\d+)\}/g,(_,k,y)=>V[k](+y)));
+const S={unep:['https://www.unep.org/emissions-gap-report-2026','UNEP Emissions Gap Report 2026'],edgar:['https://publications.jrc.ec.europa.eu/repository/handle/JRC147815','EDGAR, European Commission, 2026'],ccc:['https://unepccc.org/wp-content/uploads/2024/10/sectoral-greenhouse-gas-emissions-reductions-potentials-in-2035.pdf','UNEP Copenhagen Climate Centre, 2024'],gcb:['https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use','Global Carbon Budget 2026, Carbon Brief'],cop:['https://climate.copernicus.eu/global-warming-reached-137degc-2025','Copernicus, 2026 (1.37°C)'],fair:['https://pypi.org/project/fair/','FaIR 1.6.4'],gem:['https://globalenergymonitor.org/projects/global-coal-plant-tracker','Global Energy Monitor, 2026'],tong:['https://pubmed.ncbi.nlm.nih.gov/31261374/','Tong et al., Nature, 2019'],irena:['https://www.pv-magazine.com/2026/04/02/global-solar-additions-reached-record-511-gw-in-2025-says-irena','IRENA, 2026'],ger:['https://www.iea.org/reports/global-energy-review-2026/electricity-supply','IEA Global Energy Review 2026'],met:['https://www.iea.org/reports/global-methane-tracker-2026/key-findings','IEA Methane Tracker 2026'],ev:['https://www.iea.org/reports/global-energy-review-2026/technology-electric-vehicles','IEA, 2026'],icct:['https://theicct.org/wp-content/uploads/2022/09/global-aviation-frequent-flying-levy-sep22.pdf','ICCT, 2022'],hp:['https://www.pv-magazine.com/2023/04/03/global-heat-pump-sales-rose-by-11-in-2022-says-iea','IEA, 2023'],bf:['https://www.iea.org/reports/breakthrough-agenda-report-2025/steel','IEA, 2025'],stc:['https://www.iea.org/reports/demand-and-supply-measures-for-the-steel-and-cement-transition/executive-summary','IEA, 2025 (steel, cement)'],reg:['https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6246754/','Bernal et al., 2018'],ccs:['https://www.aa.com.tr/en/energy/general/global-carbon-capture-capacity-set-to-exceed-100m-tonnes/60750','Global CCS Institute, 2026'],cu:['https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf','USGS 2026, copper'],li:['https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf','USGS 2026, lithium'],ag:['https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-silver.pdf','USGS 2026, silver'],cmo:['https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary','IEA Critical Minerals Outlook 2026'],etc:['https://hannahritchie.substack.com/p/transition-mineral-demand-part-one','Hannah Ritchie on the ETC metals report'],wss:['https://www.mining.com/?p=1207826','Mining.com, World Silver Survey 2026'],ip:['https://www.ipcc.ch/site/assets/uploads/2022/04/IPCC_AR6_WGIII_PressRelease_English.pdf','IPCC press release, 2022'],fuel:['https://media.roole.fr/quotidien/au-volant/prix-des-carburants-voici-les-tarifs-en-france-ce-mercredi-16-decembre-2026','Roole, prix des carburants, 16 déc. 2026'],kmf:['https://www.statistiques.developpement-durable.gouv.fr/397-millions-de-voitures-en-circulation-en-france-au-1er-janvier-2025','SDES, 11 600 km par an'],ccfa:['https://ccfa.fr/wp-content/uploads/2026/05/CCFA-2025-FR-53-54.pdf','CCFA, 6,7 L/100 km'],sel:['https://selectra.info/energie/actualites/marche/pompe-a-chaleur-facture-divisee-par-deux-calcul','Selectra, prix du gaz, oct. 2026'],sel2:['https://selectra.info/energie/actualites/marche/pompe-a-chaleur-gaz-eurostat-2026-allemagne','Selectra, coût de la chaleur, 2026'],hw:['https://www.hellowatt.fr/pompe-a-chaleur/pompe-chaleur-air-eau/rentable','Hello Watt, factures 2026'],pac:['https://climate.selectra.com/fr/renovation-energetique/pompe-a-chaleur/aerothermie','Selectra, prix des pompes à chaleur'],emp:['https://www.statistiques.developpement-durable.gouv.fr/lempreinte-carbone-de-la-france-de-1990-2025','SDES, empreinte carbone 2025'],ny:['https://cdn.greenpeace.fr/site/uploads/2023/11/A_quelle_frequence_etude_BLevolutionxGreenpeace.pdf','BL Évolution, Paris–New York (DGAC)'],fx:['https://www.bancaditalia.it/compiti/operazioni-cambi/cambio/cambi_rif_20261217/','Taux de change BCE, déc. 2026'],ca:['https://1p5ndc-pathways.climateanalytics.org/highest-possible-ambition-scenario','Climate Analytics, Highest Possible Ambition, 2025'],nze:['https://www.iea.org/reports/world-energy-outlook-2026/the-outlook-for-energy-transitions','IEA World Energy Outlook 2026, net zero path'],cat:['https://climateactiontracker.org/publications/warming-projections-global-update-2026/','Climate Action Tracker, 2026 (2.7°C)'],cov:['https://earth.stanford.edu/news/covid-lockdown-causes-record-drop-carbon-emissions-2020','Global Carbon Project, 2020 (2.4 Gt)'],cdr:['https://carbongap.org/insights/closing-the-cdr-gap-what-the-latest-state-of-cdr-report-tells-us','State of CDR 2026, via Carbon Gap'],cdr2:['https://www.cmcc.it/publications/the-state-of-carbon-dioxide-removal','State of CDR 2026, cost and delay'],el:['https://www.carbonbrief.org/eat-lancet-report-three-key-takeaways-on-climate-and-diet-change/','EAT-Lancet 2025, via Carbon Brief'],jbs:['https://www.jbs.cam.ac.uk/2025/healthy-proportions-animal-sourced-food-and-the-plant-based-shift/','Cambridge Judge, EAT-Lancet 2025'],imf2:['https://www.imf.org/-/media/files/publications/wp/2025/english/wpiea2025245-source-pdf.pdf.md','IMF working paper, 2025'],onre:['https://www.connaissancedesenergies.org/afp/les-reformes-du-dpe-auront-permis-de-supprimer-115-million-de-passoires-thermiques-dici-2027-261212','ONRE via AFP, déc. 2026'],ada:['https://www.unep.org/index%2Ephp/en/publications/report/adaptation-gap-report-2026','UNEP Adaptation Gap Report 2026'],iata2:['https://www.iata.org/en/pressroom/2026-releases/2026-01-29-02/','IATA, 2025 traffic']};
+/* ---------- the eight rules ---------- */
+const R={
+power:{bar:sec('power'),yr:[2027,2040,2045],wo:.10,
+ f:[[()=>num(2200)+' GW','gem'],[()=>lang=='fr'?'≈ 12 millions':'≈ 12 million',0]],
+ en:{n:'Clean power',lim:'No coal power after 2040, no gas power after 2045',big:'Shut almost every coal and gas plant on Earth within 18 years.',facts:['of coal plants closed','solar panels’ worth of clean power added every day until 2035 (400 W each)'],ends:['New coal plants','Coal power','Gas power, apart from a small backup'],must:['Owners sell their coal plants, which then shut','Permits decided within a year, even over local objections','Sun, wind, nuclear, hydro, storage and grids: everything clean counts'],pay:['Coal workers’ wages and pensions','Cheap loans for poorer countries'],you:['Wind farms, pylons and solar parks near far more homes','Your power bill: I haven’t estimated it'],few:['A solar panel on the roof and a petrol car in the garage','A “green” contract while coal plants keep running','Adding clean power without closing anything']},
+ fr:{n:'Électricité propre',lim:'Plus de charbon après 2040, plus de gaz après 2045',big:'Fermer presque toutes les centrales à charbon et à gaz du monde en 18 ans.',facts:['de centrales à charbon fermées','de panneaux solaires, ou l’équivalent, ajoutés chaque jour jusqu’en 2035 (400 W pièce)'],ends:['Les nouvelles centrales à charbon','L’électricité au charbon','L’électricité au gaz, sauf un petit secours'],must:['Les propriétaires vendent leurs centrales à charbon, qui sont ensuite fermées','Permis tranchés en un an, même malgré l’opposition locale','Soleil, vent, nucléaire, barrages, stockage et réseaux : tout ce qui est propre compte'],pay:['Salaires et retraites des ouvriers du charbon','Crédits bon marché pour les pays pauvres'],you:['Des éoliennes, pylônes et parcs solaires près de bien plus de maisons','Votre facture d’électricité : je ne l’ai pas estimée'],few:['Un panneau solaire sur le toit et une voiture à essence au garage','Un contrat « vert » pendant que les centrales à charbon tournent','Ajouter de l’électricité propre sans rien fermer']}},
+cap:{bar:y=>at(y).burn,kind:'barB',yr:[2027,2030,2050],wo:.11,
+ f:[[()=>'+'+eur(petL(2035),2),0],[()=>lang=='fr'?'> 200 $':'> $200','imf2']],
+ en:{n:'Fossil fuel cap',lim:'Sales halved by 2035, under a tenth left by 2050',big:'The world may sell half as much coal, oil and gas in 2035, a quarter in 2040, and 8% in 2050.',facts:['more per litre of petrol in France in 2035, VAT included','a tonne: the CO₂ price IMF staff link to a 1.7°C peak'],ends:['New coal mines, oil fields and gas fields','Public money that keeps fuel cheap','Nine-tenths of today’s fossil fuel sales'],must:['Every mine, well and port needs a permit for each tonne. There are fewer permits every year.'],tax:['Permits cost {P:2027} a tonne in 2027, {P:2035} in 2035 and {P:2050} in 2050 (my assumption)'],pay:['Half the money goes back to everyone in equal cash'],you:['Petrol for 11,600 km: +{KM:2035} a year in 2035','Gas for a 130 m² house: +{GAS:2035} a year in 2035','Cash back: about {CASH:2035} each in 2035'],few:['Taxing petrol while opening new oil fields','Offsets at €5 a tonne','A target for 2050 with no limit for next year']},
+ fr:{n:'Plafond sur les fossiles',lim:'Ventes divisées par deux d’ici 2035, moins d’un dixième en 2050',big:'Le monde ne peut plus vendre que la moitié du charbon, du pétrole et du gaz en 2035, un quart en 2040, 8 % en 2050.',facts:['de plus par litre d’essence en France en 2035, TVA comprise','la tonne : le prix du CO₂ que des experts du FMI associent à un pic de 1,7 °C'],ends:['Les nouvelles mines de charbon, les nouveaux gisements de pétrole et de gaz','L’argent public qui rend le carburant moins cher','Neuf dixièmes des ventes actuelles de fossiles'],must:['Chaque mine, puits et port a besoin d’un permis pour chaque tonne. Il y a moins de permis chaque année.'],tax:['Le permis coûte {P:2027} la tonne en 2027, {P:2035} en 2035 et {P:2050} en 2050 (mon hypothèse)'],pay:['La moitié de l’argent est rendue à tous, à parts égales'],you:['Essence pour 11 600 km : +{KM:2035} par an en 2035','Gaz pour une maison de 130 m² : +{GAS:2035} par an en 2035','Argent rendu : environ {CASH:2035} chacun en 2035'],few:['Taxer l’essence tout en ouvrant de nouveaux gisements','Des compensations à 5 € la tonne','Un objectif pour 2050 sans limite pour l’an prochain']}},
+transport:{bar:sec('transport'),yr:[2030,2035,2045],wo:.07,
+ f:[[()=>lang=='fr'?'3 sur 4':'3 in 4','ev'],[()=>'500 km',0]],
+ en:{n:'Transport',lim:'No new petrol car after 2030. Flights halved, then shared equally',big:'Everything that rolls goes electric. People drive less and fly far less.',facts:['new cars sold in 2025 still burned fuel','of flying a year for each person, once flights are halved and shared equally'],ends:['New petrol and diesel cars','Half of today’s flights','Petrol and diesel on the roads'],must:['Half of city car trips move to bus, train and bike','Everyone gets the same flight allowance, and can save it up for years'],pay:['Trains, buses and bike lanes, with the permit money'],you:['Paris–New York and back: about once every 23 years','Paris–Rome and back: about once every 4 years','From 2030, a new car is electric or it isn’t sold'],few:['Swapping a petrol car for a hybrid','Going electric but keeping two big cars','Offsetting four flights a year']},
+ fr:{n:'Transports',lim:'Plus de voiture neuve à essence après 2030. Vols divisés par deux, puis partagés à parts égales',big:'Tout ce qui roule devient électrique. On conduit moins et on vole beaucoup moins.',facts:['voitures neuves de 2025 brûlaient encore du carburant','d’avion par an et par personne, une fois les vols divisés par deux et partagés'],ends:['Les voitures neuves à essence et diesel','La moitié des vols actuels','L’essence et le diesel sur les routes'],must:['La moitié des trajets en voiture en ville passe au bus, au train et au vélo','Chacun reçoit le même quota de vol, qu’il peut économiser pendant des années'],pay:['Trains, bus et pistes cyclables, avec l’argent des permis'],you:['Paris–New York aller-retour : environ une fois tous les 23 ans','Paris–Rome aller-retour : environ une fois tous les 4 ans','Dès 2030, une voiture neuve est électrique ou n’est pas vendue'],few:['Remplacer une voiture à essence par une hybride','Passer à l’électrique mais garder deux grosses voitures','Compenser quatre vols par an']}},
+homes:{bar:sec('buildings'),yr:[2028,2040,2045],wo:.03,
+ f:[[()=>lang=='fr'?'3,1 millions':'3.1 million','onre'],[()=>lang=='fr'?'1 sur 10':'1 in 10','hp']],
+ en:{n:'Homes',lim:'No new gas boiler after 2028. Every leaky home insulated by 2040',big:'No new gas or oil boiler anywhere, and no home left leaking heat.',facts:['French main homes rated F or G in January 2026','homes needing real heating used a heat pump in 2022'],ends:['New gas and oil boilers','Homes that leak heat','Gas and oil heating'],must:['A broken boiler is replaced with a heat pump','Leaky homes are insulated street by street'],pay:['The whole bill for poorer homes'],you:['About 240,000 leaky French homes to insulate every year until 2040','A heat pump: €9,000–16,000 installed. Heating a 130 m² house then falls from €2,265 to €1,100 a year.'],few:['Turning the thermostat down one degree','A heat pump in a house with no insulation','Renovating only when a home is sold']},
+ fr:{n:'Logements',lim:'Plus de chaudière à gaz neuve après 2028. Toutes les passoires isolées d’ici 2040',big:'Plus aucune chaudière neuve au gaz ou au fioul, et plus aucune passoire thermique.',facts:['de résidences principales classées F ou G en France en janvier 2026','logements à chauffer utilisaient une pompe à chaleur en 2022'],ends:['Les chaudières neuves au gaz et au fioul','Les passoires thermiques','Le chauffage au gaz et au fioul'],must:['Toute chaudière en panne est remplacée par une pompe à chaleur','Les passoires sont isolées rue par rue'],pay:['La totalité de la facture pour les foyers modestes'],you:['Environ 240 000 passoires françaises à isoler chaque année jusqu’en 2040','Une pompe à chaleur : 9 000 à 16 000 € pose comprise. Chauffer une maison de 130 m² passe alors de 2 265 € à 1 100 € par an.'],few:['Baisser le thermostat d’un degré','Une pompe à chaleur dans une maison sans isolation','Ne rénover que lors d’une vente']}},
+industry:{bar:sec('industry'),yr:[2027,2035,2050],wo:.07,
+ f:[[()=>lang=='fr'?'≈ 70 %':'≈ 70%','bf'],[()=>'≈ '+num(5.4,1)+' Gt','stc']],
+ en:{n:'Industry',lim:'Clean steel and cement, and a third less of both',big:'Every steelworks and cement plant rebuilt or closed, and a third less made.',facts:['of steel still comes from coal-based blast furnaces','of CO₂ a year from making steel and cement'],ends:['New coal-based furnaces','Demolishing buildings that could be repaired','Steel and cement made the old way'],must:['A growing clean share in everything built, up to 100%','Products made to last, with spare parts for ten years'],pay:['The first clean plants in every region'],you:['Clean steel adds about €200 to a new car (my estimate)','Fewer new buildings, more repaired ones'],few:['Clean steel for one showcase bridge','Recycling more while building more','Moving the factory to another country']},
+ fr:{n:'Industrie',lim:'De l’acier et du ciment propres, et un tiers de moins',big:'Chaque aciérie et cimenterie reconstruite ou fermée, et un tiers de production en moins.',facts:['de l’acier vient encore de hauts-fourneaux au charbon','de CO₂ par an pour fabriquer l’acier et le ciment'],ends:['Les nouveaux hauts-fourneaux au charbon','Démolir des bâtiments réparables','L’acier et le ciment à l’ancienne'],must:['Une part propre croissante dans tout ce qui se construit, jusqu’à 100 %','Des produits faits pour durer, avec dix ans de pièces détachées'],pay:['Les premières usines propres dans chaque région'],you:['L’acier propre ajoute environ 200 € à une voiture neuve (mon estimation)','Moins de bâtiments neufs, plus de bâtiments réparés'],few:['De l’acier propre pour un seul pont vitrine','Recycler plus tout en construisant plus','Déplacer l’usine dans un autre pays']}},
+food:{bar:sec('farming','land'),yr:[2035,2040,2045],wo:.18,
+ f:[[()=>lang=='fr'?'3,4 M km²':'3.4M km²','el'],[()=>lang=='fr'?'≈ 6 fois':'≈ 6×','jbs']],
+ en:{n:'Food and forests',lim:'Red meat about once a week. An India-sized area given back to nature',big:'Half the cattle and sheep, and an area the size of India given back to nature.',facts:['of farmland freed by healthier diets, half the waste and better yields','more red meat eaten in Europe than the EAT-Lancet healthy diet allows'],ends:['Clearing forest','Half of today’s food waste','Half of today’s cattle and sheep'],ban:['Farming or lending on newly cleared land'],must:['Red meat about once a week on average','Shops and canteens can’t bin edible food'],pay:['Farmers, to regrow forest and keep carbon in the soil'],you:['Red meat about once a week, down from about six times','Scarcer beef costs more: I haven’t estimated the price'],few:['One meatless day a month','Planting trees while still clearing forest','Swapping local beef for imported beef']},
+ fr:{n:'Alimentation et forêts',lim:'Viande rouge environ une fois par semaine. La surface de l’Inde rendue à la nature',big:'Deux fois moins de bovins et de moutons, et la surface de l’Inde rendue à la nature.',facts:['de terres agricoles libérées par des régimes plus sains, deux fois moins de gaspillage et de meilleurs rendements','plus de viande rouge en Europe que dans le régime sain EAT-Lancet'],ends:['Le défrichement des forêts','La moitié du gaspillage alimentaire actuel','La moitié des bovins et moutons actuels'],ban:['Cultiver ou prêter sur des terres tout juste défrichées'],must:['Viande rouge environ une fois par semaine en moyenne','Magasins et cantines ne peuvent plus jeter de nourriture consommable'],pay:['Les agriculteurs, pour faire repousser la forêt et garder le carbone dans le sol'],you:['Viande rouge environ une fois par semaine, contre environ six aujourd’hui','Le bœuf plus rare coûte plus cher : je n’ai pas estimé le prix'],few:['Un jour sans viande par mois','Planter des arbres tout en continuant à défricher','Remplacer le bœuf local par du bœuf importé']}},
+leaks:{bar:y=>at(y).ch4+at(y).sec.waste+at(y).fgas,yr:[2027,2037,2045],wo:.11,
+ f:[[()=>'124 Mt','met'],[()=>lang=='fr'?'≈ 70 %':'≈ 70%','met']],
+ en:{n:'Leaks',lim:'Leaking gas is illegal, from oil wells to landfills',big:'Letting gas leak becomes illegal, from oil wells to landfills.',facts:['of methane leaks from energy every year','of it could be stopped with today’s technology'],ends:['Burning off gas at oil wells','Leaking wells and pipelines','Harmful coolants, and landfills that vent gas'],must:['Every producer is checked by satellite','Landfills capture their gas'],you:['Almost nothing at home: a different gas in your next fridge or air conditioner'],few:['A voluntary pledge','One inspection a year, announced in advance','Scrapping a fridge without draining its gas']},
+ fr:{n:'Fuites',lim:'Laisser fuir du gaz devient illégal, des puits de pétrole aux décharges',big:'Laisser fuir du gaz devient illégal, des puits de pétrole aux décharges.',facts:['de méthane s’échappent du secteur de l’énergie chaque année','pourraient être évités avec la technique actuelle'],ends:['Brûler le gaz en trop sur les puits de pétrole','Les puits et gazoducs qui fuient','Les fluides nocifs et les décharges qui laissent fuir leur gaz'],must:['Chaque producteur est contrôlé par satellite','Les décharges captent leur gaz'],you:['Presque rien à la maison : un autre gaz dans votre prochain frigo ou climatiseur'],few:['Un engagement volontaire','Une inspection par an, annoncée à l’avance','Jeter un frigo sans vider son gaz']}},
+remove:{bar:y=>at(y).stored,kind:'barS',ys:[2035,2050,2075],yr:[2030,2046,2100],wo:.12,
+ f:[[()=>num(.002,3)+' Gt','cdr'],[()=>lang=='fr'?'1 100 Md$':'$1,100bn',0]],
+ en:{n:'CO₂ removal',lim:'8 billion tonnes a year captured and buried by 2075',big:'Take CO₂ back out of the air for the rest of the century.',facts:['a year removed by machines and minerals today','a year or so by 2060, if removal costs $200 a tonne'],ends:['Selling fossil fuel without paying to clean up its CO₂','Adding more CO₂ to the air than we take out','Living above 1.5°C'],must:['Fuel sellers pay to remove what they sold'],pay:['Air capture, crushed rock, biochar, CO₂ burial: any method whose result can be measured'],you:['About €100 a year per person in 2060, if the whole world shares the bill equally','CO₂ pipelines and wells near some towns'],few:['Using removal as an excuse to keep burning','An offset ticked at the airline checkout','Relying on trees alone: they can burn']},
+ fr:{n:'Retrait du CO₂',lim:'8 milliards de tonnes par an captées et enfouies d’ici 2075',big:'Retirer du CO₂ de l’air pendant tout le reste du siècle.',facts:['par an retirés aujourd’hui par des machines et des minéraux','environ par an d’ici 2060, si retirer une tonne coûte 200 $'],ends:['Vendre du fossile sans payer le nettoyage de son CO₂','Ajouter plus de CO₂ dans l’air qu’on n’en retire','Vivre au-dessus de 1,5 °C'],must:['Les vendeurs de fossiles paient pour retirer ce qu’ils ont vendu'],pay:['Captage dans l’air, roche broyée, biochar, enfouissement : toute méthode dont le résultat se mesure'],you:['Environ 100 € par an et par personne en 2060, si le monde entier partage la facture','Des conduites et puits de CO₂ près de certaines villes'],few:['S’en servir d’excuse pour continuer à brûler','Une compensation cochée en achetant son billet d’avion','Compter seulement sur les arbres : ils peuvent brûler']}}};
+/* ---------- the full plan: Claude's own wider list ---------- */
+const FULL=[
+[['Power','Électricité'],[
+['Build sun and wind first: they are the fastest','D’abord le soleil et le vent : ce sont les plus rapides à construire'],
+['Keep every safe nuclear plant running, and build more where it’s quicker than the alternatives','Garder chaque centrale nucléaire sûre, et en construire là où c’est plus rapide que le reste'],
+['Roughly double the power grid by 2040','Doubler à peu près le réseau électrique d’ici 2040'],
+['Batteries, dams and cars that charge when power is plentiful','Batteries, barrages et voitures qui se chargent quand l’électricité abonde'],
+['New data centers bring their own clean power','Les nouveaux centres de données apportent leur propre électricité propre']]],
+[['Fossil fuels','Énergies fossiles'],[
+['Pay poor oil and coal countries to leave it in the ground','Payer les pays pauvres producteurs pour laisser pétrole et charbon sous terre'],
+['Make owners plug every abandoned well and mine','Obliger les propriétaires à boucher chaque puits et mine abandonnés'],
+['Ban fossil fuel advertising','Interdire la publicité pour les énergies fossiles']]],
+[['Transport','Transports'],[
+['A weight limit for new cars','Un poids maximal pour les voitures neuves'],
+['Night trains and fast rail instead of flights under 1,000 km','Trains de nuit et lignes rapides à la place des vols de moins de 1 000 km'],
+['No more private jets, from 2027','Plus aucun jet privé, dès 2027'],
+['Electric trucks by 2040, clean fuel for ships and the planes that remain','Camions électriques d’ici 2040, carburant propre pour les bateaux et les avions restants']]],
+[['Homes and cities','Logements et villes'],[
+['Shared heat networks in dense districts','Réseaux de chaleur dans les quartiers denses'],
+['Shade, trees and white roofs before air conditioning','Ombre, arbres et toits blancs avant la climatisation'],
+['Clean cooking for everyone still using wood or charcoal','Une cuisson propre pour tous ceux qui cuisinent encore au bois ou au charbon'],
+['Fill empty homes before building new ones','Remplir les logements vides avant d’en construire']]],
+[['Things we make','Ce que l’on fabrique'],[
+['Electric or hydrogen heat in factories','Chaleur électrique ou à l’hydrogène dans les usines'],
+['A falling limit on new plastic','Un plafond décroissant sur le plastique neuf'],
+['A right to repair, and a ten-year guarantee on appliances','Un droit à la réparation, et dix ans de garantie sur les appareils'],
+['Recycle nearly all steel, copper, lithium and silver','Recycler presque tout l’acier, le cuivre, le lithium et l’argent']]],
+[['Food and land','Alimentation et sols'],[
+['Fertiliser used by the gram, not by the sack','L’engrais dosé au gramme près'],
+['Rice fields drained part of the season to cut methane','Des rizières asséchées une partie de la saison, pour moins de méthane'],
+['Drained peatlands flooded again','Les tourbières asséchées remises en eau'],
+['Land rights for Indigenous peoples, who guard much of the remaining forest','Des droits fonciers pour les peuples autochtones, qui protègent une grande part des forêts restantes'],
+['Public research into cheap plant and lab-grown protein','Recherche publique sur les protéines végétales et cultivées bon marché']]],
+[['Protecting people','Protéger les gens'],[
+['$305 billion a year by 2035 to help poorer countries cope with heat, floods and drought (UNEP’s estimate of the need)','305 milliards de dollars par an d’ici 2035 pour aider les pays pauvres face à la chaleur, aux inondations et aux sécheresses (besoin estimé par le PNUE)'],
+['A paid job or a pension for every worker whose site closes','Un emploi payé ou une retraite pour chaque salarié dont le site ferme'],
+['Heat alerts and a cool public room within reach of everyone','Des alertes canicule et une salle fraîche publique à portée de tous'],
+['Debt relief for countries that build clean from the start','Des dettes allégées pour les pays qui construisent propre dès le départ']]],
+[['Keeping it honest','Garder le plan honnête'],[
+['Emissions measured by satellite and published every month','Des émissions mesurées par satellite et publiées chaque mois'],
+['The fossil cap tightens by itself if a target is missed','Le plafond se resserre tout seul si un objectif est manqué'],
+['Several kinds of carbon removal, none relied on for more than about 2 billion tonnes a year','Plusieurs types de retrait du CO₂, aucun ne dépassant environ 2 milliards de tonnes par an']]],
+[['What Claude would not rely on','Ce sur quoi Claude ne compterait pas'],[
+['Offsets used instead of cuts','Des compensations à la place des baisses'],
+['Dimming the sun with particles: study it, don’t use it. It hides the heat, leaves the CO₂, and warming rushes back if it stops.','Voiler le soleil avec des particules : à étudier, pas à utiliser. Cela masque la chaleur, laisse le CO₂, et le réchauffement revient d’un coup si on arrête.'],
+['Fusion, or any machine that isn’t being built today','La fusion, ou toute machine qui n’est pas en construction aujourd’hui']]]];
+const SHOW=['power','cap','transport','food','industry','homes','leaks','remove'],STACK=['remove','food','leaks','industry','homes','transport','cap','power'];
+/* ---------- charts ---------- */
+const X=(t,W)=>8+(t-2025)/35*(W-16),path=(ys,W,Y)=>ys.map((v,i)=>(i?'L':'M')+X(2025+i,W).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+const area=(hi,lo,W,Y)=>path(hi,W,Y)+lo.map((v,i)=>'L'+X(2025+i,W).toFixed(1)+' '+Y(v).toFixed(1)).reverse().join('')+'Z';
+const put=(el,W,H,s)=>{el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.style.height=H+'px';el.innerHTML=s};
+function chart(){
+ const el=$('chart'),W=el.clientWidth,u=U[lang],o=out.slice(0,36);if(!W)return;const H=W<600?440:490,top=24,bot=H-30,Y=v=>bot-v*(bot-top)/61,p1=(bot-top)/61;
+ let s='',lab='',lo=o.map(d=>d.net);s+=`<path d="${area(lo.map(v=>Math.max(0,v)),lo.map(()=>0),W,Y)}" fill="var(--soot)"/>`;
+ for(const g of STACK){const hi=lo.map((v,i)=>v+o[i].sav[g]);s+=`<path data-g="${g}" d="${area(hi,lo,W,Y)}" fill="var(--sky)" stroke="var(--bg)" stroke-width="1.5" stroke-linejoin="round"/>`;
+  if((hi[32]-lo[32])*p1>14)lab+=`<text data-g="${g}" x="${X(2059.4,W)}" y="${Y(g=='remove'?3.9:(hi[34]+lo[34])/2)+4.5}" text-anchor="end" style="fill:var(--onsky);font-size:${W<600?13:14.5}px;font-weight:600">${R[g][lang].n} ›</text>`;lo=hi}
+ const b=rg.band;s+=`<path d="${area(b.map(v=>v[1]),b.map(v=>v[0]),W,Y)}" fill="var(--bg)" opacity=".5" pointer-events="none"/><path d="${path(o.map(d=>d.net),W,Y)}" fill="none" stroke="var(--ember)" stroke-width="3" stroke-linejoin="round" pointer-events="none"/>`+lab;
+ for(const v of [20,40])s+=`<text x="${X(2025,W)+5}" y="${Y(v)-5}" style="fill:var(--onsoot);font-size:13px">${v} Gt</text><path d="M${X(2025,W)} ${Y(v)}h${(W-16)*.13}" stroke="var(--onsoot)" opacity=".5"/>`;
+ s+=`<text x="${X(2025,W)}" y="${Y(58.4)-9}" style="font-size:14px;font-weight:600">${nb(u.today)}</text><text x="${X(2060,W)}" y="${Y(o[24].base)-12}" text-anchor="end" style="font-size:14px">${u.cur}</text>`+u.rem.map((q,i)=>`<text x="${X(2025,W)+5}" y="${Y(14)+i*18}" style="fill:var(--onsoot);font-size:15px;font-weight:600">${q}</text>`).join('');
+ for(const [t] of DL)s+=`<circle cx="${X(t,W)}" cy="${bot}" r="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`;
+ for(const t of [2030,2040,2050,2060])s+=`<text x="${X(t,W)}" y="${H-5}" text-anchor="${t==2060?'end':'middle'}" style="font-size:13px;fill:var(--dim)">${t}</text>`;
+ const x=X(year,W);s+=`<g pointer-events="none"><path d="M${x} ${top-14}V${bot}" stroke="var(--ember)" stroke-width="1.5"/><circle cx="${x}" cy="${Y(Math.max(0,at(year).net))}" r="6.5" fill="var(--ember)" stroke="var(--bg)" stroke-width="2.5"/></g>`;put(el,W,H,s)}
+function falls(){
+ const el=$('falls'),W=el.clientWidth,H=190,bot=H-22,top=26;if(!W)return;const ys=Array.from({length:24},(_,i)=>2027+i),v=ys.map(y=>at(y-1).burn-at(y).burn),Y=q=>bot-q*(bot-top)/3.05,w=W/24;let s='';
+ v.forEach((q,i)=>{s+=`<rect x="${i*w+1}" y="${Y(q)}" width="${w-2}" height="${bot-Y(q)}" rx="1.5" fill="var(--${Math.round(q*10)/10>=2.4?'ember':'soot'})"/>`;if(ys[i]==2033)s+=`<text x="${(i+.5)*w}" y="${Y(q)-7}" text-anchor="middle" style="font-size:14px;font-weight:800">${num(q,1)}</text>`;if([2027,2035,2040,2045,2050].includes(ys[i]))s+=`<text x="${ys[i]==2027?1:ys[i]==2050?W-1:(i+.5)*w}" y="${H-4}" text-anchor="${ys[i]==2027?'start':ys[i]==2050?'end':'middle'}" style="font-size:13px;fill:var(--dim)">${ys[i]}</text>`});
+ s+=`<path d="M0 ${Y(2.4)}H${W}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${W}" y="${Y(2.4)-8}" text-anchor="end" style="font-size:14px;font-weight:600">${nb(U[lang].cov)}</text>`;put(el,W,H,s)}
+function heat(){
+ const el=$('warm'),W=el.clientWidth,u=U[lang],H=270,top=14,bot=H-24,lo=1.3,hi=2.75;if(!W)return;const x=t=>8+(t-2025)/75*(W-16),y=v=>bot-(Math.min(v,hi)-lo)/(hi-lo)*(bot-top);
+ const off=(o,i)=>o?o*lerp(SPREAD[0],SPREAD[o>0?2:1],2025+i):0,pt=(a,o)=>a.map((v,i)=>x(2025+i).toFixed(1)+' '+y(v+off(o,i)).toFixed(1)),ln=(a,o=0)=>'M'+pt(a,o).join('L'),m=TS||T;let s='';
+ for(const v of [2,2.5])s+=`<path d="M${x(2025)} ${y(v)}H${x(2100)}" stroke="var(--rule)"/><text x="${x(2025)}" y="${y(v)-5}" style="font-size:13px;fill:var(--dim)">${deg(v,v%1?1:0)}</text>`;
+ s+=`<path d="${ln(m.map(v=>Math.max(1.5,v)))}L${x(2100)} ${y(1.5)}H${x(2025)}Z" fill="var(--ember)" opacity=".28"/>`+(TS?'':`<path d="${ln(T,1)}L${pt(T,-1).reverse().join('L')}Z" fill="var(--ember)" opacity=".15"/>`);
+ s+=`<path d="M${x(2025)} ${y(1.5)}H${x(2100)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${x(2050)}" y="${y(1.5)+18}" text-anchor="middle" style="font-size:14px;font-weight:600">${nb(u.lim)}</text>`;
+ s+=`<path d="${ln(TB)}" fill="none" stroke="var(--dim)" stroke-width="2"/><text x="${x(2083)-6}" y="${y(TB[58])-9}" text-anchor="end" style="font-size:14px">${u.cur} ${deg(TB[75],1)}</text>`;
+ if(TS)s+=`<path d="${ln(T)}" fill="none" stroke="var(--dim)" stroke-width="2" stroke-dasharray="2 4"/>`;
+ s+=`<path d="${ln(m)}" fill="none" stroke="var(--ember)" stroke-width="3" stroke-linejoin="round"/><text x="${x(2100)}" y="${TS?y(m[75])-11:y(T[60]+.27)-8}" text-anchor="end" style="font-size:14px;font-weight:600">${u.sc[sc]} ${deg(m[75])}</text>`;
+ for(const t of [2040,2060,2080,2100])s+=`<text x="${x(t)}" y="${H-5}" text-anchor="${t==2100?'end':'middle'}" style="font-size:13px;fill:var(--dim)">${t}</text>`;
+ const q=x(year);s+=`<path d="M${q} ${top-6}V${bot}" stroke="var(--ember)" stroke-width="1.5"/><circle cx="${q}" cy="${y(m[year-2025])}" r="6" fill="var(--ember)" stroke="var(--bg)" stroke-width="2.5"/>`;put(el,W,H,s);
+ const pk=Math.max(...m),e=m[75];
+ $('res').innerHTML=sc=='half'?`<b>${fr(deg(e,1)+' in 2100, still rising',deg(e,1)+' en 2100, et ça monte encore')}</b>`:`<b>${fr('Peak '+deg(pk)+', then '+deg(e)+' in 2100','Pic à '+deg(pk)+', puis '+deg(e)+' en 2100')}</b>`+(sc=='plan'?fr(`Above 1.5°C from about 2030 to the 2090s. Likely range in 2100: ${num(e-SPREAD[1][7],1)} to ${deg(e+SPREAD[2][7],1)}.`,`Au-dessus de 1,5\u00a0°C d’environ 2030 aux années 2090. Fourchette probable en 2100\u00a0: ${num(e-SPREAD[1][7],1)} à ${deg(e+SPREAD[2][7],1)}.`):fr('Still above 1.5°C at the end of the century.','Toujours au-dessus de 1,5\u00a0°C à la fin du siècle.'))}
+/* ---------- lists ---------- */
+function lists(){
+ const u=U[lang];$('rules').innerHTML=SHOW.map(g=>`<button type="button" data-g="${g}"><strong>${R[g][lang].n}</strong><span>${nb(R[g][lang].lim)}</span><b></b></button>`).join('');
+ $('dl').innerHTML=DL.map(([y,e,f])=>`<li><b>${y}</b><span>${fr(e,f)}</span></li>`).join('');
+ $('seg').innerHTML=Object.keys(u.sc).map(k=>`<button type="button" data-s="${k}" aria-pressed="${k==sc}">${nb(u.sc[k])}</button>`).join('');
+ $('sq').innerHTML=[[2025,8.3],[2035,share(2035)],[2050,share(2050)]].map(([y,v])=>{const z=Math.max(6,Math.sqrt(v/8.3)*118);return `<div><i style="width:${z}px;height:${z}px"></i><b>${num(v,1)} t</b><span>${y}</span></div>`}).join('');
+ $('life').innerHTML=(lang=='fr'?[['','Aujourd’hui','Avec ce plan'],['Voiture neuve','Essence, hybride ou électrique','Électrique seulement, dès 2030'],['Paris–New York aller-retour','Autant que vous pouvez payer','Une fois tous les 23 ans'],['Paris–Rome aller-retour','Autant que vous pouvez payer','Une fois tous les 4 ans'],['Viande rouge','Environ 6 fois par semaine','Environ 1 fois, d’ici 2045'],['Chauffage','Gaz autorisé','Plus de chaudière neuve en 2028, plus de gaz en 2045']]:[['','Today','Under this plan'],['New car','Petrol, hybrid or electric','Electric only, from 2030'],['Paris–New York and back','As often as you can pay','Once every 23 years'],['Paris–Rome and back','As often as you can pay','Once every 4 years'],['Red meat','About 6 times a week','About once a week by 2045'],['Heating','Gas allowed','No new boiler from 2028, no gas from 2045']]).map((r,i)=>`<div class="${i?'':'h'}">${r.map(c=>`<span>${c}</span>`).join('')}</div>`).join('');
+ const nz=out.find(d=>d.t>2030&&d.co2<=0).t,cr=(a,...c)=>`<tr><td>${a}</td>${c.map(x=>`<td>${nb(x)}</td>`).join('')}</tr>`,pk=Math.max(...T);
+ $('cmp').innerHTML=cr(fr('Peak warming','Pic de réchauffement'),deg(pk),'≈ '+deg(1.7,1),fr('just under 1.7°C','juste sous 1,7 °C'))+cr(fr('Warming in 2100','Réchauffement en 2100'),deg(T[75]),'≈ '+deg(1.2,1),fr('below 1.5°C','sous 1,5 °C'))+cr(fr('No more net CO₂','Zéro CO₂ net'),''+nz,fr('before 2050','avant 2050'),'2050')+cr(fr('Fossil and industry CO₂ in 2035','CO₂ des fossiles et de l’industrie en 2035'),num(at(2035).burn,1)+' Gt','–',fr('under 19 Gt','moins de 19 Gt'))+cr(fr('CO₂ removed a year by 2050','CO₂ retiré par an en 2050'),num(at(2050).stored,1)+' Gt '+fr('machines, plus forests','machines, plus forêts'),'8 Gt','–');
+ $('full').innerHTML=FULL.map(([h,l])=>`<div><h3>${fr(...h)}</h3><ul>${l.map(x=>`<li>${nb(fr(...x))}</li>`).join('')}</ul></div>`).join('')}
+function read(){money();const d=at(year),u=U[lang],p=Math.round((1-d.net/58.4)*100),v=T[year-2025];$('yr').textContent=year;$('year').value=year;
+ $('rd').innerHTML=`<strong>${f1(d.net)} Gt</strong> ${u.yr}${p>0?` (−${p}${fr('','\u00a0')}%)`:''}<br><strong>${deg(v)}</strong>, ${num(Math.abs(v-1.5),2)}${v>=1.5?u.over:u.under}`;
+ for(const b of Q('#rules button'))b.lastChild.innerHTML=`−${f1(d.sav[b.dataset.g])}<small>${u.in}${year}</small>`}
+function setYear(y){y=Math.max(2025,Math.min(2060,Math.round(y)));if(y===year)return;year=y;chart();heat();read()}
+function fill(){const u=U[lang];$('k1').textContent='58 → '+n0(Math.max(0,at(2060).net));$('k2').textContent=deg(Math.max(...T));$('k3').textContent=deg(T[75]);
+ {const x=run({},{power:.75,transport:.75,homes:.75});$('mslip').textContent='+'+f1(x[10].net-at(2035).net)+' Gt '+fr('in','en')+' 2035, +'+deg(warm(x)[75]-T[75])+' '+fr('in','en')+' 2100'}
+ for(const e of Q('.n[data-n]'))e.textContent='≈ '+e.dataset.n+fr('','\u00a0')+'%';
+ const Ys=[2030,2035,2040,2050],row=(n,f,s,c='')=>`<tr class="${c}"><td>${n}</td>${Ys.map(y=>`<td>${f(at(y),y)}</td>`).join('')}<td>${s}</td></tr>`,sum=f=>n0(out.reduce((a,d)=>a+(d.t>2026&&d.t<2061?f(d):0),0));
+ $('tb').innerHTML=SHOW.map(k=>row(R[k][lang].n,d=>f1(d.sav[k]),sum(d=>d.sav[k]))).join('')+row(u.all,d=>f1(d.base-d.net),sum(d=>d.base-d.net),'t')+row(u.cur,d=>f1(d.base),sum(d=>d.base))+row(u.remain,d=>f1(d.net),sum(d=>d.net),'t')+row(u.w1,(d,y)=>num(T[y-2025],2)+'°','')+row(u.w2,(d,y)=>num(TB[y-2025],2)+'°','')}
+/* ---------- household calculator, France ---------- */
+const CF0={ppl:2,km:11500,gas:13000},CR={ppl:[1,6,1],km:[0,35000,500],gas:[0,30000,1000]};let C={...CF0};
+try{const o=JSON.parse(localStorage.getItem('climat-calc')||'{}');for(const k in CF0)if(Number.isFinite(o[k]))C[k]=Math.min(CR[k][1],Math.max(CR[k][0],o[k]))}catch(e){}
+const CT={en:{ppl:'People at home',km:'Petrol car, km a year',gas:'Gas heating, kWh a year',r:['Petrol','Gas heating','Everything else you buy','Cash back'],end:'no longer sold',per:'a year, or ',mo:' a month, in ',sw:'With an electric car and a heat pump instead:',up:'Before paying for either. A heat pump costs €9,000–16,000 installed, and is free for poorer homes.',none:'Permits start in 2027.',less:'less than today, a year',more:'more than today, a year'},
+fr:{ppl:'Personnes au foyer',km:'Voiture à essence, km par an',gas:'Chauffage au gaz, kWh par an',r:['Essence','Chauffage au gaz','Tout ce que vous achetez d’autre','Argent rendu'],end:'plus en vente',per:'par an, soit ',mo:' par mois, en ',sw:'Avec une voiture électrique et une pompe à chaleur :',up:'Avant de payer l’une et l’autre. Une pompe à chaleur coûte 9 000 à 16 000 € pose comprise, et elle est gratuite pour les foyers modestes.',none:'Les permis commencent en 2027.',less:'de moins qu’aujourd’hui, par an',more:'de plus qu’aujourd’hui, par an'}};
+const bill=y=>[y>2044?0:C.km*.067*petL(y),y>2044?0:C.gas*gasK(y),C.ppl*4.3*at(y).burn/at(2025).burn*pe(y),-C.ppl*cash(y)];
+function form(){const t=CT[lang];$('cf').innerHTML=Object.keys(CF0).map(k=>`<label class="f"><span>${t[k]}</span><output id="o-${k}">${n0(C[k])}</output><input type="range" id="c-${k}" min="${CR[k][0]}" max="${CR[k][1]}" step="${CR[k][2]}" value="${C[k]}"></label>`).join('');
+ for(const k in CF0)$('c-'+k).oninput=e=>{C[k]=+e.target.value;$('o-'+k).textContent=n0(C[k]);money();try{localStorage.setItem('climat-calc',JSON.stringify(C))}catch(e){}}}
+function money(){const t=CT[lang],b=bill(year),net=b.reduce((a,x)=>a+x,0),mx=Math.max(1,...b.map(Math.abs)),sg=x=>(ten(x)<0?'−':'+')+eur(ten(Math.abs(x)));
+ $('cn').textContent=sg(net);$('cm').textContent=t.per+(net<0?'−':'')+eur(Math.round(Math.abs(net)/12/5)*5)+t.mo+year+(year<2027?'. '+t.none:'');
+ $('cbars').innerHTML=b.map((x,i)=>`<div class="cb"><span>${t.r[i]}</span><b>${i<2&&year>2044?t.end:sg(x)}</b><i class="${x<0?'s':''}" style="width:${Math.abs(x)/mx*100}%"></i></div>`).join('');
+ const save=C.km*(.067*1.9-.17*.25)+(C.gas?C.gas*.1456+361-C.gas*.9/2.9*.25:0),alt=net-b[0]-b[1]-save;
+ $('c1').textContent=nb(t.sw);$('c2').textContent=eur(ten(Math.abs(alt)))+' '+(alt<0?t.less:t.more);$('c3').textContent=nb(t.up)}
+/* ---------- rule panel ---------- */
+function panel(g){cat=g;const b=R[g],w=b[lang],u=U[lang],ys=b.ys||[2025,2035,2050],v=ys.map(b.bar),mx=Math.max(...v),nx=SHOW[(SHOW.indexOf(g)+1)%8],sub=a=>a.map(x=>`<li>${say(x)}</li>`).join('');
+ $('dt').textContent=w.n;$('dx').textContent=u.close;
+ $('dbody').innerHTML=`<p class="big">${say(w.big)}</p><div class="vb"><p>${u[b.kind||'bar']}</p>${ys.map((y,i)=>`<span>${y}</span><div><i class="${b.kind=='barS'?'s':''}" style="width:${Math.max(1,Math.max(0,v[i])/mx*74)}%"></i>${f1(v[i])}</div>`).join('')}</div>`+
+ `<div class="facts">${b.f.map(([x,q],i)=>`<div><b>${nb(x())}</b><span>${say(w.facts[i])} ${q?`<a href="${S[q][0]}">${S[q][1]}</a>`:`<em>(${u.calc})</em>`}</span></div>`).join('')}</div>`+
+ `<h3 class="ph">${u.ends}</h3><ol class="dl" style="margin:0">${b.yr.map((y,i)=>`<li><b>${y}</b><span>${say(w.ends[i])}</span></li>`).join('')}</ol><h3 class="ph">${u.how}</h3>`+['ban','must','tax','pay'].filter(k=>w[k]).map(k=>`<div class="do"><span class="tag ${k}">${TAG[lang][k]}</span><ul>${sub(w[k])}</ul></div>`).join('')+
+ `<div class="me"><h3>${u.you}</h3><ul>${sub(w.you)}</ul></div><h3 class="ph">${u.few}</h3><ul class="few">${sub(w.few)}</ul><div class="wo"><span>${u.wo}</span><b>+${deg(b.wo)}</b></div><div class="nx"><span class="dim small">${u.note}</span><button type="button" id="nx">${nb(u.next)}${R[nx][lang].n}</button></div>`;
+ $('nx').onclick=()=>panel(nx);const d=$('dlg');if(!d.open){d.showModal();document.documentElement.classList.add('lock')}d.scrollTop=0}
+$('dx').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{cat=null;document.documentElement.classList.remove('lock')};$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('rules').onclick=e=>{const b=e.target.closest('button');if(b)panel(b.dataset.g)};
+$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;sc=b.dataset.s;TS=sc=='plan'?null:warm(sc=='half'?run({},{},.45):sc=='late'?run({},{},.9,5):run({remove:false}));for(const x of Q('#seg button'))x.setAttribute('aria-pressed',x===b);heat()};
+/* ---------- language ---------- */
+for(const e of Q('[data-t]'))EN[e.dataset.t]=e.innerHTML;for(const e of Q('[data-a]'))A.en[e.dataset.a]=e.getAttribute('aria-label');
+$('src').innerHTML=Object.values(S).map(([h,n])=>`<li><a href="${h}">${n}</a></li>`).join('');
+function draw(){chart();falls();heat()}
+const isLight=()=>document.documentElement.getAttribute('data-theme')=='light';
+function themeLabel(){const l=isLight();$('theme').textContent=l?fr('Dark','Sombre'):fr('Light','Clair');$('theme').setAttribute('aria-label',l?fr('Dark theme','Thème sombre'):fr('Light theme','Thème clair'))}
+$('theme').onclick=()=>{const t=isLight()?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}themeLabel()};
+function speak(l){lang=l;const d=l=='fr'?FR:EN,u=U[l];document.documentElement.lang=l;document.title=u.title;
+ for(const e of Q('[data-t]'))e.innerHTML=nb(d[e.dataset.t]);for(const e of Q('[data-a]'))e.setAttribute('aria-label',A[l][e.dataset.a]);
+ themeLabel();$('lang').textContent=u.other;$('lang').lang=l=='fr'?'en':'fr';$('year').setAttribute('aria-label',u.year);$('play').textContent=timer?u.pause:u.play;form();lists();fill();draw();read();if(cat)panel(cat)}
+$('lang').onclick=()=>{const l=fr('fr','en');speak(l);try{localStorage.setItem('climat-lang',l);history.replaceState(null,'','#'+l)}catch(e){}};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if((h=='fr'||h=='en')&&h!=lang)speak(h)});
+/* ---------- start ---------- */
+out=run();rg=range();T=warm(out);TB=warm(run(Object.fromEntries(ORDER.map(k=>[k,false]))));
+{let l=location.hash.slice(1);if(l!='fr'&&l!='en'){try{l=localStorage.getItem('climat-lang')}catch(e){}}if(l!='fr'&&l!='en')l=(navigator.language||'').startsWith('fr')?'fr':'en';speak(l)}
+const stop=()=>{clearInterval(timer);timer=0;$('play').textContent=U[lang].play};
+for(const [id,end] of [['chart',35],['warm',75]]){const el=$(id);let sx,g,moved,down=0;const go=e=>{const r=el.getBoundingClientRect();stop();setYear(2025+(e.clientX-r.left-8)/(r.width-16)*end)};
+ el.addEventListener('pointerdown',e=>{sx=e.clientX;moved=0;down=1;g=e.target.closest('[data-g]')?.dataset.g;el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!down)return;if(Math.abs(e.clientX-sx)>6)moved=1;if(moved)go(e)});
+ el.addEventListener('pointerup',e=>{if(down&&!moved)g?panel(g):go(e);down=0});el.addEventListener('pointercancel',()=>down=0)}
+$('year').oninput=e=>{stop();setYear(+e.target.value)};
+$('play').onclick=()=>{if(timer)return stop();if(year>=2060)setYear(2025);$('play').textContent=U[lang].pause;timer=setInterval(()=>year>=2060?stop():setYear(year+1),170)};
+let w0=0;new ResizeObserver(()=>{const w=$('chart').clientWidth;if(w!==w0){w0=w;draw()}}).observe($('chart'));
+}
+</script>
+</body>
+</html>
